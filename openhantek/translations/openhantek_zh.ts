@@ -13,12 +13,12 @@
     <message>
         <location filename="../src/widgets/datagrid.cpp" line="134"/>
         <source>Select the active cursor</source>
-        <translation type="unfinished"></translation>
+        <translation>选择活动光标</translation>
     </message>
     <message>
         <location filename="../src/widgets/datagrid.cpp" line="135"/>
         <source>Show cursor and measurement</source>
-        <translation type="unfinished"></translation>
+        <translation>显示光标和测量值</translation>
     </message>
 </context>
 <context>
@@ -26,27 +26,27 @@
     <message>
         <location filename="../src/usb/devicereconnectionsupervisor.cpp" line="76"/>
         <source>Oscilloscope disconnected. Waiting for reconnect...</source>
-        <translation type="unfinished"></translation>
+        <translation>示波器已断开。正在等待重新连接...</translation>
     </message>
     <message>
         <location filename="../src/usb/devicereconnectionsupervisor.cpp" line="85"/>
         <source>Scanning for oscilloscope...</source>
-        <translation type="unfinished"></translation>
+        <translation>正在搜索示波器...</translation>
     </message>
     <message>
         <location filename="../src/usb/devicereconnectionsupervisor.cpp" line="94"/>
         <source>Oscilloscope reconnected</source>
-        <translation type="unfinished"></translation>
+        <translation>示波器已重新连接</translation>
     </message>
     <message>
         <location filename="../src/usb/devicereconnectionsupervisor.cpp" line="96"/>
         <source>Oscilloscope reconnect failed. Retrying...</source>
-        <translation type="unfinished"></translation>
+        <translation>示波器重新连接失败。正在重试...</translation>
     </message>
     <message>
         <location filename="../src/usb/devicereconnectionsupervisor.cpp" line="168"/>
         <source>Rebinding oscilloscope...</source>
-        <translation type="unfinished"></translation>
+        <translation>正在重新绑定示波器...</translation>
     </message>
 </context>
 <context>
@@ -106,12 +106,12 @@
     <message>
         <location filename="../src/configdialog/DsoConfigAnalysisPage.cpp" line="108"/>
         <source>Calculate power dissipation for load resistance</source>
-        <translation type="unfinished"></translation>
+        <translation>计算负载电阻的功率损耗</translation>
     </message>
     <message>
         <location filename="../src/configdialog/DsoConfigAnalysisPage.cpp" line="122"/>
         <source>Show note values for audio frequencies</source>
-        <translation type="unfinished"></translation>
+        <translation>显示音频频率的音符值</translation>
     </message>
     <message>
         <location filename="../src/configdialog/DsoConfigAnalysisPage.cpp" line="132"/>
@@ -134,7 +134,7 @@
     <message>
         <location filename="../src/configdialog/DsoConfigAnalysisPage.cpp" line="30"/>
         <source>Optimize FFT (slower startup, but lower CPU load)</source>
-        <translation type="unfinished"></translation>
+        <translation>优化FFT(启动较慢，但CPU负载较低)</translation>
     </message>
     <message>
         <source>Calculate power dissipation for load resistance&lt;br/&gt;(0 = off)</source>
@@ -190,22 +190,22 @@
     <message>
         <location filename="../src/configdialog/DsoConfigAnalysisPage.cpp" line="69"/>
         <source>0 dBV</source>
-        <translation type="unfinished"></translation>
+        <translation>0 dBV</translation>
     </message>
     <message>
         <location filename="../src/configdialog/DsoConfigAnalysisPage.cpp" line="70"/>
         <source>&lt;p&gt;= 1 Vrms&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;= 1 Vrms&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/configdialog/DsoConfigAnalysisPage.cpp" line="71"/>
         <source>0 dBu</source>
-        <translation type="unfinished"></translation>
+        <translation>0 dBu</translation>
     </message>
     <message>
         <location filename="../src/configdialog/DsoConfigAnalysisPage.cpp" line="73"/>
         <source>0 dBm</source>
-        <translation type="unfinished"></translation>
+        <translation>0 dBm</translation>
     </message>
     <message>
         <location filename="../src/configdialog/DsoConfigAnalysisPage.cpp" line="25"/>
@@ -213,22 +213,22 @@
         <location filename="../src/configdialog/DsoConfigAnalysisPage.cpp" line="92"/>
         <location filename="../src/configdialog/DsoConfigAnalysisPage.cpp" line="98"/>
         <source>dB</source>
-        <translation type="unfinished"></translation>
+        <translation>dB</translation>
     </message>
     <message>
         <location filename="../src/configdialog/DsoConfigAnalysisPage.cpp" line="104"/>
         <source>Set Reference Level</source>
-        <translation type="unfinished"></translation>
+        <translation>设置参考电平</translation>
     </message>
     <message>
         <location filename="../src/configdialog/DsoConfigAnalysisPage.cpp" line="72"/>
         <source>&lt;p&gt;= -2.2 dBV (1 mW @ 600 &amp;Omega;)&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;= -2.2 dBV (1 mW @ 600 &amp;Omega;)&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/configdialog/DsoConfigAnalysisPage.cpp" line="74"/>
         <source>&lt;p&gt;= -13 dBV (1 mW @ 50 &amp;Omega;)&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;= -13 dBV (1 mW @ 50 &amp;Omega;)&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/configdialog/DsoConfigAnalysisPage.cpp" line="114"/>
@@ -300,7 +300,7 @@
     <message>
         <location filename="../src/configdialog/DsoConfigColorsPage.cpp" line="138"/>
         <source>Font weight (restart needed to apply the change)</source>
-        <translation type="unfinished"></translation>
+        <translation>字体粗细(需要重启才能应用更改)</translation>
     </message>
     <message>
         <location filename="../src/configdialog/DsoConfigColorsPage.cpp" line="147"/>
@@ -363,12 +363,12 @@
     <message>
         <location filename="../src/configdialog/configdialog.cpp" line="103"/>
         <source>FFT settings, power and THD calculation, musical note detection</source>
-        <translation type="unfinished"></translation>
+        <translation>FFT设置、功率和THD计算、音符检测</translation>
     </message>
     <message>
         <location filename="../src/configdialog/configdialog.cpp" line="109"/>
         <source>Screen and printer colors, theme and style settings</source>
-        <translation type="unfinished"></translation>
+        <translation>屏幕和打印机颜色、主题和样式设置</translation>
     </message>
     <message>
         <location filename="../src/configdialog/configdialog.cpp" line="52"/>
@@ -388,7 +388,7 @@
     <message>
         <location filename="../src/configdialog/configdialog.cpp" line="97"/>
         <source>Timing, display settings, and HW configuration</source>
-        <translation type="unfinished"></translation>
+        <translation>时序、显示设置和硬件配置</translation>
     </message>
     <message>
         <location filename="../src/configdialog/configdialog.cpp" line="101"/>
@@ -521,7 +521,7 @@
     <message>
         <location filename="../src/configdialog/DsoConfigScopePage.cpp" line="63"/>
         <source>Upscale exported images</source>
-        <translation type="unfinished"></translation>
+        <translation>放大导出的图像</translation>
     </message>
     <message>
         <location filename="../src/configdialog/DsoConfigScopePage.cpp" line="91"/>
@@ -562,12 +562,12 @@
     <message>
         <location filename="../src/configdialog/DsoConfigScopePage.cpp" line="57"/>
         <source>Export 1:1 zoomed screen in double height</source>
-        <translation type="unfinished"></translation>
+        <translation>以双倍高度导出1:1缩放屏幕</translation>
     </message>
     <message>
         <location filename="../src/configdialog/DsoConfigScopePage.cpp" line="59"/>
         <source>Zoom area height factor</source>
-        <translation type="unfinished"></translation>
+        <translation>缩放区域高度系数</translation>
     </message>
     <message>
         <source>Export zoomed screen in double height</source>
@@ -576,7 +576,7 @@
     <message>
         <location filename="../src/configdialog/DsoConfigScopePage.cpp" line="77"/>
         <source>Zoom</source>
-        <translation type="unfinished"></translation>
+        <translation>缩放</translation>
     </message>
     <message>
         <source>Export</source>
@@ -720,17 +720,17 @@
     <message>
         <location filename="../src/scopesettings.h" line="71"/>
         <source>V</source>
-        <translation type="unfinished"></translation>
+        <translation>V</translation>
     </message>
     <message>
         <location filename="../src/scopesettings.h" line="72"/>
         <source>u</source>
-        <translation type="unfinished"></translation>
+        <translation>u</translation>
     </message>
     <message>
         <location filename="../src/scopesettings.h" line="73"/>
         <source>m</source>
-        <translation type="unfinished"></translation>
+        <translation>m</translation>
     </message>
 </context>
 <context>
@@ -964,7 +964,7 @@
     <message>
         <location filename="../src/docks/HorizontalDock.cpp" line="40"/>
         <source>Effective samplerate, automatically selected from &apos;Timebase&apos; setting</source>
-        <translation type="unfinished"></translation>
+        <translation>有效采样率，根据&apos;时基&apos;设置自动选择</translation>
     </message>
     <message>
         <location filename="../src/docks/HorizontalDock.cpp" line="43"/>
@@ -979,12 +979,12 @@
     <message>
         <location filename="../src/docks/HorizontalDock.cpp" line="50"/>
         <source>Time per horizontal screen division</source>
-        <translation type="unfinished"></translation>
+        <translation>每个水平屏幕格的时间</translation>
     </message>
     <message>
         <location filename="../src/docks/HorizontalDock.cpp" line="67"/>
         <source>Select the frequency of the calibration output, scroll for fast change</source>
-        <translation type="unfinished"></translation>
+        <translation>选择校准输出频率，滚动可快速更改</translation>
     </message>
     <message>
         <source>Frequencybase</source>
@@ -998,7 +998,7 @@
     <message>
         <location filename="../src/docks/HorizontalDock.cpp" line="58"/>
         <source>Select signal over time or XY display</source>
-        <translation type="unfinished"></translation>
+        <translation>选择随时间变化的信号或XY显示</translation>
     </message>
     <message>
         <location filename="../src/docks/HorizontalDock.cpp" line="62"/>
@@ -1196,7 +1196,7 @@
     <message>
         <location filename="../src/mainwindow.ui" line="194"/>
         <source>About &amp;Qt..</source>
-        <translation type="unfinished"></translation>
+        <translation>关于Qt(&amp;Q)..</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="199"/>
@@ -1206,7 +1206,7 @@
     <message>
         <location filename="../src/mainwindow.ui" line="207"/>
         <source>Calibrate &amp;Offset</source>
-        <translation type="unfinished"></translation>
+        <translation>校准偏移(&amp;O)</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="215"/>
@@ -1221,7 +1221,7 @@
     <message>
         <location filename="../src/mainwindow.ui" line="225"/>
         <source>&amp;Frequency Generator Modification</source>
-        <translation type="unfinished"></translation>
+        <translation>频率发生器改装(&amp;F)</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="63"/>
@@ -1302,7 +1302,7 @@
         <translation type="vanished">截屏(当前窗口)</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="272"/>
+        <location filename="../src/mainwindow.cpp" line="277"/>
         <source>Invalid command</source>
         <translation>非法命令</translation>
     </message>
@@ -1311,7 +1311,7 @@
         <translation type="obsolete">&amp;停止</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="385"/>
+        <location filename="../src/mainwindow.cpp" line="390"/>
         <source>Stop the oscilloscope</source>
         <translation>停止示波器</translation>
     </message>
@@ -1330,42 +1330,42 @@
     <message>
         <location filename="../src/mainwindow.cpp" line="73"/>
         <source>Start and stop the sampling</source>
-        <translation type="unfinished"></translation>
+        <translation>启动和停止采样</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="79"/>
         <source>Refresh the screen trace for slow &apos;Roll&apos; mode</source>
-        <translation type="unfinished"></translation>
+        <translation>为慢速&apos;滚动&apos;模式刷新屏幕波形</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="85"/>
         <source>Let the traces fade out slowly</source>
-        <translation type="unfinished"></translation>
+        <translation>让波形缓慢淡出</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="91"/>
         <source>Show a histogram of the voltage levels on the right side of the trace</source>
-        <translation type="unfinished"></translation>
+        <translation>在波形右侧显示电压电平的直方图</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="103"/>
         <source>Enable cursor measurements</source>
-        <translation type="unfinished"></translation>
+        <translation>启用光标测量</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="109"/>
         <source>Save the scope settings to the default location</source>
-        <translation type="unfinished"></translation>
+        <translation>将示波器设置保存到默认位置</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="111"/>
         <source>Save the scope settings to a user defined file</source>
-        <translation type="unfinished"></translation>
+        <translation>将示波器设置保存到用户指定的文件</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="115"/>
         <source>Define scope settings, analysis parameters and colors</source>
-        <translation type="unfinished"></translation>
+        <translation>定义示波器设置、分析参数和颜色</translation>
     </message>
     <message>
         <source>Hardcopy ..</source>
@@ -1378,32 +1378,32 @@
     <message>
         <location filename="../src/mainwindow.cpp" line="184"/>
         <source>Export captured data in %1 format for further processing</source>
-        <translation type="unfinished"></translation>
+        <translation>以%1格式导出捕获的数据以供进一步处理</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="384"/>
+        <location filename="../src/mainwindow.cpp" line="389"/>
         <source>Stop</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="388"/>
-        <location filename="../src/mainwindow.cpp" line="590"/>
+        <location filename="../src/mainwindow.cpp" line="393"/>
+        <location filename="../src/mainwindow.cpp" line="595"/>
         <source>Start</source>
         <translation>启动</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="389"/>
+        <location filename="../src/mainwindow.cpp" line="394"/>
         <source>Start the oscilloscope</source>
         <translation>启动示波器</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="410"/>
+        <location filename="../src/mainwindow.cpp" line="415"/>
         <source>Open file</source>
         <translation>打开文件</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="410"/>
-        <location filename="../src/mainwindow.cpp" line="435"/>
+        <location filename="../src/mainwindow.cpp" line="415"/>
+        <location filename="../src/mainwindow.cpp" line="440"/>
         <source>Settings (*.conf)</source>
         <translation>配置文件 (*.conf)</translation>
     </message>
@@ -1414,28 +1414,28 @@
     <message>
         <location filename="../src/mainwindow.cpp" line="107"/>
         <source>Load scope settings from a config file</source>
-        <translation type="unfinished"></translation>
+        <translation>从配置文件加载示波器设置</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="117"/>
-        <location filename="../src/mainwindow.cpp" line="244"/>
+        <location filename="../src/mainwindow.cpp" line="249"/>
         <source>Short-circuit both inputs and slowly select all voltage gain settings</source>
-        <translation type="unfinished"></translation>
+        <translation>短接两个输入端，并缓慢选择所有电压增益设置</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="119"/>
         <source>Send low level commands directly to the scope: &apos;CC XX XX&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>直接向示波器发送底层命令：&apos;CC XX XX&apos;</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="121"/>
         <source>Read the fine manual</source>
-        <translation type="unfinished"></translation>
+        <translation>阅读精美的手册</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="97"/>
         <source>Zoom the range between the markers &apos;1&apos; and &apos;2&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>缩放标记&apos;1&apos;和&apos;2&apos;之间的范围</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="113"/>
@@ -1445,178 +1445,178 @@
     <message>
         <location filename="../src/mainwindow.cpp" line="123"/>
         <source>Documentation how to add HW for AC coupled inputs</source>
-        <translation type="unfinished"></translation>
+        <translation>关于如何为交流耦合输入添加硬件的文档</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="126"/>
         <source>Documentation how to get jitter-free calibration frequency output</source>
-        <translation type="unfinished"></translation>
+        <translation>关于如何获得无抖动的校准频率输出的文档</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="128"/>
         <source>Show info about the scope&apos;s HW and SW</source>
-        <translation type="unfinished"></translation>
+        <translation>显示示波器硬件和软件信息</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="130"/>
         <source>Show info about Qt</source>
-        <translation type="unfinished"></translation>
+        <translation>显示Qt信息</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="144"/>
         <source>&amp;Screenshot</source>
-        <translation type="unfinished"></translation>
+        <translation>截屏(&amp;S)</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="145"/>
         <source>Make an immediate screenshot of the program window and save it into the current directory</source>
-        <translation type="unfinished"></translation>
+        <translation>立即截取程序窗口的屏幕截图并保存到当前目录</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="149"/>
         <source>&amp;Hardcopy</source>
-        <translation type="unfinished"></translation>
+        <translation>波形区域截屏(&amp;H)</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="150"/>
         <source>Make an immediate (printable) hardcopy of the display and save it into the current directory</source>
-        <translation type="unfinished"></translation>
+        <translation>立即截取显示画面(可打印)并保存到当前目录</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="160"/>
         <source>Make a screenshot of the program window and define the storage location</source>
-        <translation type="unfinished"></translation>
+        <translation>截取程序窗口的屏幕截图并指定保存位置</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="165"/>
         <source>Make a (printable) hardcopy of the display and define the storage location</source>
-        <translation type="unfinished"></translation>
+        <translation>截取显示画面(可打印)并指定保存位置</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="159"/>
         <source>Save Screenshot As ..</source>
-        <translation type="unfinished"></translation>
+        <translation>截图另存为 ..</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="164"/>
         <source>Save Hardcopy As ..</source>
-        <translation type="unfinished"></translation>
+        <translation>波形区域截屏另存为 ..</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="172"/>
         <source>&amp;Print Screen ..</source>
-        <translation type="unfinished"></translation>
+        <translation>打印当前屏幕(&amp;P)..</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="173"/>
         <source>Send the hardcopy to a printer</source>
-        <translation type="unfinished"></translation>
+        <translation>将波形区域截屏发送到打印机</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="243"/>
+        <location filename="../src/mainwindow.cpp" line="248"/>
         <source>Calibrate Offset</source>
-        <translation type="unfinished"></translation>
+        <translation>校准偏移</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="435"/>
+        <location filename="../src/mainwindow.cpp" line="440"/>
         <source>Save settings</source>
         <translation>保存配置</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="461"/>
+        <location filename="../src/mainwindow.cpp" line="466"/>
         <source>Disable fading of previous graphs</source>
         <translation>禁用波形的淡出</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="463"/>
+        <location filename="../src/mainwindow.cpp" line="468"/>
         <source>Enable fading of previous graphs</source>
         <translation>使能波形的淡出</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="471"/>
+        <location filename="../src/mainwindow.cpp" line="476"/>
         <source>Hide histogram</source>
         <translation>隐藏直方图</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="473"/>
+        <location filename="../src/mainwindow.cpp" line="478"/>
         <source>Show histogram</source>
         <translation>显示直方图</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="482"/>
+        <location filename="../src/mainwindow.cpp" line="487"/>
         <source>Hide magnified scope</source>
         <translation>隐藏波形放大窗口</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="484"/>
+        <location filename="../src/mainwindow.cpp" line="489"/>
         <source>Show magnified scope</source>
         <translation>显示波形放大窗口</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="494"/>
+        <location filename="../src/mainwindow.cpp" line="499"/>
         <source>Hide measurements</source>
         <translation>隐藏测量窗口</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="496"/>
+        <location filename="../src/mainwindow.cpp" line="501"/>
         <source>Show measurements</source>
         <translation>显示测量窗口</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="511"/>
+        <location filename="../src/mainwindow.cpp" line="516"/>
         <source>&lt;p&gt;Demo Mode&lt;/p&gt;</source>
         <translation>&lt;p&gt;演示模式&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="512"/>
+        <location filename="../src/mainwindow.cpp" line="517"/>
         <source>&lt;p&gt;Device: %1 (%2), FW%3&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;设备：%1 (%2)，固件%3&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="518"/>
+        <location filename="../src/mainwindow.cpp" line="523"/>
         <source>&lt;p&gt;Open source software for Hantek6022 USB oscilloscopes&lt;/p&gt;&lt;p&gt;Maintainer: Martin Homuth-Rosemann&lt;/p&gt;&lt;p&gt;Copyright &amp;copy; 2010, 2011 Oliver Haag&lt;/p&gt;&lt;p&gt;Copyright &amp;copy; 2012-%1 OpenHantek community&lt;br/&gt;&lt;a href=&apos;https://github.com/OpenHantek&apos;&gt;https://github.com/OpenHantek&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Open source firmware copyright &amp;copy; 2019-%1 Martin Homuth-Rosemann&lt;br/&gt;&lt;a href=&apos;https://github.com/Ho-Ro/Hantek6022API&apos;&gt;https://github.com/Ho-Ro/Hantek6022API&lt;/a&gt;&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;用于Hantek6022 USB示波器的开源软件&lt;/p&gt;&lt;p&gt;维护者：Martin Homuth-Rosemann&lt;/p&gt;&lt;p&gt;版权所有 &amp;copy; 2010, 2011 Oliver Haag&lt;/p&gt;&lt;p&gt;版权所有 &amp;copy; 2012-%1 OpenHantek社区&lt;br/&gt;&lt;a href=&apos;https://github.com/OpenHantek&apos;&gt;https://github.com/OpenHantek&lt;/a&gt;&lt;/p&gt;&lt;p&gt;开源固件版权所有 &amp;copy; 2019-%1 Martin Homuth-Rosemann&lt;br/&gt;&lt;a href=&apos;https://github.com/Ho-Ro/Hantek6022API&apos;&gt;https://github.com/Ho-Ro/Hantek6022API&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="529"/>
+        <location filename="../src/mainwindow.cpp" line="534"/>
         <source>&lt;p&gt;Graphic: %1 - GLSL version %2&lt;/p&gt;&lt;p&gt;Qt version: %3&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;图形：%1 - GLSL版本 %2&lt;/p&gt;&lt;p&gt;Qt版本：%3&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="533"/>
+        <location filename="../src/mainwindow.cpp" line="538"/>
         <source>&lt;p&gt;Running since %1 seconds.&lt;/p&gt;</source>
         <translation>&lt;p&gt;已运行 %1 秒。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="568"/>
+        <location filename="../src/mainwindow.cpp" line="573"/>
         <source>%1: %2</source>
         <translation>%1: %2</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="591"/>
+        <location filename="../src/mainwindow.cpp" line="596"/>
         <source>Oscilloscope unavailable</source>
-        <translation type="unfinished"></translation>
+        <translation>示波器不可用</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="643"/>
+        <location filename="../src/mainwindow.cpp" line="648"/>
         <source>yyyy-MM-dd hh:mm:ss</source>
         <translation>yyyy-MM-dd hh:mm:ss</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="644"/>
+        <location filename="../src/mainwindow.cpp" line="649"/>
         <source>yyyyMMdd_hhmmss</source>
         <translation>yyyyMMdd_hhmmss</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="678"/>
-        <location filename="../src/mainwindow.cpp" line="692"/>
+        <location filename="../src/mainwindow.cpp" line="683"/>
+        <location filename="../src/mainwindow.cpp" line="697"/>
         <source>Write error
 %1</source>
         <translation>写入错误
 %1</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="682"/>
+        <location filename="../src/mainwindow.cpp" line="687"/>
         <source>Save Screenshot</source>
         <translation>保存截图文件</translation>
     </message>
@@ -1625,12 +1625,12 @@
         <translation type="vanished">错误</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="681"/>
+        <location filename="../src/mainwindow.cpp" line="686"/>
         <source>Image (*.png *.jpg)</source>
         <translation>图像文件 (*.png *.jpg)</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="681"/>
+        <location filename="../src/mainwindow.cpp" line="686"/>
         <source>Portable Document Format (*.pdf)</source>
         <translation>便携式文件格式 (*.pdf)</translation>
     </message>
@@ -1639,7 +1639,7 @@
         <translation type="vanished">保存截图文件</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="715"/>
+        <location filename="../src/mainwindow.cpp" line="720"/>
         <source>Print oscillograph</source>
         <translation>打印波形</translation>
     </message>
@@ -1760,133 +1760,133 @@
     <message>
         <location filename="../src/utils/printutils.cpp" line="20"/>
         <source>%1 µV</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 µV</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="23"/>
         <source>%1 mV</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 mV</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="26"/>
         <location filename="../src/utils/printutils.cpp" line="29"/>
         <source>%1 V</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 V</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="36"/>
         <source>%1 µV²</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 µV²</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="40"/>
         <source>%1 mV²</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 mV²</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="43"/>
         <location filename="../src/utils/printutils.cpp" line="46"/>
         <source>%1 V²</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 V²</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="53"/>
         <source>%1 µW</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 µW</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="56"/>
         <source>%1 mW</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 mW</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="59"/>
         <location filename="../src/utils/printutils.cpp" line="62"/>
         <source>%1 W</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 W</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="66"/>
         <source>%1 dB</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 dB</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="74"/>
         <source>%1 ps</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 ps</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="79"/>
         <source>%1 ns</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 ns</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="83"/>
         <source>%1 µs</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 µs</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="87"/>
         <source>%1 ms</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 ms</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="91"/>
         <location filename="../src/utils/printutils.cpp" line="102"/>
         <source>%1 s</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 s</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="94"/>
         <source>%1 min</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 min</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="98"/>
         <source>%1 h</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 h</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="109"/>
         <location filename="../src/utils/printutils.cpp" line="121"/>
         <source>%1 Hz</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 Hz</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="112"/>
         <source>%1 kHz</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 kHz</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="115"/>
         <source>%1 MHz</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 MHz</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="118"/>
         <source>%1 GHz</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 GHz</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="128"/>
         <location filename="../src/utils/printutils.cpp" line="140"/>
         <source>%1 S</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 S</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="131"/>
         <source>%1 kS</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 kS</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="134"/>
         <source>%1 MS</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 MS</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="137"/>
         <source>%1 GS</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 GS</translation>
     </message>
 </context>
 <context>
@@ -2214,7 +2214,7 @@
     <message>
         <location filename="../src/post/analysissettings.cpp" line="37"/>
         <source>Kaiser</source>
-        <translation type="unfinished"></translation>
+        <translation>Kaiser</translation>
     </message>
     <message>
         <location filename="../src/post/analysissettings.cpp" line="39"/>
@@ -2316,7 +2316,7 @@
     <message>
         <location filename="../src/usb/scopedevice.cpp" line="72"/>
         <source>Couldn&apos;t open device: device is no longer available</source>
-        <translation type="unfinished"></translation>
+        <translation>无法打开设备：设备已不再可用</translation>
     </message>
     <message>
         <location filename="../src/usb/scopedevice.cpp" line="85"/>
@@ -2432,7 +2432,7 @@
     <message>
         <location filename="../src/selectdevice/selectsupporteddevice.cpp" line="165"/>
         <source>Can&apos;t initialize USB: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>无法初始化USB：%1</translation>
     </message>
     <message>
         <source>&lt;p&gt;Please make sure you have copied the udev rules file to&lt;br/&gt;&lt;b&gt;%1&lt;/b&gt; or&lt;br/&gt;&lt;b&gt;%2&lt;/b&gt; for correct USB access permissions.&lt;/p&gt;</source>
@@ -2466,7 +2466,7 @@
     <message>
         <location filename="../src/docks/SpectrumDock.cpp" line="50"/>
         <source>Magnitude per vertical screen division</source>
-        <translation type="unfinished"></translation>
+        <translation>每个垂直屏幕格的幅度</translation>
     </message>
     <message>
         <location filename="../src/docks/SpectrumDock.cpp" line="76"/>
@@ -2476,7 +2476,7 @@
     <message>
         <location filename="../src/docks/SpectrumDock.cpp" line="79"/>
         <source>Frequency range per horizontal screen division</source>
-        <translation type="unfinished"></translation>
+        <translation>每个水平屏幕格的频率范围</translation>
     </message>
 </context>
 <context>
@@ -2523,7 +2523,7 @@
     <message>
         <location filename="../src/docks/TriggerDock.cpp" line="39"/>
         <source>Select the trigger mode</source>
-        <translation type="unfinished"></translation>
+        <translation>选择触发模式</translation>
     </message>
     <message>
         <location filename="../src/docks/TriggerDock.cpp" line="43"/>
@@ -2533,7 +2533,7 @@
     <message>
         <location filename="../src/docks/TriggerDock.cpp" line="46"/>
         <source>Select positive, negative or both (alternating) slopes</source>
-        <translation type="unfinished"></translation>
+        <translation>选择上升沿、下降沿或两者(交替)</translation>
     </message>
     <message>
         <location filename="../src/docks/TriggerDock.cpp" line="50"/>
@@ -2543,12 +2543,12 @@
     <message>
         <location filename="../src/docks/TriggerDock.cpp" line="53"/>
         <source>Select the trigger channel (CH1, CH2, or MATH)</source>
-        <translation type="unfinished"></translation>
+        <translation>选择触发通道(CH1、CH2或MATH)</translation>
     </message>
     <message>
         <location filename="../src/docks/TriggerDock.cpp" line="57"/>
         <source>Trigger on fast, normal, or slow signals</source>
-        <translation type="unfinished"></translation>
+        <translation>在快速、正常或慢速信号上触发</translation>
     </message>
 </context>
 <context>
@@ -2571,17 +2571,17 @@
     <message>
         <location filename="../src/docks/VoltageDock.cpp" line="59"/>
         <source>Voltage range per vertical screen division</source>
-        <translation type="unfinished"></translation>
+        <translation>每个垂直屏幕格的电压范围</translation>
     </message>
     <message>
         <location filename="../src/docks/VoltageDock.cpp" line="74"/>
         <source>Select DC or AC coupling</source>
-        <translation type="unfinished"></translation>
+        <translation>选择DC或AC耦合</translation>
     </message>
     <message>
         <location filename="../src/docks/VoltageDock.cpp" line="79"/>
         <source>Select the mathematical operation for this channel</source>
-        <translation type="unfinished"></translation>
+        <translation>选择此通道的数学运算</translation>
     </message>
     <message>
         <location filename="../src/docks/VoltageDock.cpp" line="60"/>
@@ -2591,7 +2591,7 @@
     <message>
         <location filename="../src/docks/VoltageDock.cpp" line="64"/>
         <source>Set probe attenuation, scroll or type a value to select</source>
-        <translation type="unfinished"></translation>
+        <translation>设置探头衰减，滚动或输入数值进行选择</translation>
     </message>
     <message>
         <location filename="../src/docks/VoltageDock.cpp" line="67"/>
@@ -2605,12 +2605,12 @@
         <location filename="../src/main.cpp" line="127"/>
         <location filename="../src/main.cpp" line="168"/>
         <source>Show the international interface, do not translate</source>
-        <translation type="unfinished"></translation>
+        <translation>显示国际界面，不翻译</translation>
     </message>
     <message>
         <location filename="../src/main.cpp" line="151"/>
         <source>Load config file</source>
-        <translation type="unfinished"></translation>
+        <translation>加载配置文件</translation>
     </message>
     <message>
         <location filename="../src/main.cpp" line="152"/>
@@ -2620,7 +2620,7 @@
     <message>
         <location filename="../src/main.cpp" line="155"/>
         <source>Demo mode without scope HW</source>
-        <translation type="unfinished"></translation>
+        <translation>无示波器硬件的演示模式</translation>
     </message>
     <message>
         <location filename="../src/main.cpp" line="158"/>
@@ -2630,72 +2630,72 @@
     <message>
         <location filename="../src/main.cpp" line="160"/>
         <source>Do not connect automatically</source>
-        <translation type="unfinished"></translation>
+        <translation>不自动连接</translation>
     </message>
     <message>
         <location filename="../src/main.cpp" line="163"/>
         <source>Force OpenGL SL version 1.20</source>
-        <translation type="unfinished"></translation>
+        <translation>强制使用OpenGL SL 1.20版本</translation>
     </message>
     <message>
         <location filename="../src/main.cpp" line="165"/>
         <source>Force OpenGL SL version 1.50</source>
-        <translation type="unfinished"></translation>
+        <translation>强制使用OpenGL SL 1.50版本</translation>
     </message>
     <message>
         <location filename="../src/main.cpp" line="170"/>
         <source>Define the system font</source>
-        <translation type="unfinished"></translation>
+        <translation>定义系统字体</translation>
     </message>
     <message>
         <location filename="../src/main.cpp" line="171"/>
         <source>Font</source>
-        <translation type="unfinished"></translation>
+        <translation>字体</translation>
     </message>
     <message>
         <location filename="../src/main.cpp" line="175"/>
         <source>Set the font size (default = %1, 0: automatic from dpi)</source>
-        <translation type="unfinished"></translation>
+        <translation>设置字体大小(默认 = %1，0：根据DPI自动)</translation>
     </message>
     <message>
         <location filename="../src/main.cpp" line="177"/>
         <source>Size</source>
-        <translation type="unfinished"></translation>
+        <translation>大小</translation>
     </message>
     <message>
         <location filename="../src/main.cpp" line="181"/>
         <source>Set the font weight (default = %1)</source>
-        <translation type="unfinished"></translation>
+        <translation>设置字体粗细(默认 = %1)</translation>
     </message>
     <message>
         <location filename="../src/main.cpp" line="183"/>
         <source>Weight</source>
-        <translation type="unfinished"></translation>
+        <translation>粗细</translation>
     </message>
     <message>
         <location filename="../src/main.cpp" line="186"/>
         <source>Set the font condensed value (default = %1)</source>
-        <translation type="unfinished"></translation>
+        <translation>设置字体压缩值(默认 = %1)</translation>
     </message>
     <message>
         <location filename="../src/main.cpp" line="187"/>
         <source>Condensed</source>
-        <translation type="unfinished"></translation>
+        <translation>压缩</translation>
     </message>
     <message>
         <location filename="../src/main.cpp" line="190"/>
         <source>Reset persistent settings, start with default</source>
-        <translation type="unfinished"></translation>
+        <translation>重置持久化设置，以默认值启动</translation>
     </message>
     <message>
         <location filename="../src/main.cpp" line="193"/>
         <source>Verbose tracing of program startup, ui and processing steps</source>
-        <translation type="unfinished"></translation>
+        <translation>详细跟踪程序启动、界面和处理步骤</translation>
     </message>
     <message>
         <location filename="../src/main.cpp" line="194"/>
         <source>Level</source>
-        <translation type="unfinished"></translation>
+        <translation>电平</translation>
     </message>
 </context>
 </TS>

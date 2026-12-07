@@ -19,27 +19,27 @@
     <message>
         <location filename="../src/usb/devicereconnectionsupervisor.cpp" line="76"/>
         <source>Oscilloscope disconnected. Waiting for reconnect...</source>
-        <translation>Osciloscópio desligado. À espera de restabelecer a ligação...</translation>
+        <translation>Osciloscópio desconectado. Aguardando reconexão...</translation>
     </message>
     <message>
         <location filename="../src/usb/devicereconnectionsupervisor.cpp" line="85"/>
         <source>Scanning for oscilloscope...</source>
-        <translation>À procura do osciloscópio...</translation>
+        <translation>Procurando o osciloscópio...</translation>
     </message>
     <message>
         <location filename="../src/usb/devicereconnectionsupervisor.cpp" line="94"/>
         <source>Oscilloscope reconnected</source>
-        <translation>Osciloscópio restabelecido</translation>
+        <translation>Osciloscópio reconectado</translation>
     </message>
     <message>
         <location filename="../src/usb/devicereconnectionsupervisor.cpp" line="96"/>
         <source>Oscilloscope reconnect failed. Retrying...</source>
-        <translation>Falha ao restabelecer a ligação ao osciloscópio. A tentar novamente...</translation>
+        <translation>Falha ao reconectar o osciloscópio. Tentando novamente...</translation>
     </message>
     <message>
         <location filename="../src/usb/devicereconnectionsupervisor.cpp" line="168"/>
         <source>Rebinding oscilloscope...</source>
-        <translation>A restabelecer a ligação ao osciloscópio...</translation>
+        <translation>Reconectando ao osciloscópio...</translation>
     </message>
 </context>
 <context>
@@ -104,7 +104,7 @@
     <message>
         <location filename="../src/configdialog/DsoConfigAnalysisPage.cpp" line="122"/>
         <source>Show note values for audio frequencies</source>
-        <translation>Mostrar valores de notas para freqüências de áudio</translation>
+        <translation>Mostrar valores de notas para frequências de áudio</translation>
     </message>
     <message>
         <location filename="../src/configdialog/DsoConfigAnalysisPage.cpp" line="132"/>
@@ -118,7 +118,7 @@
     <message>
         <location filename="../src/configdialog/DsoConfigAnalysisPage.cpp" line="14"/>
         <source>Window function</source>
-        <translation></translation>
+        <translation>Função de janela</translation>
     </message>
     <message>
         <location filename="../src/configdialog/DsoConfigAnalysisPage.cpp" line="30"/>
@@ -132,7 +132,7 @@
     <message>
         <location filename="../src/configdialog/DsoConfigAnalysisPage.cpp" line="19"/>
         <source>Minimum magnitude</source>
-        <translation></translation>
+        <translation>Magnitude mínima</translation>
     </message>
     <message>
         <source>&lt;b&gt;Window function&lt;/b&gt;</source>
@@ -179,22 +179,22 @@
     <message>
         <location filename="../src/configdialog/DsoConfigAnalysisPage.cpp" line="69"/>
         <source>0 dBV</source>
-        <translation></translation>
+        <translation>0 dBV</translation>
     </message>
     <message>
         <location filename="../src/configdialog/DsoConfigAnalysisPage.cpp" line="70"/>
         <source>&lt;p&gt;= 1 Vrms&lt;/p&gt;</source>
-        <translation></translation>
+        <translation>&lt;p&gt;= 1 Vrms&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/configdialog/DsoConfigAnalysisPage.cpp" line="71"/>
         <source>0 dBu</source>
-        <translation></translation>
+        <translation>0 dBu</translation>
     </message>
     <message>
         <location filename="../src/configdialog/DsoConfigAnalysisPage.cpp" line="73"/>
         <source>0 dBm</source>
-        <translation></translation>
+        <translation>0 dBm</translation>
     </message>
     <message>
         <location filename="../src/configdialog/DsoConfigAnalysisPage.cpp" line="25"/>
@@ -202,7 +202,7 @@
         <location filename="../src/configdialog/DsoConfigAnalysisPage.cpp" line="92"/>
         <location filename="../src/configdialog/DsoConfigAnalysisPage.cpp" line="98"/>
         <source>dB</source>
-        <translation></translation>
+        <translation>dB</translation>
     </message>
     <message>
         <location filename="../src/configdialog/DsoConfigAnalysisPage.cpp" line="104"/>
@@ -212,12 +212,12 @@
     <message>
         <location filename="../src/configdialog/DsoConfigAnalysisPage.cpp" line="72"/>
         <source>&lt;p&gt;= -2.2 dBV (1 mW @ 600 &amp;Omega;)&lt;/p&gt;</source>
-        <translation></translation>
+        <translation>&lt;p&gt;= -2.2 dBV (1 mW @ 600 &amp;Omega;)&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/configdialog/DsoConfigAnalysisPage.cpp" line="74"/>
         <source>&lt;p&gt;= -13 dBV (1 mW @ 50 &amp;Omega;)&lt;/p&gt;</source>
-        <translation></translation>
+        <translation>&lt;p&gt;= -13 dBV (1 mW @ 50 &amp;Omega;)&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/configdialog/DsoConfigAnalysisPage.cpp" line="114"/>
@@ -227,7 +227,7 @@
     <message>
         <location filename="../src/configdialog/DsoConfigAnalysisPage.cpp" line="119"/>
         <source>Calculate total harmonic distortion (THD)</source>
-        <translation>Calcular a distorção harmónica total (THD)</translation>
+        <translation>Calcular a distorção harmônica total (THD)</translation>
     </message>
     <message>
         <source>Power</source>
@@ -352,12 +352,12 @@
     <message>
         <location filename="../src/configdialog/configdialog.cpp" line="103"/>
         <source>FFT settings, power and THD calculation, musical note detection</source>
-        <translation type="unfinished"></translation>
+        <translation>Configurações de FFT, cálculo de potência e THD, detecção de notas musicais</translation>
     </message>
     <message>
         <location filename="../src/configdialog/configdialog.cpp" line="109"/>
         <source>Screen and printer colors, theme and style settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Cores da tela e da impressora, configurações de tema e estilo</translation>
     </message>
     <message>
         <location filename="../src/configdialog/configdialog.cpp" line="52"/>
@@ -377,7 +377,7 @@
     <message>
         <location filename="../src/configdialog/configdialog.cpp" line="97"/>
         <source>Timing, display settings, and HW configuration</source>
-        <translation type="unfinished"></translation>
+        <translation>Temporização, configurações de exibição e configuração de HW</translation>
     </message>
     <message>
         <location filename="../src/configdialog/configdialog.cpp" line="101"/>
@@ -510,7 +510,7 @@
     <message>
         <location filename="../src/configdialog/DsoConfigScopePage.cpp" line="63"/>
         <source>Upscale exported images</source>
-        <translation type="unfinished"></translation>
+        <translation>Aumentar a resolução das imagens exportadas</translation>
     </message>
     <message>
         <location filename="../src/configdialog/DsoConfigScopePage.cpp" line="91"/>
@@ -551,12 +551,12 @@
     <message>
         <location filename="../src/configdialog/DsoConfigScopePage.cpp" line="57"/>
         <source>Export 1:1 zoomed screen in double height</source>
-        <translation type="unfinished"></translation>
+        <translation>Exportar tela ampliada 1:1 em altura dupla</translation>
     </message>
     <message>
         <location filename="../src/configdialog/DsoConfigScopePage.cpp" line="59"/>
         <source>Zoom area height factor</source>
-        <translation type="unfinished"></translation>
+        <translation>Fator de altura da área de zoom</translation>
     </message>
     <message>
         <source>Export zoomed screen in double height</source>
@@ -709,17 +709,17 @@
     <message>
         <location filename="../src/scopesettings.h" line="71"/>
         <source>V</source>
-        <translation></translation>
+        <translation>V</translation>
     </message>
     <message>
         <location filename="../src/scopesettings.h" line="72"/>
         <source>u</source>
-        <translation></translation>
+        <translation>u</translation>
     </message>
     <message>
         <location filename="../src/scopesettings.h" line="73"/>
         <source>m</source>
-        <translation></translation>
+        <translation>m</translation>
     </message>
 </context>
 <context>
@@ -746,34 +746,34 @@
     <message>
         <location filename="../src/dsowidget.cpp" line="454"/>
         <source>Trace position, drag the channel name up or down</source>
-        <translation type="unfinished"></translation>
+        <translation>Posição do traço, arraste o nome do canal para cima ou para baixo</translation>
     </message>
     <message>
         <location filename="../src/dsowidget.cpp" line="476"/>
         <source>Trigger position, drag the arrow left or right</source>
-        <translation type="unfinished"></translation>
+        <translation>Posição do gatilho, arraste a seta para a esquerda ou para a direita</translation>
     </message>
     <message>
         <location filename="../src/dsowidget.cpp" line="486"/>
         <source>Trigger level, drag the arrow up or down</source>
-        <translation type="unfinished"></translation>
+        <translation>Nível do gatilho, arraste a seta para cima ou para baixo</translation>
     </message>
     <message>
         <location filename="../src/dsowidget.cpp" line="500"/>
         <source>Measure or zoom marker &apos;1&apos; and &apos;2&apos;, drag left or right</source>
-        <translation type="unfinished"></translation>
+        <translation>Marcador de medição ou zoom &apos;1&apos; e &apos;2&apos;, arraste para a esquerda ou para a direita</translation>
     </message>
     <message>
         <location filename="../src/dsowidget.cpp" line="597"/>
         <location filename="../src/dsowidget.cpp" line="615"/>
         <source>ON</source>
-        <translation type="unfinished"></translation>
+        <translation>LIGADO</translation>
     </message>
     <message>
         <location filename="../src/dsowidget.cpp" line="601"/>
         <location filename="../src/dsowidget.cpp" line="620"/>
         <source>OFF</source>
-        <translation type="unfinished"></translation>
+        <translation>DESLIGADO</translation>
     </message>
     <message>
         <location filename="../src/dsowidget.cpp" line="641"/>
@@ -783,7 +783,7 @@
     <message>
         <location filename="../src/dsowidget.cpp" line="647"/>
         <source>Zoom x%1  </source>
-        <translation type="unfinished"></translation>
+        <translation>Zoom x%1</translation>
     </message>
     <message>
         <source>Time: </source>
@@ -800,12 +800,12 @@
     <message>
         <location filename="../src/dsowidget.cpp" line="650"/>
         <source>Zoom ---  </source>
-        <translation type="unfinished"></translation>
+        <translation>Zoom ---</translation>
     </message>
     <message>
         <location filename="../src/dsowidget.cpp" line="957"/>
         <source>&lt;b&gt; OFFSET CALIBRATION &lt;/b&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt; CALIBRAÇÃO DE OFFSET &lt;/b&gt;</translation>
     </message>
     <message>
         <source>%L1%</source>
@@ -814,7 +814,7 @@
     <message>
         <location filename="../src/dsowidget.cpp" line="723"/>
         <source>%1  %2  %3  %4  %5</source>
-        <translation></translation>
+        <translation>%1  %2  %3  %4  %5</translation>
     </message>
     <message>
         <location filename="../src/dsowidget.cpp" line="769"/>
@@ -824,22 +824,22 @@
     <message>
         <location filename="../src/dsowidget.cpp" line="900"/>
         <source>on screen</source>
-        <translation type="unfinished"></translation>
+        <translation>na tela</translation>
     </message>
     <message>
         <location filename="../src/dsowidget.cpp" line="965"/>
         <source>TR</source>
-        <translation type="unfinished"></translation>
+        <translation>TR</translation>
     </message>
     <message>
         <location filename="../src/dsowidget.cpp" line="1014"/>
         <source>pp</source>
-        <translation></translation>
+        <translation>pp</translation>
     </message>
     <message>
         <location filename="../src/dsowidget.cpp" line="1020"/>
         <source>rms</source>
-        <translation></translation>
+        <translation>rms</translation>
     </message>
     <message>
         <source>%L1</source>
@@ -881,12 +881,12 @@
     <message>
         <location filename="../src/glscope.cpp" line="343"/>
         <source>System does not support OpenGL Shading Language (GLSL)</source>
-        <translation></translation>
+        <translation>O sistema não suporta OpenGL Shading Language (GLSL)</translation>
     </message>
     <message>
         <location filename="../src/glscope.cpp" line="347"/>
         <source>OpenGL init called twice!</source>
-        <translation></translation>
+        <translation>Inicialização do OpenGL chamada duas vezes!</translation>
     </message>
     <message>
         <source>Try command line option &apos;--useGLSL120&apos; or &apos;--useGLES&apos;
@@ -906,18 +906,20 @@
         <location filename="../src/glscope.cpp" line="431"/>
         <source>Failed to compile OpenGL shader programs.
 </source>
-        <translation></translation>
+        <translation>Falha ao compilar os programas de shader OpenGL.
+</translation>
     </message>
     <message>
         <location filename="../src/glscope.cpp" line="439"/>
         <source>Failed to link/bind OpenGL shader programs.
 </source>
-        <translation></translation>
+        <translation>Falha ao vincular/associar os programas de shader OpenGL.
+</translation>
     </message>
     <message>
         <location filename="../src/glscope.cpp" line="448"/>
         <source>Failed to locate shader variable.</source>
-        <translation></translation>
+        <translation>Falha ao localizar a variável do shader.</translation>
     </message>
 </context>
 <context>
@@ -942,7 +944,7 @@
     <message>
         <location filename="../src/docks/HorizontalDock.cpp" line="37"/>
         <source>Samplerate</source>
-        <translation></translation>
+        <translation>Taxa de amostragem</translation>
     </message>
     <message>
         <location filename="../src/docks/HorizontalDock.cpp" line="40"/>
@@ -967,7 +969,7 @@
     <message>
         <location filename="../src/docks/HorizontalDock.cpp" line="67"/>
         <source>Select the frequency of the calibration output, scroll for fast change</source>
-        <translation>Selecione a freqüência da calibração, role para mudança rápida</translation>
+        <translation>Selecione a frequência da saída de calibração, role para alteração rápida</translation>
     </message>
     <message>
         <source>Frequencybase</source>
@@ -986,7 +988,7 @@
     <message>
         <location filename="../src/docks/HorizontalDock.cpp" line="62"/>
         <source>Calibration out</source>
-        <translation></translation>
+        <translation>Saída de calibração</translation>
     </message>
 </context>
 <context>
@@ -1099,7 +1101,7 @@
     <message>
         <location filename="../src/mainwindow.ui" line="17"/>
         <source>MainWindow</source>
-        <translation></translation>
+        <translation>Janela principal</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="31"/>
@@ -1143,27 +1145,27 @@
     <message>
         <location filename="../src/mainwindow.ui" line="125"/>
         <source>&amp;Exit</source>
-        <translation></translation>
+        <translation>&amp;Sair</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="136"/>
         <source>S&amp;ampling</source>
-        <translation></translation>
+        <translation>&amp;Amostragem</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="155"/>
         <source>&amp;Phosphor</source>
-        <translation></translation>
+        <translation>&amp;Fósforo</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="163"/>
         <source>&amp;Histogram</source>
-        <translation></translation>
+        <translation>&amp;Histograma</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="171"/>
         <source>&amp;Zoom</source>
-        <translation></translation>
+        <translation>&amp;Zoom</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="179"/>
@@ -1173,17 +1175,17 @@
     <message>
         <location filename="../src/mainwindow.ui" line="184"/>
         <source>&amp;User Manual</source>
-        <translation></translation>
+        <translation>&amp;Manual do usuário</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="189"/>
         <source>&amp;About ..</source>
-        <translation></translation>
+        <translation>&amp;Sobre ..</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="194"/>
         <source>About &amp;Qt..</source>
-        <translation type="unfinished"></translation>
+        <translation>Sobre o &amp;Qt..</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="199"/>
@@ -1193,7 +1195,7 @@
     <message>
         <location filename="../src/mainwindow.ui" line="207"/>
         <source>Calibrate &amp;Offset</source>
-        <translation type="unfinished"></translation>
+        <translation>Calibrar &amp;Offset</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="215"/>
@@ -1208,7 +1210,7 @@
     <message>
         <location filename="../src/mainwindow.ui" line="225"/>
         <source>&amp;Frequency Generator Modification</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Modificação do gerador de frequência</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="63"/>
@@ -1222,7 +1224,7 @@
     <message>
         <location filename="../src/mainwindow.ui" line="86"/>
         <source>toolBar</source>
-        <translation></translation>
+        <translation>toolBar</translation>
     </message>
     <message>
         <source>&amp;Open settings ..</source>
@@ -1255,7 +1257,7 @@
     <message>
         <location filename="../src/mainwindow.ui" line="147"/>
         <source>&amp;Refresh</source>
-        <translation></translation>
+        <translation>&amp;Atualizar</translation>
     </message>
     <message>
         <source>Settings</source>
@@ -1264,7 +1266,7 @@
     <message>
         <location filename="../src/mainwindow.cpp" line="135"/>
         <source>OpenHantek6022 (%1) - Device %2 (FW%3)</source>
-        <translation></translation>
+        <translation>OpenHantek6022 (%1) - Dispositivo %2 (FW%3)</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="138"/>
@@ -1274,10 +1276,10 @@
     <message>
         <location filename="../src/mainwindow.cpp" line="138"/>
         <source>OpenHantek6022 (%1) - </source>
-        <translation></translation>
+        <translation>OpenHantek6022 (%1) - </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="272"/>
+        <location filename="../src/mainwindow.cpp" line="277"/>
         <source>Invalid command</source>
         <translation>Comando inválido</translation>
     </message>
@@ -1286,7 +1288,7 @@
         <translation type="obsolete">&amp;Parar</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="385"/>
+        <location filename="../src/mainwindow.cpp" line="390"/>
         <source>Stop the oscilloscope</source>
         <translation>Parar osciloscópio</translation>
     </message>
@@ -1297,87 +1299,87 @@
     <message>
         <location filename="../src/mainwindow.cpp" line="73"/>
         <source>Start and stop the sampling</source>
-        <translation type="unfinished"></translation>
+        <translation>Iniciar e parar a amostragem</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="79"/>
         <source>Refresh the screen trace for slow &apos;Roll&apos; mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Atualizar o traço da tela para o modo &apos;Roll&apos; lento</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="85"/>
         <source>Let the traces fade out slowly</source>
-        <translation type="unfinished"></translation>
+        <translation>Deixar os traços desaparecerem lentamente</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="91"/>
         <source>Show a histogram of the voltage levels on the right side of the trace</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostrar um histograma dos níveis de tensão no lado direito do traço</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="103"/>
         <source>Enable cursor measurements</source>
-        <translation type="unfinished"></translation>
+        <translation>Ativar medições com cursor</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="109"/>
         <source>Save the scope settings to the default location</source>
-        <translation type="unfinished"></translation>
+        <translation>Salvar as configurações do osciloscópio no local predefinido</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="111"/>
         <source>Save the scope settings to a user defined file</source>
-        <translation type="unfinished"></translation>
+        <translation>Salvar as configurações do osciloscópio em um arquivo definido pelo usuário</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="115"/>
         <source>Define scope settings, analysis parameters and colors</source>
-        <translation type="unfinished"></translation>
+        <translation>Definir configurações do osciloscópio, parâmetros de análise e cores</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="159"/>
         <source>Save Screenshot As ..</source>
-        <translation type="unfinished"></translation>
+        <translation>Salvar captura de tela como ..</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="164"/>
         <source>Save Hardcopy As ..</source>
-        <translation type="unfinished"></translation>
+        <translation>Salvar cópia impressa como ..</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="172"/>
         <source>&amp;Print Screen ..</source>
-        <translation type="unfinished"></translation>
+        <translation>Im&amp;primir tela ..</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="184"/>
         <source>Export captured data in %1 format for further processing</source>
-        <translation type="unfinished"></translation>
+        <translation>Exportar dados capturados no formato %1 para processamento posterior</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="384"/>
+        <location filename="../src/mainwindow.cpp" line="389"/>
         <source>Stop</source>
         <translation>Parar</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="388"/>
-        <location filename="../src/mainwindow.cpp" line="590"/>
+        <location filename="../src/mainwindow.cpp" line="393"/>
+        <location filename="../src/mainwindow.cpp" line="595"/>
         <source>Start</source>
         <translation>Iniciar</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="389"/>
+        <location filename="../src/mainwindow.cpp" line="394"/>
         <source>Start the oscilloscope</source>
         <translation>Iniciar osciloscópio</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="410"/>
+        <location filename="../src/mainwindow.cpp" line="415"/>
         <source>Open file</source>
         <translation>Abrir arquivo</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="410"/>
-        <location filename="../src/mainwindow.cpp" line="435"/>
+        <location filename="../src/mainwindow.cpp" line="415"/>
+        <location filename="../src/mainwindow.cpp" line="440"/>
         <source>Settings (*.conf)</source>
         <translation>Configurações (*.conf)</translation>
     </message>
@@ -1388,28 +1390,28 @@
     <message>
         <location filename="../src/mainwindow.cpp" line="107"/>
         <source>Load scope settings from a config file</source>
-        <translation type="unfinished"></translation>
+        <translation>Carregar configurações do osciloscópio de um arquivo de configuração</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="117"/>
-        <location filename="../src/mainwindow.cpp" line="244"/>
+        <location filename="../src/mainwindow.cpp" line="249"/>
         <source>Short-circuit both inputs and slowly select all voltage gain settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Curto-circuitar ambas as entradas e selecionar lentamente todas as configurações de ganho de tensão</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="119"/>
         <source>Send low level commands directly to the scope: &apos;CC XX XX&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>Enviar comandos de baixo nível diretamente ao osciloscópio: &apos;CC XX XX&apos;</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="121"/>
         <source>Read the fine manual</source>
-        <translation type="unfinished"></translation>
+        <translation>Leia o ótimo manual</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="97"/>
         <source>Zoom the range between the markers &apos;1&apos; and &apos;2&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>Ampliar o intervalo entre os marcadores &apos;1&apos; e &apos;2&apos;</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="113"/>
@@ -1419,186 +1421,186 @@
     <message>
         <location filename="../src/mainwindow.cpp" line="123"/>
         <source>Documentation how to add HW for AC coupled inputs</source>
-        <translation type="unfinished"></translation>
+        <translation>Documentação sobre como adicionar HW para entradas acopladas em AC</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="126"/>
         <source>Documentation how to get jitter-free calibration frequency output</source>
-        <translation type="unfinished"></translation>
+        <translation>Documentação sobre como obter uma frequência de calibração sem jitter</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="128"/>
         <source>Show info about the scope&apos;s HW and SW</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostrar informações sobre o HW e o SW do osciloscópio</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="130"/>
         <source>Show info about Qt</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostrar informações sobre o Qt</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="144"/>
         <source>&amp;Screenshot</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Captura de tela</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="145"/>
         <source>Make an immediate screenshot of the program window and save it into the current directory</source>
-        <translation type="unfinished"></translation>
+        <translation>Fazer uma captura de tela imediata da janela do programa e salvá-la no diretório atual</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="149"/>
         <source>&amp;Hardcopy</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Cópia impressa</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="150"/>
         <source>Make an immediate (printable) hardcopy of the display and save it into the current directory</source>
-        <translation type="unfinished"></translation>
+        <translation>Fazer uma cópia impressa imediata (imprimível) da tela e salvá-la no diretório atual</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="160"/>
         <source>Make a screenshot of the program window and define the storage location</source>
-        <translation type="unfinished"></translation>
+        <translation>Fazer uma captura de tela da janela do programa e definir o local de armazenamento</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="165"/>
         <source>Make a (printable) hardcopy of the display and define the storage location</source>
-        <translation type="unfinished"></translation>
+        <translation>Fazer uma cópia impressa (imprimível) da tela e definir o local de armazenamento</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="173"/>
         <source>Send the hardcopy to a printer</source>
-        <translation type="unfinished"></translation>
+        <translation>Enviar a cópia impressa para uma impressora</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="243"/>
+        <location filename="../src/mainwindow.cpp" line="248"/>
         <source>Calibrate Offset</source>
-        <translation type="unfinished"></translation>
+        <translation>Calibrar Offset</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="435"/>
+        <location filename="../src/mainwindow.cpp" line="440"/>
         <source>Save settings</source>
         <translation>Salvar configurações</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="461"/>
+        <location filename="../src/mainwindow.cpp" line="466"/>
         <source>Disable fading of previous graphs</source>
         <translation>Desabilitar desaparecimento de gráficos anteriores</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="463"/>
+        <location filename="../src/mainwindow.cpp" line="468"/>
         <source>Enable fading of previous graphs</source>
         <translation>Habilitar desaparecimento de gráficos anteriores</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="471"/>
+        <location filename="../src/mainwindow.cpp" line="476"/>
         <source>Hide histogram</source>
         <translation>Esconder histogram</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="473"/>
+        <location filename="../src/mainwindow.cpp" line="478"/>
         <source>Show histogram</source>
         <translation>Mostrar histogram</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="482"/>
+        <location filename="../src/mainwindow.cpp" line="487"/>
         <source>Hide magnified scope</source>
         <translation>Esconder/Ampliar osciloscópio</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="484"/>
+        <location filename="../src/mainwindow.cpp" line="489"/>
         <source>Show magnified scope</source>
         <translation>Mostrar osciloscópio ampliado</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="494"/>
+        <location filename="../src/mainwindow.cpp" line="499"/>
         <source>Hide measurements</source>
         <translation>Esconder medidas</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="496"/>
+        <location filename="../src/mainwindow.cpp" line="501"/>
         <source>Show measurements</source>
         <translation>Mostrar medidas</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="511"/>
+        <location filename="../src/mainwindow.cpp" line="516"/>
         <source>&lt;p&gt;Demo Mode&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;Modo de demonstração&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="512"/>
+        <location filename="../src/mainwindow.cpp" line="517"/>
         <source>&lt;p&gt;Device: %1 (%2), FW%3&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;Dispositivo: %1 (%2), FW%3&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="518"/>
+        <location filename="../src/mainwindow.cpp" line="523"/>
         <source>&lt;p&gt;Open source software for Hantek6022 USB oscilloscopes&lt;/p&gt;&lt;p&gt;Maintainer: Martin Homuth-Rosemann&lt;/p&gt;&lt;p&gt;Copyright &amp;copy; 2010, 2011 Oliver Haag&lt;/p&gt;&lt;p&gt;Copyright &amp;copy; 2012-%1 OpenHantek community&lt;br/&gt;&lt;a href=&apos;https://github.com/OpenHantek&apos;&gt;https://github.com/OpenHantek&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Open source firmware copyright &amp;copy; 2019-%1 Martin Homuth-Rosemann&lt;br/&gt;&lt;a href=&apos;https://github.com/Ho-Ro/Hantek6022API&apos;&gt;https://github.com/Ho-Ro/Hantek6022API&lt;/a&gt;&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;Software de código aberto para osciloscópios USB Hantek6022&lt;/p&gt;&lt;p&gt;Mantenedor: Martin Homuth-Rosemann&lt;/p&gt;&lt;p&gt;Copyright &amp;copy; 2010, 2011 Oliver Haag&lt;/p&gt;&lt;p&gt;Copyright &amp;copy; 2012-%1 Comunidade OpenHantek&lt;br/&gt;&lt;a href=&apos;https://github.com/OpenHantek&apos;&gt;https://github.com/OpenHantek&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Copyright do firmware de código aberto &amp;copy; 2019-%1 Martin Homuth-Rosemann&lt;br/&gt;&lt;a href=&apos;https://github.com/Ho-Ro/Hantek6022API&apos;&gt;https://github.com/Ho-Ro/Hantek6022API&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="529"/>
+        <location filename="../src/mainwindow.cpp" line="534"/>
         <source>&lt;p&gt;Graphic: %1 - GLSL version %2&lt;/p&gt;&lt;p&gt;Qt version: %3&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;Gráfico: %1 - Versão GLSL %2&lt;/p&gt;&lt;p&gt;Versão do Qt: %3&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="533"/>
+        <location filename="../src/mainwindow.cpp" line="538"/>
         <source>&lt;p&gt;Running since %1 seconds.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Correndo desde %1 segundos.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="568"/>
+        <location filename="../src/mainwindow.cpp" line="573"/>
         <source>%1: %2</source>
-        <translation></translation>
+        <translation>%1: %2</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="591"/>
+        <location filename="../src/mainwindow.cpp" line="596"/>
         <source>Oscilloscope unavailable</source>
         <translation>Osciloscópio indisponível</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="643"/>
+        <location filename="../src/mainwindow.cpp" line="648"/>
         <source>yyyy-MM-dd hh:mm:ss</source>
-        <translation></translation>
+        <translation>yyyy-MM-dd hh:mm:ss</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="644"/>
+        <location filename="../src/mainwindow.cpp" line="649"/>
         <source>yyyyMMdd_hhmmss</source>
-        <translation></translation>
+        <translation>yyyyMMdd_hhmmss</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="678"/>
-        <location filename="../src/mainwindow.cpp" line="692"/>
+        <location filename="../src/mainwindow.cpp" line="683"/>
+        <location filename="../src/mainwindow.cpp" line="697"/>
         <source>Write error
 %1</source>
         <translation>Escrever erro
 %1</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="682"/>
+        <location filename="../src/mainwindow.cpp" line="687"/>
         <source>Save Screenshot</source>
-        <translation type="unfinished"></translation>
+        <translation>Salvar captura de tela</translation>
     </message>
     <message>
         <source>Error</source>
         <translation type="vanished">Erro</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="681"/>
+        <location filename="../src/mainwindow.cpp" line="686"/>
         <source>Image (*.png *.jpg)</source>
         <translation>Imagem (*.png *.jpg)</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="681"/>
+        <location filename="../src/mainwindow.cpp" line="686"/>
         <source>Portable Document Format (*.pdf)</source>
-        <translation></translation>
+        <translation>Formato de Documento Portátil (*.pdf)</translation>
     </message>
     <message>
         <source>Save screenshot</source>
         <translation type="vanished">Salvar screenshot</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="715"/>
+        <location filename="../src/mainwindow.cpp" line="720"/>
         <source>Print oscillograph</source>
         <translation>Impressão</translation>
     </message>
@@ -1715,133 +1717,133 @@
     <message>
         <location filename="../src/utils/printutils.cpp" line="20"/>
         <source>%1 µV</source>
-        <translation></translation>
+        <translation>%1 µV</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="23"/>
         <source>%1 mV</source>
-        <translation></translation>
+        <translation>%1 mV</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="26"/>
         <location filename="../src/utils/printutils.cpp" line="29"/>
         <source>%1 V</source>
-        <translation></translation>
+        <translation>%1 V</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="36"/>
         <source>%1 µV²</source>
-        <translation></translation>
+        <translation>%1 µV²</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="40"/>
         <source>%1 mV²</source>
-        <translation></translation>
+        <translation>%1 mV²</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="43"/>
         <location filename="../src/utils/printutils.cpp" line="46"/>
         <source>%1 V²</source>
-        <translation></translation>
+        <translation>%1 V²</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="53"/>
         <source>%1 µW</source>
-        <translation></translation>
+        <translation>%1 µW</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="56"/>
         <source>%1 mW</source>
-        <translation></translation>
+        <translation>%1 mW</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="59"/>
         <location filename="../src/utils/printutils.cpp" line="62"/>
         <source>%1 W</source>
-        <translation></translation>
+        <translation>%1 W</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="66"/>
         <source>%1 dB</source>
-        <translation></translation>
+        <translation>%1 dB</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="74"/>
         <source>%1 ps</source>
-        <translation></translation>
+        <translation>%1 ps</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="79"/>
         <source>%1 ns</source>
-        <translation></translation>
+        <translation>%1 ns</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="83"/>
         <source>%1 µs</source>
-        <translation></translation>
+        <translation>%1 µs</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="87"/>
         <source>%1 ms</source>
-        <translation></translation>
+        <translation>%1 ms</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="91"/>
         <location filename="../src/utils/printutils.cpp" line="102"/>
         <source>%1 s</source>
-        <translation></translation>
+        <translation>%1 s</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="94"/>
         <source>%1 min</source>
-        <translation></translation>
+        <translation>%1 min</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="98"/>
         <source>%1 h</source>
-        <translation></translation>
+        <translation>%1 h</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="109"/>
         <location filename="../src/utils/printutils.cpp" line="121"/>
         <source>%1 Hz</source>
-        <translation></translation>
+        <translation>%1 Hz</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="112"/>
         <source>%1 kHz</source>
-        <translation></translation>
+        <translation>%1 kHz</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="115"/>
         <source>%1 MHz</source>
-        <translation></translation>
+        <translation>%1 MHz</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="118"/>
         <source>%1 GHz</source>
-        <translation></translation>
+        <translation>%1 GHz</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="128"/>
         <location filename="../src/utils/printutils.cpp" line="140"/>
         <source>%1 S</source>
-        <translation></translation>
+        <translation>%1 S</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="131"/>
         <source>%1 kS</source>
-        <translation></translation>
+        <translation>%1 kS</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="134"/>
         <source>%1 MS</source>
-        <translation></translation>
+        <translation>%1 MS</translation>
     </message>
     <message>
         <location filename="../src/utils/printutils.cpp" line="137"/>
         <source>%1 GS</source>
-        <translation></translation>
+        <translation>%1 GS</translation>
     </message>
 </context>
 <context>
@@ -1898,7 +1900,7 @@
     <message>
         <location filename="../src/hantekdso/enums.cpp" line="52"/>
         <source>Roll</source>
-        <translation></translation>
+        <translation>Roll</translation>
     </message>
     <message>
         <source>None</source>
@@ -1958,27 +1960,27 @@
     <message>
         <location filename="../src/hantekdso/mathmodes.cpp" line="45"/>
         <source>CH1 &amp; CH2</source>
-        <translation></translation>
+        <translation>CH1 &amp; CH2</translation>
     </message>
     <message>
         <location filename="../src/hantekdso/mathmodes.cpp" line="47"/>
         <source>/CH1 &amp; /CH2</source>
-        <translation></translation>
+        <translation>/CH1 &amp; /CH2</translation>
     </message>
     <message>
         <location filename="../src/hantekdso/mathmodes.cpp" line="49"/>
         <source>/CH1 &amp; CH2</source>
-        <translation></translation>
+        <translation>/CH1 &amp; CH2</translation>
     </message>
     <message>
         <location filename="../src/hantekdso/mathmodes.cpp" line="51"/>
         <source>CH1 &amp; /CH2</source>
-        <translation></translation>
+        <translation>CH1 &amp; /CH2</translation>
     </message>
     <message>
         <location filename="../src/hantekdso/mathmodes.cpp" line="57"/>
         <source>CH1 &gt; CH2</source>
-        <translation></translation>
+        <translation>CH1 &gt; CH2</translation>
     </message>
     <message>
         <location filename="../src/hantekdso/mathmodes.cpp" line="55"/>
@@ -1999,32 +2001,32 @@
     <message>
         <location filename="../src/hantekdso/mathmodes.cpp" line="61"/>
         <source>CH1 LP10</source>
-        <translation></translation>
+        <translation>CH1 LP10</translation>
     </message>
     <message>
         <location filename="../src/hantekdso/mathmodes.cpp" line="63"/>
         <source>CH2 LP10</source>
-        <translation></translation>
+        <translation>CH2 LP10</translation>
     </message>
     <message>
         <location filename="../src/hantekdso/mathmodes.cpp" line="65"/>
         <source>CH1 LP100</source>
-        <translation></translation>
+        <translation>CH1 LP100</translation>
     </message>
     <message>
         <location filename="../src/hantekdso/mathmodes.cpp" line="67"/>
         <source>CH2 LP100</source>
-        <translation></translation>
+        <translation>CH2 LP100</translation>
     </message>
     <message>
         <location filename="../src/hantekdso/mathmodes.cpp" line="69"/>
         <source>CH1²</source>
-        <translation></translation>
+        <translation>CH1²</translation>
     </message>
     <message>
         <location filename="../src/hantekdso/mathmodes.cpp" line="71"/>
         <source>CH2²</source>
-        <translation></translation>
+        <translation>CH2²</translation>
     </message>
     <message>
         <location filename="../src/hantekdso/mathmodes.cpp" line="73"/>
@@ -2039,52 +2041,52 @@
     <message>
         <location filename="../src/hantekdso/mathmodes.cpp" line="77"/>
         <source>CH1 DC</source>
-        <translation></translation>
+        <translation>CH1 DC</translation>
     </message>
     <message>
         <location filename="../src/hantekdso/mathmodes.cpp" line="79"/>
         <source>CH2 DC</source>
-        <translation></translation>
+        <translation>CH2 DC</translation>
     </message>
     <message>
         <location filename="../src/hantekdso/mathmodes.cpp" line="81"/>
         <source>CH1 Abs</source>
-        <translation></translation>
+        <translation>CH1 Abs</translation>
     </message>
     <message>
         <location filename="../src/hantekdso/mathmodes.cpp" line="83"/>
         <source>CH2 Abs</source>
-        <translation></translation>
+        <translation>CH2 Abs</translation>
     </message>
     <message>
         <location filename="../src/hantekdso/mathmodes.cpp" line="85"/>
         <source>CH1 Sign</source>
-        <translation></translation>
+        <translation>CH1 Sign</translation>
     </message>
     <message>
         <location filename="../src/hantekdso/mathmodes.cpp" line="87"/>
         <source>CH2 Sign</source>
-        <translation></translation>
+        <translation>CH2 Sign</translation>
     </message>
     <message>
         <location filename="../src/hantekdso/mathmodes.cpp" line="89"/>
         <source>CH1 AC Sign</source>
-        <translation></translation>
+        <translation>CH1 AC Sign</translation>
     </message>
     <message>
         <location filename="../src/hantekdso/mathmodes.cpp" line="91"/>
         <source>CH2 AC Sign</source>
-        <translation></translation>
+        <translation>CH2 AC Sign</translation>
     </message>
     <message>
         <location filename="../src/hantekdso/mathmodes.cpp" line="93"/>
         <source>CH1 Trigger</source>
-        <translation></translation>
+        <translation>CH1 Trigger</translation>
     </message>
     <message>
         <location filename="../src/hantekdso/mathmodes.cpp" line="95"/>
         <source>CH2 Trigger</source>
-        <translation></translation>
+        <translation>CH2 Trigger</translation>
     </message>
     <message>
         <location filename="../src/post/analysissettings.cpp" line="19"/>
@@ -2134,7 +2136,7 @@
     <message>
         <location filename="../src/post/analysissettings.cpp" line="37"/>
         <source>Kaiser</source>
-        <translation></translation>
+        <translation>Kaiser</translation>
     </message>
     <message>
         <location filename="../src/post/analysissettings.cpp" line="39"/>
@@ -2223,12 +2225,12 @@
     <message>
         <location filename="../src/selectdevice/deviceslistmodel.cpp" line="23"/>
         <source>Devicename</source>
-        <translation></translation>
+        <translation>Nome do dispositivo</translation>
     </message>
     <message>
         <location filename="../src/selectdevice/deviceslistmodel.cpp" line="25"/>
         <source>Status</source>
-        <translation></translation>
+        <translation>Status</translation>
     </message>
 </context>
 <context>
@@ -2241,7 +2243,7 @@
     <message>
         <location filename="../src/usb/scopedevice.cpp" line="85"/>
         <source>Couldn&apos;t open device: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Não foi possível abrir o dispositivo: %1</translation>
     </message>
 </context>
 <context>
@@ -2324,7 +2326,7 @@
     <message>
         <location filename="../src/selectdevice/selectsupporteddevice.cpp" line="66"/>
         <source>&lt;p&gt;OpenHantek6022 is searching for compatible devices ...&lt;/p&gt;&lt;p&gt;&lt;img align=&apos;right&apos; height=&apos;150&apos; src=&apos;:/switch_6022BL.png&apos;&gt;Don&apos;t forget to switch your device into oscilloscope mode if it has multiple modes.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;OpenHantek6022 está procurando por dispositivos compatíveis ...&lt;/p&gt;&lt;p&gt;&lt;img align=&apos;right&apos; height=&apos;150&apos; src=&apos;:/switch_6022BL.png&apos;&gt;Não esqueça de mudar seu dispositivo no modo osciloscópio se ele tiver vários modos.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;OpenHantek6022 está procurando dispositivos compatíveis ...&lt;/p&gt;&lt;p&gt;&lt;img align=&apos;right&apos; height=&apos;150&apos; src=&apos;:/switch_6022BL.png&apos;&gt;Não se esqueça de mudar seu dispositivo para o modo osciloscópio se ele tiver vários modos.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;p&gt;&lt;br/&gt;&lt;b&gt;The device is ready for use.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Please observe the &lt;a href=&apos;https://github.com/OpenHantek/OpenHantek6022/blob/main/docs/OpenHantek6022_User_Manual.pdf&apos;&gt;user manual&lt;/a&gt; for safe operation.&lt;/p&gt;</source>
@@ -2352,7 +2354,7 @@
     <message>
         <location filename="../src/selectdevice/selectsupporteddevice.cpp" line="165"/>
         <source>Can&apos;t initialize USB: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Não é possível inicializar o USB: %1</translation>
     </message>
     <message>
         <source>&lt;p&gt;Please make sure you have copied the udev rules file to&lt;br/&gt;&lt;b&gt;%1&lt;/b&gt; or&lt;br/&gt;&lt;b&gt;%2&lt;/b&gt; for correct USB access permissions.&lt;/p&gt;</source>
@@ -2423,17 +2425,17 @@
     <message>
         <location filename="../src/docks/TriggerDock.cpp" line="33"/>
         <source>Normal</source>
-        <translation></translation>
+        <translation>Normal</translation>
     </message>
     <message>
         <location filename="../src/docks/TriggerDock.cpp" line="33"/>
         <source>HF</source>
-        <translation></translation>
+        <translation>HF</translation>
     </message>
     <message>
         <location filename="../src/docks/TriggerDock.cpp" line="33"/>
         <source>LF</source>
-        <translation></translation>
+        <translation>LF</translation>
     </message>
     <message>
         <location filename="../src/docks/TriggerDock.cpp" line="36"/>
@@ -2443,7 +2445,7 @@
     <message>
         <location filename="../src/docks/TriggerDock.cpp" line="39"/>
         <source>Select the trigger mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Selecionar o modo de gatilho</translation>
     </message>
     <message>
         <location filename="../src/docks/TriggerDock.cpp" line="43"/>
@@ -2453,7 +2455,7 @@
     <message>
         <location filename="../src/docks/TriggerDock.cpp" line="46"/>
         <source>Select positive, negative or both (alternating) slopes</source>
-        <translation type="unfinished"></translation>
+        <translation>Selecionar flancos positivo, negativo ou ambos (alternados)</translation>
     </message>
     <message>
         <location filename="../src/docks/TriggerDock.cpp" line="50"/>
@@ -2463,12 +2465,12 @@
     <message>
         <location filename="../src/docks/TriggerDock.cpp" line="53"/>
         <source>Select the trigger channel (CH1, CH2, or MATH)</source>
-        <translation type="unfinished"></translation>
+        <translation>Selecionar o canal de gatilho (CH1, CH2 ou MATH)</translation>
     </message>
     <message>
         <location filename="../src/docks/TriggerDock.cpp" line="57"/>
         <source>Trigger on fast, normal, or slow signals</source>
-        <translation type="unfinished"></translation>
+        <translation>Disparar em sinais rápidos, normais ou lentos</translation>
     </message>
 </context>
 <context>
@@ -2481,17 +2483,17 @@
     <message>
         <location filename="../src/docks/VoltageDock.cpp" line="53"/>
         <source>CH&amp;%1</source>
-        <translation></translation>
+        <translation>CH&amp;%1</translation>
     </message>
     <message>
         <location filename="../src/docks/VoltageDock.cpp" line="55"/>
         <source>MA&amp;TH</source>
-        <translation></translation>
+        <translation>MA&amp;TH</translation>
     </message>
     <message>
         <location filename="../src/docks/VoltageDock.cpp" line="59"/>
         <source>Voltage range per vertical screen division</source>
-        <translation type="unfinished"></translation>
+        <translation>Faixa de tensão por divisão vertical da tela</translation>
     </message>
     <message>
         <location filename="../src/docks/VoltageDock.cpp" line="67"/>
@@ -2501,22 +2503,22 @@
     <message>
         <location filename="../src/docks/VoltageDock.cpp" line="74"/>
         <source>Select DC or AC coupling</source>
-        <translation type="unfinished"></translation>
+        <translation>Selecionar acoplamento DC ou AC</translation>
     </message>
     <message>
         <location filename="../src/docks/VoltageDock.cpp" line="79"/>
         <source>Select the mathematical operation for this channel</source>
-        <translation type="unfinished"></translation>
+        <translation>Selecionar a operação matemática para este canal</translation>
     </message>
     <message>
         <location filename="../src/docks/VoltageDock.cpp" line="60"/>
         <source>Invert</source>
-        <translation></translation>
+        <translation>Inverter</translation>
     </message>
     <message>
         <location filename="../src/docks/VoltageDock.cpp" line="64"/>
         <source>Set probe attenuation, scroll or type a value to select</source>
-        <translation type="unfinished"></translation>
+        <translation>Definir a atenuação da sonda, role ou digite um valor para selecionar</translation>
     </message>
 </context>
 <context>
@@ -2525,12 +2527,12 @@
         <location filename="../src/main.cpp" line="127"/>
         <location filename="../src/main.cpp" line="168"/>
         <source>Show the international interface, do not translate</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostrar a interface internacional, não traduzir</translation>
     </message>
     <message>
         <location filename="../src/main.cpp" line="151"/>
         <source>Load config file</source>
-        <translation type="unfinished"></translation>
+        <translation>Carregar arquivo de configuração</translation>
     </message>
     <message>
         <location filename="../src/main.cpp" line="152"/>
@@ -2540,7 +2542,7 @@
     <message>
         <location filename="../src/main.cpp" line="155"/>
         <source>Demo mode without scope HW</source>
-        <translation type="unfinished"></translation>
+        <translation>Modo de demonstração sem HW do osciloscópio</translation>
     </message>
     <message>
         <location filename="../src/main.cpp" line="158"/>
@@ -2550,72 +2552,72 @@
     <message>
         <location filename="../src/main.cpp" line="160"/>
         <source>Do not connect automatically</source>
-        <translation type="unfinished"></translation>
+        <translation>Não conectar automaticamente</translation>
     </message>
     <message>
         <location filename="../src/main.cpp" line="163"/>
         <source>Force OpenGL SL version 1.20</source>
-        <translation type="unfinished"></translation>
+        <translation>Forçar OpenGL SL versão 1.20</translation>
     </message>
     <message>
         <location filename="../src/main.cpp" line="165"/>
         <source>Force OpenGL SL version 1.50</source>
-        <translation type="unfinished"></translation>
+        <translation>Forçar OpenGL SL versão 1.50</translation>
     </message>
     <message>
         <location filename="../src/main.cpp" line="170"/>
         <source>Define the system font</source>
-        <translation type="unfinished"></translation>
+        <translation>Definir a fonte do sistema</translation>
     </message>
     <message>
         <location filename="../src/main.cpp" line="171"/>
         <source>Font</source>
-        <translation type="unfinished"></translation>
+        <translation>Fonte</translation>
     </message>
     <message>
         <location filename="../src/main.cpp" line="175"/>
         <source>Set the font size (default = %1, 0: automatic from dpi)</source>
-        <translation type="unfinished"></translation>
+        <translation>Definir o tamanho da fonte (padrão = %1, 0: automático a partir de dpi)</translation>
     </message>
     <message>
         <location filename="../src/main.cpp" line="177"/>
         <source>Size</source>
-        <translation type="unfinished"></translation>
+        <translation>Tamanho</translation>
     </message>
     <message>
         <location filename="../src/main.cpp" line="181"/>
         <source>Set the font weight (default = %1)</source>
-        <translation type="unfinished"></translation>
+        <translation>Definir o peso da fonte (padrão = %1)</translation>
     </message>
     <message>
         <location filename="../src/main.cpp" line="183"/>
         <source>Weight</source>
-        <translation type="unfinished"></translation>
+        <translation>Peso</translation>
     </message>
     <message>
         <location filename="../src/main.cpp" line="186"/>
         <source>Set the font condensed value (default = %1)</source>
-        <translation type="unfinished"></translation>
+        <translation>Definir o valor condensado da fonte (padrão = %1)</translation>
     </message>
     <message>
         <location filename="../src/main.cpp" line="187"/>
         <source>Condensed</source>
-        <translation type="unfinished"></translation>
+        <translation>Condensado</translation>
     </message>
     <message>
         <location filename="../src/main.cpp" line="190"/>
         <source>Reset persistent settings, start with default</source>
-        <translation type="unfinished"></translation>
+        <translation>Redefinir configurações persistentes, iniciar com o padrão</translation>
     </message>
     <message>
         <location filename="../src/main.cpp" line="193"/>
         <source>Verbose tracing of program startup, ui and processing steps</source>
-        <translation type="unfinished"></translation>
+        <translation>Rastreamento detalhado da inicialização do programa, da interface e das etapas de processamento</translation>
     </message>
     <message>
         <location filename="../src/main.cpp" line="194"/>
         <source>Level</source>
-        <translation type="unfinished"></translation>
+        <translation>Nível</translation>
     </message>
 </context>
 </TS>

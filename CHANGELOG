@@ -1,3 +1,6 @@
+2026-12-06 (43ab9d8): Merge pull request #482 from Belerafon/fix-windows-maximized-restore
+2026-11-10 (d5a9647): Fix Windows crash when restoring a maximized window
+2026-10-11 (00a622a): fix workflow stale runner error (missing token permissions)
 2026-10-08 (d2ac834): ci: make macOS codesign verification non-fatal on ad-hoc signing (#478)
 2026-10-08 (059be93): Merge pull request #477 from OpenHantek/topic/mingw-ucrt64-portable-and-cleanups
 2026-10-08 (112713e): refactor, CI, docs, cleanups: per-object verbosity, remove dead code/assets, update translations; re-enable MinGW on UCRT64, fix Windows packaging/docs, drop dead build_check links

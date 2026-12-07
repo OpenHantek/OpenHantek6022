@@ -11,9 +11,10 @@ Text without translation is displayed in the (English) original.
 
 If a translation exists for your language, it will be used automatically.
 
-To use OpenHantek6022 with the original English text, call it with `LANGUAGE= LANG=C OpenHantek`,
-friends of Italian ~~Opera~~ language use `LANGUAGE= LANG=it OpenHantek`.
-On some systems (e.g. KDE) unsetting `LANGUAGE` with `LANGUAGE=` is necessary because this variable hides the effect of `LANG=xx`.
+To use OpenHantek6022 with the original English text, call it with `LANGUAGE= LANG=C.UTF-8 OpenHantek`,
+friends of Italian ~~Opera~~ language use `LANGUAGE= LANG=it_IT.UTF-8 OpenHantek`.
+On some systems (e.g. KDE) unsetting `LANGUAGE` with `LANGUAGE=` is necessary because this variable hides the effect of `LANG=xx_YY.UTF-8`.
+Qt6 requires a UTF-8 locale: use the full `ll_CC.UTF-8` name, otherwise Qt warns and falls back to `C.UTF-8`.
 
 ## Quick HowTo
 
