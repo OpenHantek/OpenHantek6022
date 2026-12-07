@@ -2320,12 +2320,12 @@
 <context>
     <name>ScopeDevice</name>
     <message>
-        <location filename="../src/usb/scopedevice.cpp" line="72"/>
+        <location filename="../src/usb/scopedevice.cpp" line="78"/>
         <source>Couldn&apos;t open device: device is no longer available</source>
         <translation>Impossible d&apos;ouvrir le périphérique : le périphérique n&apos;est plus disponible</translation>
     </message>
     <message>
-        <location filename="../src/usb/scopedevice.cpp" line="85"/>
+        <location filename="../src/usb/scopedevice.cpp" line="91"/>
         <source>Couldn&apos;t open device: %1</source>
         <translation>Impossible d&apos;ouvrir le périphérique : %1</translation>
     </message>

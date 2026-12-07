@@ -36,6 +36,7 @@ struct Raw {
     unsigned channels = 0;
     double samplerate = 0;
     unsigned oversampling = 0;
+    unsigned sampleCount = 0; ///< wanted net samples per channel at the raw rate
     unsigned gainValue[ 2 ] = { 1, 1 }; // 1,2,5,10,..
     unsigned gainIndex[ 2 ] = { 7, 7 }; // index 0..7
     unsigned tag = 0;
@@ -148,11 +149,21 @@ class HantekDsoControl : public QObject {
     /// \return The total number of samples the scope should return.
     unsigned getSampleCount() const { return isSingleChannel() ? getRecordLength() : getRecordLength() * specification->channels; }
 
-    /// adjust for skipping of minimal 2048 leading samples
-    unsigned grossSampleCount( unsigned net ) const { return ( ( net + 1024 ) / 1024 + 2 ) * 1024; }
+    /// Number of stream bytes at the start of a block that carry the
+    /// unreliable GPIF/FIFO start transient and must be dropped.
+    static constexpr unsigned SETTLE_BYTES = 4096;
 
-    /// calculate backwards to get multiples of 1000 (typical 20000 or 10000)
-    unsigned netSampleCount( unsigned gross ) const { return ( ( gross - 1024 ) / 1000 - 1 ) * 1000; }
+    /// Adjust for skipping the unsettled samples at the start of a block.
+    /// \param net       Wanted samples per channel.
+    /// \param channels  Number of active channels (the transient is in the
+    ///                  interleaved stream, so it is split between channels).
+    unsigned grossSampleCount( unsigned net, unsigned channels ) const {
+        unsigned gross = ( ( net + 1024 ) / 1024 + 2 ) * 1024;
+        const unsigned settle = ( SETTLE_BYTES + channels - 1 ) / channels;
+        if ( gross < net + settle )
+            gross = ( ( net + settle + 1023 ) / 1024 ) * 1024;
+        return gross;
+    }
 
     void updateInterval();
 

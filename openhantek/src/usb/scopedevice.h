@@ -7,6 +7,9 @@
 #include <QReadWriteLock>
 #include <QStringList>
 
+#include <atomic>
+#include <mutex>
+
 #ifdef Q_OS_FREEBSD
 #include <libusb.h>
 #else
@@ -34,7 +37,8 @@ class ScopeDevice : public QObject {
     Q_OBJECT
 
   public:
-    explicit ScopeDevice( DSOModel *model, libusb_device *device, unsigned findIteration = 0, int verboseLevel = 0 );
+    explicit ScopeDevice( DSOModel *model, libusb_device *device, libusb_context *context, unsigned findIteration = 0,
+                          int verboseLevel = 0 );
     explicit ScopeDevice( int verboseLevel = 0 );
     ScopeDevice( const ScopeDevice & ) = delete;
     ~ScopeDevice() override;
@@ -56,11 +60,7 @@ class ScopeDevice : public QObject {
     /// \brief Stop a long running (interruptible) bulk transfer
     void stopSampling() { stopTransfer = true; }
 
-    bool hasStopped() {
-        bool stopped = stopTransfer;
-        stopTransfer = false;
-        return stopped;
-    }
+    bool hasStopped() { return stopTransfer.exchange( false ); }
 
     /**
      * @return Return true if this device needs a firmware first
@@ -172,6 +172,7 @@ class ScopeDevice : public QObject {
     struct libusb_device_descriptor descriptor;
     libusb_device *device; ///< The USB handle for the oscilloscope
     libusb_device_handle *handle = nullptr;
+    libusb_context *context = nullptr; ///< The libusb context used for asynchronous transfers
     unsigned findIteration;
     int verboseLevel = 0;
     const UniqueUSBid uniqueUSBdeviceID;
@@ -208,8 +209,19 @@ class ScopeDevice : public QObject {
         return bulkTransfer( HANTEK_EP_IN, command->data(), command->size(), attempts );
     }
 
+    /// \brief Read a block with a pool of queued asynchronous bulk transfers.
+    ///
+    /// Small transfers are kept in flight so that the FX2 FIFO does not
+    /// overrun between two host transfers. See issue #485.
+    int bulkReadAsync( unsigned char *data, unsigned length, unsigned &received );
+
+    /// Synchronous libusb calls run their own event handling internally, so
+    /// they must not run while the asynchronous read handles events: a bulk
+    /// callback could otherwise be invoked on the wrong thread.
+    std::mutex usbLock;
+
     bool realHW = true;
-    bool stopTransfer = false;
+    std::atomic_bool stopTransfer{ false };
     bool disconnected = true;
     bool expectedDisconnect = false;
     QString serialNumber = "0000";

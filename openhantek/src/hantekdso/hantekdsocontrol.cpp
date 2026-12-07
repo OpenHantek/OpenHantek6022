@@ -530,7 +530,7 @@ void HantekDsoControl::enableSamplingUI( bool enabled ) {
 unsigned HantekDsoControl::getRecordLength() const {
     unsigned rawsize = getSamplesize();
     rawsize *= downsamplingNumber;         // take multiple samples for oversampling
-    rawsize = grossSampleCount( rawsize ); // adjust for skipping of minimal 2048 leading samples
+    rawsize = grossSampleCount( rawsize, isSingleChannel() ? 1 : 2 ); // drop the start transient
     if ( verboseLevel > 4 )
         qDebug() << "    HDC::getRecordLength() ->" << rawsize;
     return rawsize;
@@ -832,7 +832,7 @@ void HantekDsoControl::convertRawDataToSamples() {
         return;
     const unsigned rawOversampling = raw.oversampling;
     const bool freeRunning = rawSampleCount / rawOversampling < SAMPLESIZE; // amount needed for sw trigger
-    const unsigned sampleCount = freeRunning ? rawSampleCount : netSampleCount( rawSampleCount );
+    const unsigned sampleCount = freeRunning || raw.sampleCount == 0 ? rawSampleCount : raw.sampleCount;
     const unsigned resultSamples = freeRunning ? sampleCount / rawOversampling - 1 : sampleCount / rawOversampling;
     const unsigned skipSamples = rawSampleCount - sampleCount;
     if ( verboseLevel > 4 )

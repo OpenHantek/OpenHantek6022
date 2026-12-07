@@ -55,6 +55,7 @@ void CapturingThread::xferSamples() {
     hdc->raw.channels = channels;
     hdc->raw.samplerate = samplerate;
     hdc->raw.oversampling = oversampling;
+    hdc->raw.sampleCount = netSamplesize;
     hdc->raw.gainValue[ 0 ] = gainValue[ 0 ];
     hdc->raw.gainValue[ 1 ] = gainValue[ 1 ];
     hdc->raw.gainIndex[ 0 ] = gainIndex[ 0 ];
@@ -149,7 +150,8 @@ void CapturingThread::capture() {
     freeRun = hdc->triggerModeNONE() && realSlow;
     // sample step by step into the target if rollMode, else buffer and switch one big block
     dp = freeRun ? &hdc->raw.data : &data;
-    rawSamplesize = hdc->grossSampleCount( hdc->getSamplesize() * oversampling ) * channels;
+    netSamplesize = hdc->getSamplesize() * oversampling;
+    rawSamplesize = hdc->grossSampleCount( netSamplesize, channels ) * channels;
     dp->resize( rawSamplesize, 0x80 );
     if ( tag && freeRun ) // in free run mode transfer settings immediately
         xferSamples();

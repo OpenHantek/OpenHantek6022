@@ -1612,12 +1612,12 @@
 <context>
     <name>ScopeDevice</name>
     <message>
-        <location filename="../src/usb/scopedevice.cpp" line="72"/>
+        <location filename="../src/usb/scopedevice.cpp" line="78"/>
         <source>Couldn&apos;t open device: device is no longer available</source>
         <translation>Не вдалося відкрити пристрій: пристрій більше недоступний</translation>
     </message>
     <message>
-        <location filename="../src/usb/scopedevice.cpp" line="85"/>
+        <location filename="../src/usb/scopedevice.cpp" line="91"/>
         <source>Couldn&apos;t open device: %1</source>
         <translation>Не вдалося відкрити пристрій: %1</translation>
     </message>

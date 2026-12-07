@@ -23,6 +23,7 @@ class CapturingThread : public QThread {
     bool realSlow = false;
     double samplerate = 0;
     unsigned oversampling = 0;
+    unsigned netSamplesize = 0;
     unsigned rawSamplesize = 0;
     unsigned received = 0;
     unsigned gainValue[ 2 ] = { 0, 0 }; // 1,2,5,10,..

@@ -2236,12 +2236,12 @@
 <context>
     <name>ScopeDevice</name>
     <message>
-        <location filename="../src/usb/scopedevice.cpp" line="72"/>
+        <location filename="../src/usb/scopedevice.cpp" line="78"/>
         <source>Couldn&apos;t open device: device is no longer available</source>
         <translation>Não foi possível abrir o dispositivo: o dispositivo já não está disponível</translation>
     </message>
     <message>
-        <location filename="../src/usb/scopedevice.cpp" line="85"/>
+        <location filename="../src/usb/scopedevice.cpp" line="91"/>
         <source>Couldn&apos;t open device: %1</source>
         <translation>Não foi possível abrir o dispositivo: %1</translation>
     </message>

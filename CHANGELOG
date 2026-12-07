@@ -1,3 +1,4 @@
+2026-12-07 (811a10f): Update available l10n in README.md, add Dutch and Ukrainian
 2026-12-07 (0e77069): complete the l10n; add nl and uk translations
 2026-12-06 (43ab9d8): Merge pull request #482 from Belerafon/fix-windows-maximized-restore
 2026-11-10 (d5a9647): Fix Windows crash when restoring a maximized window
