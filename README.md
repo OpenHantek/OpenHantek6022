@@ -101,7 +101,7 @@ A [little HW modification](docs/HANTEK6022_Frequency_Generator_Modification.pdf)
 * The dock views on the main window can be [customized](https://github.com/OpenHantek/OpenHantek6022/issues/161#issuecomment-799597664) by dragging them around and stacking them.
   This allows a minimum window size of 800*300 for old laptops or workstation computers.
 * All settings will be saved to a configuration file and loaded again.
-* French, German, Italien, Russian and Spanish localisation complete; Chinese, Polish and Swedish is updated regularily; Portuguese translation ongoing - [volunteers welcome](openhantek/translations/Translation_HowTo.md)!
+* Localisation available for Chinese, Dutch, French, German, Italian, Polish, Portuguese (Brazilian), Russian, Spanish, Swedish and Ukrainian - [volunteers welcome](openhantek/translations/Translation_HowTo.md)!
 
 ## AC Coupling
 A [little HW modification](docs/HANTEK6022_AC_Modification.pdf) adds AC coupling. OpenHantek6022 supports this feature since v2.17-rc5 / FW0204.
