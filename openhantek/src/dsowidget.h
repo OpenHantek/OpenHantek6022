@@ -48,6 +48,7 @@ class DsoWidget : public QWidget {
 
   protected:
     virtual void showEvent( QShowEvent *event ) override;
+    void resizeEvent( QResizeEvent *event ) override;
     void setupSliders( Sliders &sliders );
     void adaptTriggerLevelSlider( DsoWidget::Sliders &sliders, ChannelID channel );
     void adaptTriggerPositionSlider();
@@ -66,6 +67,7 @@ class DsoWidget : public QWidget {
     QGridLayout *mainLayout; ///< The main layout for this widget
 
     QHBoxLayout *settingsLayout;        ///< The table for the settings info
+    QWidget *settingsTriggerBox;        ///< Fixed-width left half of the settings row
     QLabel *settingsTriggerLabel;       ///< The trigger details
     QLabel *settingsSamplesOnScreen;    ///< The displayed dots on screen
     QLabel *settingsSamplerateLabel;    ///< The samplerate

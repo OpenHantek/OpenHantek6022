@@ -75,7 +75,6 @@ DsoWidget::DsoWidget( DsoSettingsScope *scope, DsoSettingsView *view, const Dso:
 
     // The table for the settings at screen top
     settingsTriggerLabel = new QLabel();
-    settingsTriggerLabel->setMinimumWidth( 320 );
     settingsTriggerLabel->setIndent( 5 );
     settingsSamplesOnScreen = new QLabel();
     settingsSamplesOnScreen->setPalette( palette );
@@ -91,10 +90,19 @@ DsoWidget::DsoWidget( DsoSettingsScope *scope, DsoSettingsView *view, const Dso:
     swTriggerStatus->setMinimumWidth( 20 );
     swTriggerStatus->setAutoFillBackground( true );
     swTriggerStatus->setVisible( false );
+    // The trigger details have a variable width ("CH1 2.00 V 2.50 ms ..."),
+    // so give them a fixed half of the row. Then the white settings values
+    // to their right always start at the same position and no longer jump
+    // left/right when the yellow trigger text changes its width.
+    settingsTriggerBox = new QWidget();
+    QHBoxLayout *triggerBoxLayout = new QHBoxLayout( settingsTriggerBox );
+    triggerBoxLayout->setContentsMargins( 0, 0, 0, 0 );
+    triggerBoxLayout->setSpacing( 0 );
+    triggerBoxLayout->addWidget( swTriggerStatus, 0, Qt::AlignCenter );
+    triggerBoxLayout->addWidget( settingsTriggerLabel, 1, Qt::AlignLeft );
     settingsLayout = new QHBoxLayout();
-    settingsLayout->addWidget( swTriggerStatus, 0, Qt::AlignCenter );
-    settingsLayout->addWidget( settingsTriggerLabel, 0, Qt::AlignLeft );
-    settingsLayout->addWidget( settingsSamplesOnScreen, 1, Qt::AlignRight );
+    settingsLayout->addWidget( settingsTriggerBox, 0 );
+    settingsLayout->addWidget( settingsSamplesOnScreen, 1, Qt::AlignLeft );
     settingsLayout->addWidget( settingsSamplerateLabel, 1, Qt::AlignRight );
     settingsLayout->addWidget( settingsOversampleLabel, 1, Qt::AlignLeft );
     settingsLayout->addWidget( settingsTimebaseLabel, 1, Qt::AlignRight );
@@ -1107,6 +1115,19 @@ void DsoWidget::showEvent( QShowEvent *event ) {
 
     updateTriggerSource();
     adaptTriggerPositionSlider();
+}
+
+
+void DsoWidget::resizeEvent( QResizeEvent *event ) {
+    QWidget::resizeEvent( event );
+    // Keep the four white settings values anchored at the horizontal center.
+    // The trigger details on the left have a variable width, so instead of
+    // letting them push the values around, reserve the left half of the row
+    // for them. The values to the right then always start at 50% of the width.
+    const QMargins mainMargins = mainLayout->contentsMargins();
+    const QMargins settingsMargins = settingsLayout->contentsMargins();
+    const int available = width() - mainMargins.left() - mainMargins.right() - settingsMargins.left() - settingsMargins.right();
+    settingsTriggerBox->setFixedWidth( qMax( available / 2, 320 ) );
 }
 
 
