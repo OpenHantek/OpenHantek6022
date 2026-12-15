@@ -555,7 +555,7 @@ int main( int argc, char *argv[] ) {
     openHantekMainWindow.show();
 
     //////// MCP server for AI assistants: on stdin/stdout with --mcp, always on the local socket
-    McpServer mcpServer( &openHantekMainWindow, &settings, &dsoControl );
+    McpServer mcpServer( &openHantekMainWindow, &settings, &dsoControl, mcp && headless );
     QObject::connect( &postProcessing, &PostProcessing::processingFinished, &mcpServer, &McpServer::setResult );
     Mcp::Host mcpHost( &mcpServer, mcp, mcp && headless );
 

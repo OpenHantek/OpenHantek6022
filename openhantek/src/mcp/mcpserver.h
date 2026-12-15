@@ -28,7 +28,9 @@ class McpServer : public QObject {
     Q_OBJECT
 
   public:
-    McpServer( MainWindow *mainWindow, DsoSettings *settings, HantekDsoControl *dsoControl, QObject *parent = nullptr );
+    /// \param headless no visible window (--headless): the instructions tell the assistant how to show results
+    McpServer( MainWindow *mainWindow, DsoSettings *settings, HantekDsoControl *dsoControl, bool headless = false,
+               QObject *parent = nullptr );
 
     /// Handle one JSON-RPC message and return the reply, or an empty array for a notification.
     QByteArray handleMessage( const QByteArray &message );
@@ -57,5 +59,6 @@ class McpServer : public QObject {
     MainWindow *mainWindow;
     DsoSettings *settings;
     HantekDsoControl *dsoControl;
+    bool headless;
     std::shared_ptr< PPresult > result;
 };

@@ -33,6 +33,9 @@ There are two ways to use it:
   If `QT_QPA_PLATFORM` is already set, `--headless` leaves it unchanged.
   `--headless` only has an effect together with `--mcp`.
   For Claude Code: `claude mcp add openhantek -- OpenHantek --mcp --headless`
+- The MCP welcome message (`instructions`) tells the assistant which mode is active. Headless, it should not
+  expect screenshots but record a measurement series with `get_measurements` and `get_waveform` and plot it,
+  e.g. with Python and matplotlib.
 - If OpenHantek is already running, `--mcp` connects to that instance and only forwards the messages.
   The running instance listens on a local socket that only your user can open
   (`$XDG_RUNTIME_DIR/openhantek6022-mcp.sock` on Linux, a named pipe on Windows).

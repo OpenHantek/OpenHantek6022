@@ -81,8 +81,9 @@ int closestStep( const std::vector< double > &steps, double factor, double value
 } // namespace
 
 
-McpServer::McpServer( MainWindow *mainWindow, DsoSettings *settings, HantekDsoControl *dsoControl, QObject *parent )
-    : QObject( parent ), mainWindow( mainWindow ), settings( settings ), dsoControl( dsoControl ) {}
+McpServer::McpServer( MainWindow *mainWindow, DsoSettings *settings, HantekDsoControl *dsoControl, bool headless,
+                      QObject *parent )
+    : QObject( parent ), mainWindow( mainWindow ), settings( settings ), dsoControl( dsoControl ), headless( headless ) {}
 
 
 void McpServer::setResult( std::shared_ptr< PPresult > newResult ) { result = newResult; }
@@ -119,14 +120,25 @@ QJsonObject McpServer::dispatch( const QString &method, const QJsonObject &param
                                  QString &errorText ) {
     if ( method == "initialize" ) {
         QString requested = params.value( "protocolVersion" ).toString();
+        QString instructions =
+            "OpenHantek6022 controls a USB oscilloscope. Call get_state first: it lists channels, the selectable "
+            "volts/div, time base and trigger. get_measurements gives Vpp, DC, RMS and frequency per channel as numbers, "
+            "get_waveform the voltage samples of a channel. ";
+        if ( headless )
+            instructions +=
+                "OpenHantek runs headless: there is no window and nobody watches the scope. Do not expect screenshots: "
+                "the screenshot tool only returns a simplified software rendering of the scope screen. To evaluate or "
+                "show results, record a measurement series with get_measurements and get_waveform and plot it, "
+                "e.g. with Python and matplotlib.";
+        else
+            instructions += "The user watches the OpenHantek window: changes act like operating the GUI and are visible to "
+                            "the user. screenshot shows what the user sees. For evaluations, record a measurement series "
+                            "with get_measurements and get_waveform and plot it, e.g. with Python and matplotlib.";
         return QJsonObject{
             { "protocolVersion", SUPPORTED_PROTOCOL_VERSIONS.contains( requested ) ? requested : PROTOCOL_VERSION },
             { "capabilities", QJsonObject{ { "tools", QJsonObject{ { "listChanged", false } } } } },
             { "serverInfo", QJsonObject{ { "name", "OpenHantek6022" }, { "version", QString( VERSION ) } } },
-            { "instructions",
-              "OpenHantek6022 controls a USB oscilloscope. Call get_state first: it lists channels, the selectable "
-              "volts/div, time base and trigger. get_measurements gives Vpp, DC, RMS and frequency per channel as numbers, "
-              "screenshot shows the screen. Changes act like the user operating the GUI and are visible to the user." } };
+            { "instructions", instructions } };
     }
     if ( method == "ping" )
         return QJsonObject();
