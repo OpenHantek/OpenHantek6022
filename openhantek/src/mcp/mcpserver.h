@@ -1,0 +1,57 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+
+#pragma once
+
+#include <QJsonArray>
+#include <QJsonObject>
+#include <QObject>
+
+#include <memory>
+
+class DsoSettings;
+class HantekDsoControl;
+class MainWindow;
+class PPresult;
+
+/// \brief Model Context Protocol (MCP) server for OpenHantek.
+///
+/// Lets an AI assistant look at the scope (screenshot, settings, measurements, waveform) and operate it
+/// (channels, time base, trigger, start/stop). Every change goes through the same widgets and signals as a
+/// user action, so GUI, settings and device stay consistent.
+///
+/// The server only speaks JSON-RPC 2.0; the transports (stdio, local socket) are in mcptransport.h.
+/// All calls run in the GUI thread.
+class McpServer : public QObject {
+    Q_OBJECT
+
+  public:
+    McpServer( MainWindow *mainWindow, DsoSettings *settings, HantekDsoControl *dsoControl, QObject *parent = nullptr );
+
+    /// Handle one JSON-RPC message and return the reply, or an empty array for a notification.
+    QByteArray handleMessage( const QByteArray &message );
+
+  public slots:
+    /// Keep the latest post processing result for measurements and waveforms.
+    void setResult( std::shared_ptr< PPresult > result );
+
+  private:
+    QJsonObject dispatch( const QString &method, const QJsonObject &params, bool &ok, int &errorCode, QString &errorText );
+    QJsonArray toolList() const;
+    QJsonObject callTool( const QString &name, const QJsonObject &args );
+
+    QJsonObject toolGetState();
+    QJsonObject toolGetMeasurements();
+    QJsonObject toolGetWaveform( const QJsonObject &args );
+    QJsonObject toolScreenshot( const QJsonObject &args );
+    QJsonObject toolSetChannel( const QJsonObject &args );
+    QJsonObject toolSetHorizontal( const QJsonObject &args );
+    QJsonObject toolSetTrigger( const QJsonObject &args );
+    QJsonObject toolSetSampling( const QJsonObject &args );
+
+    int channelArgument( const QJsonObject &args, QString &error ) const;
+
+    MainWindow *mainWindow;
+    DsoSettings *settings;
+    HantekDsoControl *dsoControl;
+    std::shared_ptr< PPresult > result;
+};

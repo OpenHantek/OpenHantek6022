@@ -51,6 +51,8 @@
 
 // GUI
 #include "mainwindow.h"
+#include "mcp/mcpserver.h"
+#include "mcp/mcptransport.h"
 #include "selectdevice/selectsupporteddevice.h"
 
 // OpenGL setup
@@ -94,6 +96,7 @@ int main( int argc, char *argv[] ) {
     // verboseLevel allows the fine granulated tracing of the program for easy testing and debugging
     // 0: quiet; 1,2: startup; 3,4: + user actions; 5,6: + data processing; 7 + USB
     int verboseLevel = 0;
+    bool mcp = false; // serve the Model Context Protocol on stdin/stdout
     QString font = defaultFont;         // defined in viewsettings.h
     int fontSize = defaultFontSize;     // defined in viewsettings.h
     int fontWeight = defaultFontWeight; // defined in viewsettings.h
@@ -193,6 +196,10 @@ int main( int argc, char *argv[] ) {
             "verbose", QCoreApplication::translate( "main", "Verbose tracing of program startup, ui and processing steps" ),
             QCoreApplication::translate( "main", "Level" ) );
         p.addOption( verboseOption );
+        QCommandLineOption mcpOption(
+            "mcp", QCoreApplication::translate( "main", "Serve the Model Context Protocol on stdin/stdout for AI assistants, "
+                                                        "connect to a running instance if there is one" ) );
+        p.addOption( mcpOption );
         p.process( parserApp );
         if ( p.isSet( configFileOption ) )
             configFileName = p.value( "config" );
@@ -213,7 +220,15 @@ int main( int argc, char *argv[] ) {
         if ( p.isSet( verboseOption ) )
             verboseLevel = p.value( "verbose" ).toInt();
         resetSettings = p.isSet( resetSettingsOption );
+        mcp = p.isSet( mcpOption );
     } // ... and forget the no more needed variables
+
+    if ( mcp ) {
+        int bridgeStatus = Mcp::runBridge( argc, argv ); // forward to a running instance, if there is one
+        if ( bridgeStatus >= 0 )
+            return bridgeStatus;
+        Mcp::reserveStdout(); // only MCP messages on stdout from now on
+    }
 
 
     if ( verboseLevel ) {
@@ -525,6 +540,11 @@ int main( int argc, char *argv[] ) {
     QObject::connect( &exportRegistry, &ExporterRegistry::exporterStatusChanged, &openHantekMainWindow,
                       &MainWindow::exporterStatusChanged );
     openHantekMainWindow.show();
+
+    //////// MCP server for AI assistants: on stdin/stdout with --mcp, always on the local socket
+    McpServer mcpServer( &openHantekMainWindow, &settings, &dsoControl );
+    QObject::connect( &postProcessing, &PostProcessing::processingFinished, &mcpServer, &McpServer::setResult );
+    Mcp::Host mcpHost( &mcpServer, mcp );
 
     //////// Start DSO thread and go into GUI main loop
     if ( verboseLevel )

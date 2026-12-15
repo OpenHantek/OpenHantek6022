@@ -1,0 +1,49 @@
+---
+layout: default
+---
+# Remote control for AI assistants (MCP)
+
+OpenHantek6022 includes a [Model Context Protocol](https://modelcontextprotocol.io) server.
+An AI assistant can look at the scope (screenshot, settings, measurements, waveform data)
+and operate it (channels, time base, trigger, start/stop) while you watch the GUI.
+
+## Start
+
+The assistant starts OpenHantek itself with the command line option `--mcp`
+and talks to it over stdin/stdout. For [Claude Code](https://claude.com/claude-code):
+
+    claude mcp add openhantek -- OpenHantek --mcp
+
+Other MCP clients take the same command, e.g. in a JSON configuration:
+
+    { "mcpServers": { "openhantek": { "command": "OpenHantek", "args": [ "--mcp" ] } } }
+
+- If OpenHantek is not running yet, `--mcp` starts the normal GUI and serves MCP in addition.
+  When the assistant ends the session, the GUI keeps running.
+- If OpenHantek is already running, `--mcp` connects to that instance and only forwards the messages.
+  The running instance listens on a local socket that only your user can open
+  (`$XDG_RUNTIME_DIR/openhantek6022-mcp.sock` on Linux, a named pipe on Windows).
+  No network port is opened.
+
+## Tools
+
+| Tool | Purpose |
+|---|---|
+| `get_state` | Device, sampling state, channel settings with the selectable V/div steps, time base, trigger |
+| `get_measurements` | Vpp, min, max, DC, AC RMS, RMS, frequency, pulse widths per channel; trigger status |
+| `get_waveform` | Voltage samples of one channel, reduced to at most `max_points` |
+| `screenshot` | PNG of the window (`area: "window"`) or of the scope screen only (`area: "scope"`) |
+| `set_channel` | `enabled`, `volts_per_div`, `coupling`, `probe`, `offset_div`, `inverted` |
+| `set_horizontal` | `timebase` (s/div), `samplerate` (S/s) |
+| `set_trigger` | `mode`, `source`, `slope`, `level` (V), `position` (0 = left, 0.5 = centre, 1 = right) |
+| `set_sampling` | Start or stop the acquisition |
+
+Every change goes through the same widgets and signals as a mouse click,
+so the GUI, the saved settings and the device stay consistent.
+
+## Implementation
+
+`openhantek/src/mcp/mcpserver.*` handles JSON-RPC 2.0 and the tools,
+`openhantek/src/mcp/mcptransport.*` the stdio and local socket transports.
+Messages are newline delimited JSON as defined by the MCP stdio transport.
+With `--mcp` stdout carries only MCP messages; other output goes to stderr.

@@ -26,6 +26,7 @@ Q_DECLARE_METATYPE( std::vector< double > )
 /// It contains the settings for the timebase and the display format.
 class HorizontalDock : public QDockWidget {
     Q_OBJECT
+    friend class McpServer; // operates the widgets like a user
 
   public:
     /// \brief Initializes the horizontal axis docking window.
