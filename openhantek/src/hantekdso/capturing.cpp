@@ -224,7 +224,7 @@ unsigned CapturingThread::getRealSamples( ScopeDevice *device ) {
 unsigned CapturingThread::getRealSamples6082( ScopeDevice *device ) {
     hdc->raw.received = 0;
     if ( !dso6082 || dso6082->getDevice() != device ) {
-        dso6082.reset( new Hantek::Dso6082( device ) );
+        dso6082.reset( new Dso6082Device( device ) );
         dso6082Configured = false;
         dso6082->flush();
         int errorCode = dso6082->readCalibration();

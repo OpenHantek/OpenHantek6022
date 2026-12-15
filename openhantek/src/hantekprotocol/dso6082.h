@@ -3,10 +3,7 @@
 #pragma once
 
 #include <cstdint>
-#include <functional>
 #include <vector>
-
-class ScopeDevice;
 
 namespace Hantek {
 
@@ -16,8 +13,9 @@ namespace Hantek {
 /// works block oriented: configure, start, (force) trigger, wait until the block is ready,
 /// read it. See 6082BE.md in the project root for the protocol description.
 ///
-/// The static functions encode the protocol without USB access, they are unit tested
-/// against byte sequences recorded from the Hantek SDK (tests/dso6082/).
+/// This class only encodes and decodes the protocol (no USB access), it is unit tested against
+/// byte sequences recorded from the Hantek SDK (tests/dso6082/). The USB communication is
+/// done by Dso6082Device (hantekdso/dso6082device.h).
 class Dso6082 {
   public:
     /// Number of volts/div steps of the hardware (10 mV .. 5 V)
@@ -26,6 +24,23 @@ class Dso6082 {
     static constexpr unsigned BLOCK_SAMPLES = 32768;
     /// Number of (min, max) offset calibration pairs: CH1 0..8, CH2 9..17, EXT 18..19
     static constexpr unsigned CAL_PAIRS = 20;
+
+    /// Bulk command codes (first byte of each command on EP2 OUT)
+    enum BulkCode : uint8_t {
+        SETFILTER = 0x00,
+        FORCETRIGGER = 0x02,
+        STARTSAMPLING = 0x03,
+        ENABLETRIGGER = 0x04,
+        GETDATA = 0x05,
+        GETCAPTURESTATE = 0x06,
+        SETGAIN = 0x07,
+        SETCHANNELS = 0x0b,
+        SETTRIGGER = 0x0c,
+        SETRECORDLENGTH = 0x0d,
+        SETSAMPLERATE = 0x0e,
+        SETTRIGGERPOSITION = 0x0f,
+        SETOFFSET = 0x12,
+    };
 
     struct Settings {
         uint8_t vdiv[ 2 ] = { 6, 6 };  ///< volts/div index 0..8 (10 mV .. 5 V)
@@ -72,39 +87,6 @@ class Dso6082 {
     /// \return number of bytes written to `out`
     static unsigned deinterleave( const uint8_t *block, unsigned newest, unsigned samples, unsigned channels,
                                   uint8_t *out );
-
-    // --- USB communication ---
-
-    explicit Dso6082( ScopeDevice *device ) : device( device ) {}
-
-    /// Discard data that a previous, interrupted session left in the IN endpoint.
-    void flush();
-
-    /// Read the offset calibration from the scope. Returns < 0 on USB error.
-    int readCalibration();
-
-    /// Send the complete configuration. Returns < 0 on USB error.
-    int configure( const Settings &settings );
-
-    /// Capture one forced block and store it in `data`, interleaved as CH1, CH2, CH1, ...
-    /// (or CH1 only if `channels` is 1). `samples` per channel are stored (<= BLOCK_SAMPLES).
-    /// `abort` is polled while waiting for the block.
-    /// \return number of bytes stored, or a libusb error code (< 0)
-    int acquire( unsigned char *data, unsigned samples, unsigned channels, const std::function< bool() > &abort );
-
-    ScopeDevice *getDevice() const { return device; }
-    bool hasValidCalibration() const { return calibrationValid; }
-
-  private:
-    int command( const std::vector< uint8_t > &bytes );
-    int captureState( uint8_t &state, unsigned &position );
-    int setRelays( uint8_t bits );
-    uint16_t offsetDacFor( unsigned pair, unsigned position ) const;
-
-    ScopeDevice *device;
-    bool calibrationValid = false;
-    uint16_t calibration[ CAL_PAIRS ][ 2 ] = {};
-    std::vector< uint8_t > block;
 };
 
 } // namespace Hantek

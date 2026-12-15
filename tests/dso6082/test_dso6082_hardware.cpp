@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-// Hardware test of the C++ protocol implementation (hantekprotocol/dso6082.cpp) through
+// Hardware test of the C++ implementation (hantekprotocol/dso6082, hantekdso/dso6082device) through
 // ScopeDevice, i.e. the code path OpenHantek uses. Needs a DSO-6082BE with loaded firmware,
 // the probe of CH1 (1x) on the probe compensation output and CH2 open; skipped otherwise.
 // utils/dso6082be/test_hardware.py covers the protocol in more depth with a Python driver.
 
+#include "hantekdso/dso6082device.h"
 #include "hantekdso/dsomodel.h"
 #include "hantekdso/models/modelDEMO.h"
 #include "hantekprotocol/dso6082.h"
@@ -81,7 +82,7 @@ class TestDso6082Hardware : public QObject {
     libusb_context *context = nullptr;
     TestModel6082 model;
     std::unique_ptr< ScopeDevice > device;
-    std::unique_ptr< Dso6082 > scope;
+    std::unique_ptr< Dso6082Device > scope;
     std::vector< uint8_t > data = std::vector< uint8_t >( 2 * Dso6082::BLOCK_SAMPLES );
 
     std::vector< uint8_t > capture( const Dso6082::Settings &settings ) {
@@ -110,7 +111,7 @@ class TestDso6082Hardware : public QObject {
             QSKIP( "no DSO-6082BE with firmware (04b5:6081) connected" );
         QString error;
         QVERIFY2( device->connectDevice( error ), qPrintable( error ) );
-        scope.reset( new Dso6082( device.get() ) );
+        scope.reset( new Dso6082Device( device.get() ) );
         scope->flush();
     }
 

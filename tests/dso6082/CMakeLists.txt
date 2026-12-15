@@ -1,10 +1,9 @@
 # Protocol encoding of the DSO-6082BE, checked against byte sequences recorded from the Hantek SDK.
-# Needs no scope and no USB: dso6082.cpp is compiled without its USB part.
+# Needs no scope and no USB.
 add_executable(test_dso6082
     test_dso6082.cpp
     ${CMAKE_SOURCE_DIR}/openhantek/src/hantekprotocol/dso6082.cpp
 )
-target_compile_definitions(test_dso6082 PRIVATE DSO6082_PROTOCOL_ONLY)
 target_include_directories(test_dso6082 PRIVATE ${CMAKE_SOURCE_DIR}/openhantek/src)
 target_link_libraries(test_dso6082 PRIVATE Qt6::Test)
 set_target_properties(test_dso6082 PROPERTIES AUTOMOC ON)
@@ -19,6 +18,7 @@ if(NOT MSVC)
     add_executable(test_dso6082_hardware
         test_dso6082_hardware.cpp
         ${SRC}/hantekprotocol/dso6082.cpp
+        ${SRC}/hantekdso/dso6082device.cpp
         ${SRC}/hantekprotocol/controlcommand.cpp
         ${SRC}/hantekprotocol/controlStructs.cpp
         ${SRC}/hantekdso/controlspecification.cpp

@@ -3,7 +3,7 @@
 #pragma once
 
 #include "hantekdsocontrol.h"
-#include "hantekprotocol/dso6082.h"
+#include "dso6082device.h"
 
 #include <memory>
 
@@ -38,7 +38,7 @@ class CapturingThread : public QThread {
     std::vector< unsigned char > data;
     std::vector< unsigned char > *dp = &data;
     // DSO-6082BE: bulk protocol translation of the control commands
-    std::unique_ptr< Hantek::Dso6082 > dso6082;
+    std::unique_ptr< Dso6082Device > dso6082;
     Hantek::Dso6082::Settings dso6082Settings;
     bool dso6082Configured = false;
 };
