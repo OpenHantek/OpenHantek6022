@@ -9,6 +9,9 @@
 #include <memory>
 
 class DsoSettings;
+class DsoWidget;
+class QPixmap;
+class QWidget;
 class HantekDsoControl;
 class MainWindow;
 class PPresult;
@@ -48,6 +51,7 @@ class McpServer : public QObject {
     QJsonObject toolSetTrigger( const QJsonObject &args );
     QJsonObject toolSetSampling( const QJsonObject &args );
 
+    void paintScope( QPixmap &pixmap, QWidget *target, DsoWidget *dsoWidget );
     int channelArgument( const QJsonObject &args, QString &error ) const;
 
     MainWindow *mainWindow;

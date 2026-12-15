@@ -18,8 +18,21 @@ Other MCP clients take the same command, e.g. in a JSON configuration:
 
     { "mcpServers": { "openhantek": { "command": "OpenHantek", "args": [ "--mcp" ] } } }
 
-- If OpenHantek is not running yet, `--mcp` starts the normal GUI and serves MCP in addition.
+There are two ways to use it:
+
+| Command | Window | Use |
+|---|---|---|
+| `OpenHantek --mcp` | visible | You watch and can operate the scope while the assistant works |
+| `OpenHantek --mcp --headless` | none | Pure MCP service, e.g. for automated measurements or a remote machine |
+
+- If OpenHantek is not running yet, `--mcp` starts the GUI and serves MCP in addition.
   When the assistant ends the session, the GUI keeps running.
+- `--headless` uses the Qt offscreen platform (`QT_QPA_PLATFORM=offscreen`): Qt renders into its own
+  framebuffer and needs no display. The offscreen platform has no OpenGL, so the screenshot tool draws
+  the grid and traces of the scope screen itself; everything else looks like the GUI.
+  If `QT_QPA_PLATFORM` is already set, `--headless` leaves it unchanged.
+  `--headless` only has an effect together with `--mcp`.
+  For Claude Code: `claude mcp add openhantek -- OpenHantek --mcp --headless`
 - If OpenHantek is already running, `--mcp` connects to that instance and only forwards the messages.
   The running instance listens on a local socket that only your user can open
   (`$XDG_RUNTIME_DIR/openhantek6022-mcp.sock` on Linux, a named pipe on Windows).

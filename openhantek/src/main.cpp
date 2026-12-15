@@ -97,6 +97,7 @@ int main( int argc, char *argv[] ) {
     // 0: quiet; 1,2: startup; 3,4: + user actions; 5,6: + data processing; 7 + USB
     int verboseLevel = 0;
     bool mcp = false; // serve the Model Context Protocol on stdin/stdout
+    bool headless = false; // with mcp: no visible window
     QString font = defaultFont;         // defined in viewsettings.h
     int fontSize = defaultFontSize;     // defined in viewsettings.h
     int fontWeight = defaultFontWeight; // defined in viewsettings.h
@@ -200,6 +201,9 @@ int main( int argc, char *argv[] ) {
             "mcp", QCoreApplication::translate( "main", "Serve the Model Context Protocol on stdin/stdout for AI assistants, "
                                                         "connect to a running instance if there is one" ) );
         p.addOption( mcpOption );
+        QCommandLineOption headlessOption(
+            "headless", QCoreApplication::translate( "main", "With --mcp: run without a visible window (Qt offscreen platform)" ) );
+        p.addOption( headlessOption );
         p.process( parserApp );
         if ( p.isSet( configFileOption ) )
             configFileName = p.value( "config" );
@@ -221,6 +225,7 @@ int main( int argc, char *argv[] ) {
             verboseLevel = p.value( "verbose" ).toInt();
         resetSettings = p.isSet( resetSettingsOption );
         mcp = p.isSet( mcpOption );
+        headless = p.isSet( headlessOption );
     } // ... and forget the no more needed variables
 
     if ( mcp ) {
@@ -228,6 +233,14 @@ int main( int argc, char *argv[] ) {
         if ( bridgeStatus >= 0 )
             return bridgeStatus;
         Mcp::reserveStdout(); // only MCP messages on stdout from now on
+        // Qt renders into its offscreen framebuffer. QOpenGLWidget is not supported there, and with GLX from a
+        // display it even crashes, so the scope screen runs without OpenGL: the MCP screenshot draws the traces.
+        if ( headless && !qEnvironmentVariableIsSet( "QT_QPA_PLATFORM" ) ) {
+            qputenv( "QT_QPA_PLATFORM", "offscreen" );
+            qunsetenv( "DISPLAY" );
+        }
+    } else if ( headless ) {
+        qWarning() << "--headless is only used together with --mcp";
     }
 
 

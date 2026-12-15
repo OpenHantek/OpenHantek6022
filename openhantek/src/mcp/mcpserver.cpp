@@ -13,7 +13,10 @@
 #include "widgets/levelslider.h"
 #include "viewconstants.h"
 
+#include "glscope.h"
+
 #include <QBuffer>
+#include <QPainter>
 #include <QCheckBox>
 #include <QComboBox>
 #include <QJsonDocument>
@@ -335,6 +338,9 @@ QJsonObject McpServer::toolScreenshot( const QJsonObject &args ) {
             widget = dsoWidget;
     }
     QPixmap pixmap = widget->grab();
+    DsoWidget *dsoWidget = mainWindow->findChild< DsoWidget * >();
+    if ( dsoWidget && dsoWidget->mainScope && !dsoWidget->mainScope->isValid() ) // no OpenGL, e.g. --headless
+        paintScope( pixmap, widget, dsoWidget );
     QByteArray png;
     QBuffer buffer( &png );
     buffer.open( QIODevice::WriteOnly );
@@ -343,6 +349,44 @@ QJsonObject McpServer::toolScreenshot( const QJsonObject &args ) {
                                                               { "data", QString::fromLatin1( png.toBase64() ) },
                                                               { "mimeType", "image/png" } } } },
                         { "isError", false } };
+}
+
+
+void McpServer::paintScope( QPixmap &pixmap, QWidget *target, DsoWidget *dsoWidget ) {
+    // Without OpenGL the scope screen stays empty: draw grid and traces with QPainter instead.
+    GlScope *scopeWidget = dsoWidget->mainScope;
+    QRectF r( scopeWidget->mapTo( target, QPoint( 0, 0 ) ), scopeWidget->size() );
+    r = r.adjusted( 0.5, 0.5, -0.5, -0.5 );
+    const DsoSettingsColorValues *colors = settings->view.colors;
+    auto toPixel = [ &r ]( double x, double y ) {
+        return QPointF( r.left() + ( x - MARGIN_LEFT ) / DIVS_TIME * r.width(),
+                        r.top() + ( MARGIN_TOP - y ) / DIVS_VOLTAGE * r.height() );
+    };
+    QPainter painter( &pixmap );
+    painter.setRenderHint( QPainter::Antialiasing, true );
+    painter.fillRect( r, colors->background );
+    painter.setPen( QPen( colors->grid, 0, Qt::DotLine ) );
+    for ( int x = 1; x < int( DIVS_TIME ); ++x )
+        painter.drawLine( toPixel( MARGIN_LEFT + x, MARGIN_BOTTOM ), toPixel( MARGIN_LEFT + x, MARGIN_TOP ) );
+    for ( int y = 1; y < int( DIVS_VOLTAGE ); ++y )
+        painter.drawLine( toPixel( MARGIN_LEFT, MARGIN_BOTTOM + y ), toPixel( MARGIN_RIGHT, MARGIN_BOTTOM + y ) );
+    painter.setPen( QPen( colors->axes, 0 ) );
+    painter.drawLine( toPixel( 0, MARGIN_BOTTOM ), toPixel( 0, MARGIN_TOP ) );
+    painter.drawLine( toPixel( MARGIN_LEFT, 0 ), toPixel( MARGIN_RIGHT, 0 ) );
+    painter.setPen( QPen( colors->border, 0 ) );
+    painter.drawRect( r );
+    if ( !result )
+        return;
+    painter.setClipRect( r );
+    for ( size_t ch = 0; ch < result->vaChannelVoltage.size() && ch < settings->scope.voltage.size(); ++ch ) {
+        if ( !settings->scope.voltage[ ch ].used || ch >= colors->voltage.size() )
+            continue;
+        QPolygonF trace;
+        for ( const QVector3D &point : result->vaChannelVoltage[ ch ] )
+            trace << toPixel( double( point.x() ), double( point.y() ) );
+        painter.setPen( QPen( colors->voltage[ ch ], 1.5 ) );
+        painter.drawPolyline( trace );
+    }
 }
 
 
