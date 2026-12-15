@@ -53,6 +53,9 @@ struct ControlSpecification {
     /// DSO6022 has calibration in small EEPROM, DDS120 has big fw EEPROM
     bool hasCalibrationEEPROM = true;
     bool isDemoDevice = false;
+    /// DSO-6082BE: stock Hantek firmware with bulk command protocol and block capture.
+    /// The 6022 control commands are translated in the capturing thread, never sent.
+    bool hasBulkProtocol6082 = false;
     /// The sample values for one div
     typedef std::vector< double > VoltageScale;
     std::vector< VoltageScale > voltageScale; // Per channel

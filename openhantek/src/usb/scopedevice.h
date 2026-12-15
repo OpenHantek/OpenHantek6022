@@ -134,6 +134,16 @@ class ScopeDevice : public QObject {
                                 HANTEK_ATTEMPTS );
     }
 
+    /// \brief Bulk write of a command to the OUT endpoint (DSO-6082BE protocol).
+    /// \return Number of sent bytes on success, libusb error code on error.
+    inline int bulkCommandWrite( const unsigned char *data, unsigned int length ) { return bulkWrite( data, length ); }
+
+    /// \brief Plain bulk read from the IN endpoint (DSO-6082BE protocol).
+    /// \return Number of received bytes on success, libusb error code on error.
+    inline int bulkDataRead( unsigned char *data, unsigned int length, unsigned int timeout = HANTEK_TIMEOUT ) {
+        return bulkTransfer( HANTEK_EP_IN, data, length, HANTEK_ATTEMPTS, timeout );
+    }
+
     /**
      * @return Returns the raw libusb device
      */
