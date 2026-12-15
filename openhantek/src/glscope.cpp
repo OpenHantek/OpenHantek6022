@@ -33,9 +33,14 @@ QString GlScope::getOpenGLversion() {
         QOffscreenSurface surface;
         surface.create();
         QOpenGLContext context;
-        context.create();
-        context.makeCurrent( &surface );
-        OpenGLversion = reinterpret_cast< const char * >( context.functions()->glGetString( GL_VERSION ) );
+        OpenGLversion = QString( "" ); // not null: ask only once
+        // e.g. QT_QPA_PLATFORM=offscreen without a display has no OpenGL
+        if ( surface.isValid() && context.create() && context.makeCurrent( &surface ) ) {
+            const char *version = reinterpret_cast< const char * >( context.functions()->glGetString( GL_VERSION ) );
+            if ( version )
+                OpenGLversion = version;
+            context.doneCurrent();
+        }
         // qDebug() << OpenGLversion;
         surface.destroy();
     }
