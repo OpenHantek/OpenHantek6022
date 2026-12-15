@@ -48,7 +48,8 @@ int runBridge( int argc, char *argv[] );
 class Host : public QObject {
     Q_OBJECT
   public:
-    Host( McpServer *server, bool stdio, QObject *parent = nullptr );
+    /// \param quitWithStdin end the program when stdin closes (headless: nobody could close the window)
+    Host( McpServer *server, bool stdio, bool quitWithStdin = false, QObject *parent = nullptr );
     ~Host() override;
 
   private:

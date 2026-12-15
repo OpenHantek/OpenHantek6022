@@ -26,7 +26,7 @@ There are two ways to use it:
 | `OpenHantek --mcp --headless` | none | Pure MCP service, e.g. for automated measurements or a remote machine |
 
 - If OpenHantek is not running yet, `--mcp` starts the GUI and serves MCP in addition.
-  When the assistant ends the session, the GUI keeps running.
+  When the assistant ends the session, the GUI keeps running; with `--headless` OpenHantek quits.
 - `--headless` uses the Qt offscreen platform (`QT_QPA_PLATFORM=offscreen`): Qt renders into its own
   framebuffer and needs no display. The offscreen platform has no OpenGL, so the screenshot tool draws
   the grid and traces of the scope screen itself; everything else looks like the GUI.

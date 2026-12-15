@@ -127,7 +127,7 @@ int runBridge( int argc, char *argv[] ) {
 }
 
 
-Host::Host( McpServer *server, bool stdio, QObject *parent ) : QObject( parent ), server( server ) {
+Host::Host( McpServer *server, bool stdio, bool quitWithStdin, QObject *parent ) : QObject( parent ), server( server ) {
     if ( stdio ) {
         reserveStdout();
         // Not deleted: it may block in stdin until the process ends.
@@ -137,7 +137,14 @@ Host::Host( McpServer *server, bool stdio, QObject *parent ) : QObject( parent )
             if ( !reply.isEmpty() )
                 writeStdout( reply );
         } );
-        connect( reader, &StdinReader::closed, this, []() { qInfo() << "MCP: stdin closed, the GUI keeps running"; } );
+        connect( reader, &StdinReader::closed, this, [ quitWithStdin ]() {
+            if ( quitWithStdin ) {
+                qInfo() << "MCP: stdin closed, quit";
+                QCoreApplication::quit();
+            } else {
+                qInfo() << "MCP: stdin closed, the GUI keeps running";
+            }
+        } );
         reader->start();
     }
     listen();

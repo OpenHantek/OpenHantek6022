@@ -557,7 +557,7 @@ int main( int argc, char *argv[] ) {
     //////// MCP server for AI assistants: on stdin/stdout with --mcp, always on the local socket
     McpServer mcpServer( &openHantekMainWindow, &settings, &dsoControl );
     QObject::connect( &postProcessing, &PostProcessing::processingFinished, &mcpServer, &McpServer::setResult );
-    Mcp::Host mcpHost( &mcpServer, mcp );
+    Mcp::Host mcpHost( &mcpServer, mcp, mcp && headless );
 
     //////// Start DSO thread and go into GUI main loop
     if ( verboseLevel )
