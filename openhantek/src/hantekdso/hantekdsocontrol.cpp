@@ -870,6 +870,10 @@ void HantekDsoControl::convertRawDataToSamples() {
         // calibration values from EEPROM
         channelOffset[ channel ] = offsetRaw;
         double offsetCalibration = bytesToOffset( offsetRaw, offsetFine );
+        if ( specification->hasBulkProtocol6082 ) { // the zero line follows the trace position
+            channelOffset[ channel ] = raw.zero[ channel ];
+            offsetCalibration = raw.zero[ channel ];
+        }
         double gainCalibration = byteToGain( controlsettings.calibrationValues->gain.step[ gainIndex ][ channel ] );
         // Convert data from the oscilloscope and write it into the channel sample buffer
         unsigned rawBufPos = 0;

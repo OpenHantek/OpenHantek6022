@@ -60,6 +60,8 @@ void CapturingThread::xferSamples() {
     hdc->raw.gainValue[ 1 ] = gainValue[ 1 ];
     hdc->raw.gainIndex[ 0 ] = gainIndex[ 0 ];
     hdc->raw.gainIndex[ 1 ] = gainIndex[ 1 ];
+    hdc->raw.zero[ 0 ] = dso6082Applied.position[ 0 ]; // 0x80 for the other models
+    hdc->raw.zero[ 1 ] = dso6082Applied.position[ 1 ];
     hdc->raw.freeRun = freeRun;
     hdc->raw.valid = valid;
     hdc->raw.tag = tag;
@@ -232,6 +234,28 @@ unsigned CapturingThread::getRealSamples6082( ScopeDevice *device ) {
             qWarning() << "DSO-6082BE: reading the calibration failed:" << libUsbErrorString( errorCode );
     }
     int errorCode;
+    // the zero line follows the trace position: ADC value = 0x80 + position in divs * counts per div
+    for ( ChannelID ch = 0; ch < 2; ++ch ) {
+        const unsigned g = gainIndex[ ch ] < hdc->specification->gain.size() ? gainIndex[ ch ] : 0;
+        const double countsPerDiv = hdc->specification->voltageScale[ ch ][ g ] * hdc->specification->gain[ g ].Vdiv;
+        const double sign = hdc->scope->voltage[ ch ].inverted ? -1.0 : 1.0; // inverted: the screen shows -U
+        const double position = 0x80 + sign * hdc->scope->voltage[ ch ].offset * countsPerDiv;
+        dso6082Settings.position[ ch ] = uint8_t( qBound( 8.0, std::round( position ), 247.0 ) );
+    }
+    if ( dso6082Configured && dso6082Settings != dso6082Applied ) {
+        Hantek::Dso6082::Settings onlyPositions = dso6082Applied;
+        onlyPositions.position[ 0 ] = dso6082Settings.position[ 0 ];
+        onlyPositions.position[ 1 ] = dso6082Settings.position[ 1 ];
+        if ( onlyPositions == dso6082Settings ) { // nothing else changed: no relay pulses needed
+            errorCode = dso6082->setPositions( dso6082Settings );
+            if ( errorCode < 0 ) {
+                qWarning() << "DSO-6082BE: moving the zero lines failed:" << libUsbErrorString( errorCode );
+                dso6082Configured = false;
+            } else
+                dso6082Applied = dso6082Settings;
+        } else
+            dso6082Configured = false;
+    }
     if ( !dso6082Configured ) {
         timestampDebug( QString( "DSO-6082BE configure: vdiv %1/%2 dc %3/%4 rate id %5" )
                             .arg( dso6082Settings.vdiv[ 0 ] )
@@ -246,6 +270,7 @@ unsigned CapturingThread::getRealSamples6082( ScopeDevice *device ) {
             return 0;
         }
         dso6082Configured = true;
+        dso6082Applied = dso6082Settings;
     }
     const unsigned samples = rawSamplesize / channels;
     if ( samples > Hantek::Dso6082::BLOCK_SAMPLES )

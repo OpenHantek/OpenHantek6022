@@ -46,6 +46,9 @@ class Dso6082 {
         uint8_t vdiv[ 2 ] = { 6, 6 };  ///< volts/div index 0..8 (10 mV .. 5 V)
         bool dc[ 2 ] = { true, true }; ///< DC (true) or AC coupling
         uint8_t samplerateId = 7;      ///< index into samplerates()
+        /// ADC value of 0 V per channel (offset DAC position): follows the trace position, so that
+        /// the ADC range covers the screen and not a fixed window around the middle
+        uint8_t position[ 2 ] = { 128, 128 };
         bool operator==( const Settings &o ) const;
         bool operator!=( const Settings &o ) const { return !( *this == o ); }
     };

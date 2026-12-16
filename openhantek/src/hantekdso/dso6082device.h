@@ -26,6 +26,8 @@ class Dso6082Device {
 
     /// Send the complete configuration. Returns < 0 on USB error.
     int configure( const Hantek::Dso6082::Settings &settings );
+    /// Only move the zero lines (offset DAC), the rest of the settings stays as configured
+    int setPositions( const Hantek::Dso6082::Settings &settings );
 
     /// Capture one forced block and store it in `data`, interleaved as CH1, CH2, CH1, ...
     /// (or CH1 only if `channels` is 1). `samples` per channel are stored (<= BLOCK_SAMPLES).

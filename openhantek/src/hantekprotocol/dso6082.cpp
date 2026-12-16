@@ -23,7 +23,7 @@ constexpr uint8_t hi8( unsigned v ) { return uint8_t( ( v >> 8 ) & 0xff ); }
 
 bool Dso6082::Settings::operator==( const Settings &o ) const {
     return vdiv[ 0 ] == o.vdiv[ 0 ] && vdiv[ 1 ] == o.vdiv[ 1 ] && dc[ 0 ] == o.dc[ 0 ] && dc[ 1 ] == o.dc[ 1 ] &&
-           samplerateId == o.samplerateId;
+           samplerateId == o.samplerateId && position[ 0 ] == o.position[ 0 ] && position[ 1 ] == o.position[ 1 ];
 }
 
 

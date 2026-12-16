@@ -79,14 +79,25 @@ int Dso6082Device::setRelays( uint8_t bits ) {
 }
 
 
+int Dso6082Device::setPositions( const Dso6082::Settings &settings ) {
+    Dso6082::Settings s = settings;
+    for ( auto &v : s.vdiv )
+        if ( v >= Dso6082::VDIV_STEPS )
+            v = 6;
+    const uint16_t off1 = offsetDacFor( Dso6082::calibrationPair( 0, s.vdiv[ 0 ] ), s.position[ 0 ] );
+    const uint16_t off2 = offsetDacFor( Dso6082::calibrationPair( 1, s.vdiv[ 1 ] ), s.position[ 1 ] );
+    return command( Dso6082::offsetCommand( off1, off2, off1 ) );
+}
+
+
 int Dso6082Device::configure( const Dso6082::Settings &settings ) {
     Dso6082::Settings s = settings;
     for ( auto &v : s.vdiv )
         if ( v >= Dso6082::VDIV_STEPS )
             v = 6;
     // zero line in the middle of the ADC range (0x80)
-    const uint16_t off1 = offsetDacFor( Dso6082::calibrationPair( 0, s.vdiv[ 0 ] ), 128 );
-    const uint16_t off2 = offsetDacFor( Dso6082::calibrationPair( 1, s.vdiv[ 1 ] ), 128 );
+    const uint16_t off1 = offsetDacFor( Dso6082::calibrationPair( 0, s.vdiv[ 0 ] ), s.position[ 0 ] );
+    const uint16_t off2 = offsetDacFor( Dso6082::calibrationPair( 1, s.vdiv[ 1 ] ), s.position[ 1 ] );
 
     const std::vector< std::vector< uint8_t > > commands = {
         { Dso6082::SETTRIGGER, 0x0f, 0x02, 0x00, 0x02, 0x00, 0x00, 0x00 }, // CH1, rising slope (software trigger is used)

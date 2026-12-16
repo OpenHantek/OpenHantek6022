@@ -41,4 +41,5 @@ class CapturingThread : public QThread {
     std::unique_ptr< Dso6082Device > dso6082;
     Hantek::Dso6082::Settings dso6082Settings;
     bool dso6082Configured = false;
+    Hantek::Dso6082::Settings dso6082Applied; ///< what the scope has, position = zero of the last block
 };
