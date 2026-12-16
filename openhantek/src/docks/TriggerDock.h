@@ -20,6 +20,7 @@ struct ControlSpecification;
 /// It contains the settings for the trigger mode, source and slope.
 class TriggerDock : public QDockWidget {
     Q_OBJECT
+    friend class McpServer; // operates the widgets like a user
 
   public:
     /// \brief Initializes the trigger settings docking window.

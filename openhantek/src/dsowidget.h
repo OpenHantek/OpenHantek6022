@@ -22,6 +22,7 @@ class DataGrid;
 /// This widget contains the scopes and all level sliders.
 class DsoWidget : public QWidget {
     Q_OBJECT
+    friend class McpServer; // moves trigger and offsets like the sliders
 
   public:
     struct Sliders {
