@@ -129,6 +129,7 @@ class DSO6082:
         for i in (0, 1, 2, 3, 5, 6, 7):
             v = (1 << i) if bits & (1 << i) else ~(1 << i) & 0xff
             self.dev.ctrl_transfer(0x40, 0xE4, 0, 0, bytes([v]), timeout=1000)
+            time.sleep(0.010)  # the coil needs the pulse for a few ms (2 ms suffice)
         self.dev.ctrl_transfer(0x40, 0xE4, 0, 0, b'\x00', timeout=1000)
 
     def configure(self, v1=6, v2=6, dc1=True, dc2=True, sid=7, cal_pair2=None, dac2=None):

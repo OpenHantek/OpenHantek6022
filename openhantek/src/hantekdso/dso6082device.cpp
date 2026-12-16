@@ -21,6 +21,7 @@ constexpr uint8_t VENDOR_IN = LIBUSB_REQUEST_TYPE_VENDOR | LIBUSB_ENDPOINT_IN;
 constexpr uint8_t REQ_VALUE = 0xa2;        ///< read EEPROM values, value 0x08 = offset calibration
 constexpr uint8_t REQ_BEGINCOMMAND = 0xb3; ///< must precede every bulk command
 constexpr uint8_t REQ_RELAYS = 0xe4;       ///< pulse one latching relay
+constexpr unsigned long RELAY_PULSE_MS = 10; ///< duration of one relay pulse
 constexpr uint16_t VALUE_OFFSETLIMITS = 0x08;
 enum CaptureState : uint8_t { WAITING = 0, TRIGGERED = 1, READY = 3 };
 } // namespace
@@ -70,6 +71,9 @@ int Dso6082Device::setRelays( uint8_t bits ) {
         int ret = device->controlTransfer( VENDOR_OUT, REQ_RELAYS, &value, 1, 0, 0 );
         if ( ret < 0 )
             return ret;
+        // the coil needs the pulse for a few ms: back-to-back requests are too short and the
+        // relays stay where they are (2 ms was enough on the hardware, 10 ms leaves a margin)
+        QThread::msleep( RELAY_PULSE_MS );
     }
     return 0;
 }

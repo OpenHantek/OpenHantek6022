@@ -178,6 +178,20 @@ def test_gain_scale(scope):
         assert abs(u - median) / median < 0.06, volts
 
 
+def test_relays_switch_both_ways(scope):
+    """The attenuator relays have to move in both directions on every change, not only after a
+    reset: 2 V/div and 200 mV/div share the fine step (v % 3), only the relays tell them apart.
+    Relay pulses that are too short leave both ranges with the same amplitude."""
+    amplitude = {}
+    for v in (7, 4, 7, 4):
+        scope.configure(v1=v, sid=9)
+        ch1, _, _ = scope.acquire()
+        low, high = levels(ch1[100:])
+        amplitude.setdefault(v, []).append(high - low)
+    for a2, a200 in zip(amplitude[7], amplitude[4]):
+        assert a200 > 5 * a2, amplitude  # 10 x more sensitive, the 200 mV range may clip
+
+
 def test_coupling_ac_dc(scope):
     scope.configure(v1=6, dc1=True, sid=9)
     dc, _, _ = scope.acquire()
