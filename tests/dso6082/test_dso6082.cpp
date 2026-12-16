@@ -151,6 +151,15 @@ class TestDso6082 : public QObject {
         QCOMPARE( int( Dso6082::relayBits( s ) ), expected );
     }
 
+    void positionForZero() {
+        // measured: 0 V at ADC 128.4 for position 128, 0.895 counts per step the other way round
+        QCOMPARE( Dso6082::positionForZero( 128.4 ), 128u );
+        QCOMPARE( Dso6082::positionForZero( 41 ), 226u );  // trace 3 divs down at 29 counts/div
+        QCOMPARE( Dso6082::positionForZero( 215 ), 31u );  // trace 3 divs up
+        QCOMPARE( Dso6082::positionForZero( 0 ), 255u );   // clamped
+        QCOMPARE( Dso6082::positionForZero( 255 ), 0u );
+    }
+
     void offsetDac_data() {
         QTest::addColumn< int >( "lo" );
         QTest::addColumn< int >( "hi" );

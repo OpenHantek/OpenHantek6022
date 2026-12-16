@@ -2,6 +2,9 @@
 
 #include "dso6082.h"
 
+#include <algorithm>
+#include <cmath>
+
 #include <cstdint>
 
 namespace Hantek {
@@ -95,6 +98,12 @@ uint16_t Dso6082::offsetDac( uint16_t lo, uint16_t hi, unsigned position ) {
     if ( position > 255 )
         position = 255;
     return uint16_t( ( unsigned( hi ) * 16 * 255 - ( unsigned( hi ) - lo ) * 16 * position ) / 255 );
+}
+
+
+unsigned Dso6082::positionForZero( double zero ) {
+    const double position = 128.0 - ( zero - 128.4 ) / 0.895;
+    return unsigned( std::lround( std::min( 255.0, std::max( 0.0, position ) ) ) );
 }
 
 

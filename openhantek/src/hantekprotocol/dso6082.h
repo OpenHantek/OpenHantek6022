@@ -77,6 +77,10 @@ class Dso6082 {
     static unsigned calibrationPair( unsigned channel, uint8_t vdiv ) { return channel * VDIV_STEPS + vdiv; }
     /// Offset DAC value for a zero line `position` 0..255 (128 = centre of the ADC range)
     static uint16_t offsetDac( uint16_t lo, uint16_t hi, unsigned position );
+    /// Position for offsetDac() that puts 0 V at the ADC value `zero`. Measured on CH1 and CH2 in
+    /// several ranges: zero = 128.4 - 0.895 * ( position - 128 ), i.e. the position runs the
+    /// other way and a step moves the zero line by 0.895 ADC counts.
+    static unsigned positionForZero( double zero );
     /// Bulk command 0x12 (offset DACs CH1, CH2, trigger level)
     static std::vector< uint8_t > offsetCommand( uint16_t dac1, uint16_t dac2, uint16_t dacTrigger );
     /// Decode the reply of vendor request 0xA2 / 0x08 (88 bytes, big endian words) into `cal`.
