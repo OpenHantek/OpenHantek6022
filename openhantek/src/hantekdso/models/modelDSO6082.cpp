@@ -9,6 +9,8 @@ using namespace Hantek;
 
 static ModelDSO6082BE modelInstance_6082be;
 
+static constexpr double COUNTS_PER_DIV = 29.0;
+
 // The DSO-6082BE needs the stock Hantek firmware, which cannot be distributed with OpenHantek.
 // Extract it from the Hantek driver with utils/extract_6082be_firmware.py, see 6082BE.md.
 // The firmware has no version number in the USB descriptor, so the version check is disabled (0).
@@ -26,11 +28,12 @@ ModelDSO6082BE::ModelDSO6082BE()
     // only 8 steps are possible in OpenHantek (HANTEK_GAIN_STEPS), so 10 mV/div is not offered
     specification.gain = { { 1, 20e-3 }, { 2, 50e-3 }, { 3, 100e-3 }, { 4, 200e-3 },
                            { 5, 500e-3 }, { 6, 1.00 },  { 7, 2.00 },   { 8, 5.00 } };
-    // ADC counts per volt: the hardware attenuators and gain steps give about 25 counts per div
-    // in every range (measured with the probe compensation signal)
+    // ADC counts per volt: about 29 counts per div in every range. The Hantek DLLs use 25, which
+    // reads 16 % high: +5.00 V (multimeter) showed as 5.78 V at 2 V/div and 5 V/div, and the
+    // probe compensation signal (56 counts at 1 V/div, 116 at 0.5 V/div) comes out at 2 V.
     specification.voltageScale[ 0 ].clear();
     for ( const auto &g : specification.gain )
-        specification.voltageScale[ 0 ].push_back( 25.0 / g.Vdiv );
+        specification.voltageScale[ 0 ].push_back( COUNTS_PER_DIV / g.Vdiv );
     specification.voltageScale[ 1 ] = specification.voltageScale[ 0 ];
 
     // block capture with 32 K samples per channel: no oversampling, no roll mode

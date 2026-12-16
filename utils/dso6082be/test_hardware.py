@@ -154,7 +154,7 @@ def test_positive_voltage_gives_larger_values(scope):
 # --- gain and relays ---
 
 def test_gain_scale(scope):
-    """About 25 counts per division in all ranges: the amplitude in volts must agree. The
+    """About 29 counts per division in all ranges: the amplitude in volts must agree. The
     sensitive ranges clip the probe compensation signal at 0xff, the gain must still rise."""
     volts, previous = {}, None
     for v in range(len(VDIV)):
@@ -173,7 +173,7 @@ def test_gain_scale(scope):
             volts[v] = counts / COUNTS_PER_DIV * VDIV[v]
     assert len(volts) >= 2, volts
     median = statistics.median(volts.values())
-    assert 1.8 < median < 2.8, volts
+    assert 1.85 < median < 2.15, volts  # the probe compensation signal is 2 V
     for v, u in volts.items():
         assert abs(u - median) / median < 0.06, volts
 

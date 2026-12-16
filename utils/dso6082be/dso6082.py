@@ -14,7 +14,7 @@ import usb.util
 
 VID_NOFW, VID_FW, PID = 0x04b4, 0x04b5, 0x6081
 VDIV = [10e-3, 20e-3, 50e-3, 100e-3, 200e-3, 500e-3, 1.0, 2.0, 5.0]
-COUNTS_PER_DIV = 25
+COUNTS_PER_DIV = 29  # the DLLs use 25, which reads 16 % high
 # (samplerate, mode, divider), same order as Dso6082::samplerates()
 SAMPLERATES = [
     (250e6, 5, 0), (100e6, 7, 0), (50e6, 6, 0), (25e6, 2, 2), (10e6, 2, 8), (5e6, 2, 18), (2.5e6, 2, 38),
