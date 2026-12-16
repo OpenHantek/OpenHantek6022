@@ -60,6 +60,8 @@ void CapturingThread::xferSamples() {
     hdc->raw.gainValue[ 1 ] = gainValue[ 1 ];
     hdc->raw.gainIndex[ 0 ] = gainIndex[ 0 ];
     hdc->raw.gainIndex[ 1 ] = gainIndex[ 1 ];
+    hdc->raw.zero[ 0 ] = dso6082Applied.position[ 0 ]; // 0x80 for the other models
+    hdc->raw.zero[ 1 ] = dso6082Applied.position[ 1 ];
     hdc->raw.freeRun = freeRun;
     hdc->raw.valid = valid;
     hdc->raw.tag = tag;
@@ -83,10 +85,19 @@ void CapturingThread::capture() {
             case uint8_t( Hantek::ControlCode::CONTROL_SETGAIN_CH1 ):
                 gainValue[ 0 ] = controlCommand->data()[ 0 ];
                 gainIndex[ 0 ] = controlCommand->data()[ 1 ];
+                dso6082Settings.vdiv[ 0 ] = uint8_t( gainValue[ 0 ] );
+                dso6082Configured = false;
                 break;
             case uint8_t( Hantek::ControlCode::CONTROL_SETGAIN_CH2 ):
                 gainValue[ 1 ] = controlCommand->data()[ 0 ];
                 gainIndex[ 1 ] = controlCommand->data()[ 1 ];
+                dso6082Settings.vdiv[ 1 ] = uint8_t( gainValue[ 1 ] );
+                dso6082Configured = false;
+                break;
+            case uint8_t( Hantek::ControlCode::CONTROL_SETCOUPLING ):
+                dso6082Settings.dc[ 0 ] = controlCommand->data()[ 0 ] & 0x01;
+                dso6082Settings.dc[ 1 ] = controlCommand->data()[ 0 ] & 0x10;
+                dso6082Configured = false;
                 break;
             case uint8_t( Hantek::ControlCode::CONTROL_SETNUMCHANNELS ):
                 if ( realSlow ) { // force 2 channels for slow samplings where roll mode is possible
@@ -113,6 +124,11 @@ void CapturingThread::capture() {
                     swap( data, hdc->raw.data ); // "clear screen"
                 }
                 realSlow = effectiveSamplerate < 10e3;
+                if ( hdc->specification->hasBulkProtocol6082 ) { // the id is an index into the 6082 rate table
+                    samplerate = effectiveSamplerate * oversampling;
+                    dso6082Settings.samplerateId = controlCommand->data()[ 0 ];
+                    dso6082Configured = false;
+                }
                 if ( realSlow ) {        // roll mode possible?
                     if ( channels != 2 ) // always switch to two channels
                         hdc->modifyCommand< Hantek::ControlSetNumChannels >( Hantek::ControlCode::CONTROL_SETNUMCHANNELS )->setNumChannels( 2 );
@@ -128,7 +144,8 @@ void CapturingThread::capture() {
             timestampDebug( QString( "Sending control command 0x%1 (%2): %3" )
                                 .arg( QString::number( controlCommand->code, 16 ), name,
                                       hexdecDump( controlCommand->data(), unsigned( controlCommand->size() ) ) ) );
-            if ( device->isRealHW() ) { // do the USB communication with scope HW
+            // the DSO-6082BE gets the translated settings in getRealSamples6082()
+            if ( device->isRealHW() && !hdc->specification->hasBulkProtocol6082 ) { // do the USB communication with scope HW
                 errorCode = device->controlWrite( controlCommand );
                 if ( errorCode < 0 ) {
                     qWarning( "Sending control command %2x failed: %s", uint8_t( controlCommand->code ),
@@ -180,6 +197,8 @@ void CapturingThread::capture() {
 
 
 unsigned CapturingThread::getRealSamples( ScopeDevice *device ) {
+    if ( hdc->specification->hasBulkProtocol6082 )
+        return getRealSamples6082( device );
     int errorCode;
     errorCode = device->controlWrite( hdc->getCommand( Hantek::ControlCode::CONTROL_STARTSAMPLING ) );
     if ( errorCode < 0 ) {
@@ -200,6 +219,73 @@ unsigned CapturingThread::getRealSamples( ScopeDevice *device ) {
     }
     // timestampDebug( QString( "Received packet %1: %2 bytes" ).arg( tag ).arg( retval ) );
     return unsigned( retval );
+}
+
+
+// DSO-6082BE: configure the scope if needed and fetch one block (stock Hantek firmware)
+unsigned CapturingThread::getRealSamples6082( ScopeDevice *device ) {
+    hdc->raw.received = 0;
+    if ( !dso6082 || dso6082->getDevice() != device ) {
+        dso6082.reset( new Dso6082Device( device ) );
+        dso6082Configured = false;
+        dso6082->flush();
+        int errorCode = dso6082->readCalibration();
+        if ( errorCode < 0 )
+            qWarning() << "DSO-6082BE: reading the calibration failed:" << libUsbErrorString( errorCode );
+    }
+    int errorCode;
+    // the zero line follows the trace position: ADC value = 0x80 + position in divs * counts per div
+    for ( ChannelID ch = 0; ch < 2; ++ch ) {
+        const unsigned g = gainIndex[ ch ] < hdc->specification->gain.size() ? gainIndex[ ch ] : 0;
+        const double countsPerDiv = hdc->specification->voltageScale[ ch ][ g ] * hdc->specification->gain[ g ].Vdiv;
+        const double sign = hdc->scope->voltage[ ch ].inverted ? -1.0 : 1.0; // inverted: the screen shows -U
+        const double position = 0x80 + sign * hdc->scope->voltage[ ch ].offset * countsPerDiv;
+        dso6082Settings.position[ ch ] = uint8_t( qBound( 8.0, std::round( position ), 247.0 ) );
+    }
+    if ( dso6082Configured && dso6082Settings != dso6082Applied ) {
+        Hantek::Dso6082::Settings onlyPositions = dso6082Applied;
+        onlyPositions.position[ 0 ] = dso6082Settings.position[ 0 ];
+        onlyPositions.position[ 1 ] = dso6082Settings.position[ 1 ];
+        if ( onlyPositions == dso6082Settings ) { // nothing else changed: no relay pulses needed
+            errorCode = dso6082->setPositions( dso6082Settings );
+            if ( errorCode < 0 ) {
+                qWarning() << "DSO-6082BE: moving the zero lines failed:" << libUsbErrorString( errorCode );
+                dso6082Configured = false;
+            } else
+                dso6082Applied = dso6082Settings;
+        } else
+            dso6082Configured = false;
+    }
+    if ( !dso6082Configured ) {
+        timestampDebug( QString( "DSO-6082BE configure: vdiv %1/%2 dc %3/%4 rate id %5" )
+                            .arg( dso6082Settings.vdiv[ 0 ] )
+                            .arg( dso6082Settings.vdiv[ 1 ] )
+                            .arg( dso6082Settings.dc[ 0 ] )
+                            .arg( dso6082Settings.dc[ 1 ] )
+                            .arg( dso6082Settings.samplerateId ) );
+        errorCode = dso6082->configure( dso6082Settings );
+        if ( errorCode < 0 ) {
+            qWarning() << "DSO-6082BE: configuration failed:" << libUsbErrorString( errorCode );
+            dp->clear();
+            return 0;
+        }
+        dso6082Configured = true;
+        dso6082Applied = dso6082Settings;
+    }
+    const unsigned samples = rawSamplesize / channels;
+    if ( samples > Hantek::Dso6082::BLOCK_SAMPLES )
+        qWarning() << "DSO-6082BE: requested" << samples << "samples per channel, block has" << Hantek::Dso6082::BLOCK_SAMPLES;
+    errorCode = dso6082->acquire( dp->data(), samples, channels, [ this ]() { return !hdc->capturing || !hdc->samplingStarted; } );
+    if ( errorCode < 0 ) {
+        if ( errorCode == LIBUSB_ERROR_NO_DEVICE )
+            device->disconnectFromDevice();
+        qWarning() << "DSO-6082BE: getting sample data failed:" << libUsbErrorString( errorCode );
+        dso6082Configured = false; // resend the configuration with the next block
+        dp->clear();
+        return 0;
+    }
+    hdc->raw.received = unsigned( errorCode );
+    return unsigned( errorCode );
 }
 
 

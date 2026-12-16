@@ -39,6 +39,7 @@ struct Raw {
     unsigned sampleCount = 0; ///< wanted net samples per channel at the raw rate
     unsigned gainValue[ 2 ] = { 1, 1 }; // 1,2,5,10,..
     unsigned gainIndex[ 2 ] = { 7, 7 }; // index 0..7
+    uint8_t zero[ 2 ] = { 0x80, 0x80 }; // ADC value of 0 V (DSO-6082BE: follows the trace position)
     unsigned tag = 0;
     bool freeRun = false;  // small buffer, no trigger
     bool valid = false;    // samples can be processed

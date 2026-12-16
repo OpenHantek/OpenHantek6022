@@ -124,6 +124,13 @@ message( "-- COMPILE_DEFINITIONS: ${CompDefs}" )
 # Qt Widgets based Gui with OpenGL canvas
 add_subdirectory(openhantek)
 
+# Unit tests, run with "ctest" in the build directory
+option(BUILD_TESTING "Build the unit tests" ON)
+if(BUILD_TESTING)
+    enable_testing()
+    add_subdirectory(tests)
+endif()
+
 if (WIN32)
     install(
         FILES CHANGELOG LICENSE README

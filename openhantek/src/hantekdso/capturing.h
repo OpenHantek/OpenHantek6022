@@ -3,6 +3,9 @@
 #pragma once
 
 #include "hantekdsocontrol.h"
+#include "dso6082device.h"
+
+#include <memory>
 
 class CapturingThread : public QThread {
     Q_OBJECT
@@ -16,6 +19,7 @@ class CapturingThread : public QThread {
     void capture();
     unsigned getRealSamples( ScopeDevice *device );
     unsigned getDemoSamples();
+    unsigned getRealSamples6082( ScopeDevice *device );
     void xferSamples();
     HantekDsoControl *hdc;
     unsigned channels = 0;
@@ -33,4 +37,9 @@ class CapturingThread : public QThread {
     bool freeRun = false;
     std::vector< unsigned char > data;
     std::vector< unsigned char > *dp = &data;
+    // DSO-6082BE: bulk protocol translation of the control commands
+    std::unique_ptr< Dso6082Device > dso6082;
+    Hantek::Dso6082::Settings dso6082Settings;
+    bool dso6082Configured = false;
+    Hantek::Dso6082::Settings dso6082Applied; ///< what the scope has, position = zero of the last block
 };

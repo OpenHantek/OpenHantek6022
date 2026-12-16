@@ -658,7 +658,7 @@ Dso::ErrorCode HantekDsoControl::getCalibrationFromEEPROM() {
     if ( errorCode < 0 ) {
         // invalidate the calibration values.
         memset( controlsettings.calibrationValues, 0xFF, sizeof( CalibrationValues ) );
-        if ( realHardware ) {
+        if ( realHardware && !specification->hasBulkProtocol6082 ) { // the 6082BE applies its offsets in HW
             QString message = tr( "Couldn't get calibration data from oscilloscope's EEPROM. Use a config file for calibration!" );
             qWarning() << message;
             emit statusMessage( message, 0 );
@@ -772,6 +772,8 @@ void HantekDsoControl::quitSampling() {
         scopeDevice->stopSampling();
         if ( scopeDevice->isDemoDevice() || deviceConnectionState != DeviceConnectionState::Connected || !scopeDevice->isConnected() )
             return;
+        if ( specification->hasBulkProtocol6082 ) // no 6022 control commands, the scope stops after each block
+            return;
         int errorCode = scopeDevice->controlWrite( &controlCommand );
         if ( errorCode < 0 ) {
             qWarning() << "controlWrite: stop sampling failed: " << libUsbErrorString( errorCode );
@@ -868,6 +870,10 @@ void HantekDsoControl::convertRawDataToSamples() {
         // calibration values from EEPROM
         channelOffset[ channel ] = offsetRaw;
         double offsetCalibration = bytesToOffset( offsetRaw, offsetFine );
+        if ( specification->hasBulkProtocol6082 ) { // the zero line follows the trace position
+            channelOffset[ channel ] = raw.zero[ channel ];
+            offsetCalibration = raw.zero[ channel ];
+        }
         double gainCalibration = byteToGain( controlsettings.calibrationValues->gain.step[ gainIndex ][ channel ] );
         // Convert data from the oscilloscope and write it into the channel sample buffer
         unsigned rawBufPos = 0;
