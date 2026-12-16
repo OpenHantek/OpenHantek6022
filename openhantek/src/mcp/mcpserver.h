@@ -7,6 +7,7 @@
 #include <QObject>
 
 #include <memory>
+#include <vector>
 
 class DsoSettings;
 class DsoWidget;
@@ -52,9 +53,13 @@ class McpServer : public QObject {
     QJsonObject toolSetHorizontal( const QJsonObject &args );
     QJsonObject toolSetTrigger( const QJsonObject &args );
     QJsonObject toolSetSampling( const QJsonObject &args );
+    QJsonObject toolGetSpectrum( const QJsonObject &args );
 
     void paintScope( QPixmap &pixmap, QWidget *target, DsoWidget *dsoWidget );
-    int channelArgument( const QJsonObject &args, QString &error ) const;
+    QByteArray plotSpectrum( const std::vector< double > &amplitude, double binWidth, size_t kMin, size_t kMax,
+                             const QJsonArray &peaks, const QString &name ) const;
+    /// Channel index from args["channel"] (1 = CH1); with allowMath the math channel (channels + 1) is accepted too.
+    int channelArgument( const QJsonObject &args, QString &error, bool allowMath = false ) const;
 
     MainWindow *mainWindow;
     DsoSettings *settings;

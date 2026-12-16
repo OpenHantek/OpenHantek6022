@@ -3,11 +3,13 @@
 #include "mcpserver.h"
 
 #include "docks/HorizontalDock.h"
+#include "docks/SpectrumDock.h"
 #include "docks/TriggerDock.h"
 #include "docks/VoltageDock.h"
 #include "dsosettings.h"
 #include "dsowidget.h"
 #include "hantekdso/hantekdsocontrol.h"
+#include "hantekdso/mathmodes.h"
 #include "mainwindow.h"
 #include "post/ppresult.h"
 #include "widgets/levelslider.h"
@@ -22,7 +24,11 @@
 #include <QJsonDocument>
 #include <QSpinBox>
 
+#include <algorithm>
 #include <cmath>
+#include <complex>
+
+#include <fftw3.h>
 
 #ifndef VERSION
 #define VERSION "unknown"
@@ -36,6 +42,12 @@ const QStringList SUPPORTED_PROTOCOL_VERSIONS = { "2025-06-18", "2025-03-26", "2
 const QStringList TRIGGER_MODE_NAMES = { "auto", "normal", "single", "roll" }; // Dso::TriggerMode order
 const QStringList SLOPE_NAMES = { "rising", "falling", "both" };              // Dso::Slope order
 const QStringList COUPLING_NAMES = { "DC", "AC", "GND" };                     // Dso::Coupling order
+// Dso::MathMode order; ASCII and untranslated, unlike Dso::mathModeString()
+const QStringList MATH_MODE_NAMES = { "CH1+CH2",   "CH1-CH2",    "CH2-CH1",    "CH1*CH2",   "CH1&CH2",  "/CH1&/CH2",
+                                      "/CH1&CH2",  "CH1&/CH2",   "CH1^CH2",    "CH1==CH2",  "CH1>CH2",  "CH1<CH2",
+                                      "CH1 LP10",  "CH2 LP10",   "CH1 LP100",  "CH2 LP100", "CH1^2",    "CH2^2",
+                                      "CH1 AC",    "CH2 AC",     "CH1 DC",     "CH2 DC",    "|CH1|",    "|CH2|",
+                                      "sign CH1",  "sign CH2",   "sign AC CH1", "sign AC CH2", "trig CH1", "trig CH2" };
 
 QJsonObject textResult( const QString &text, bool isError = false ) {
     return QJsonObject{ { "content", QJsonArray{ QJsonObject{ { "type", "text" }, { "text", text } } } }, { "isError", isError } };
@@ -62,6 +74,29 @@ QJsonObject choice( const QStringList &values, const QString &description ) {
 
 QJsonObject channelProperty() {
     return QJsonObject{ { "type", "integer" }, { "minimum", 1 }, { "description", "Channel number, 1 = CH1" } };
+}
+
+QJsonObject channelOrMathProperty() {
+    return QJsonObject{ { "type", "integer" },
+                        { "minimum", 1 },
+                        { "description", "Channel number, 1 = CH1; the last number (3 on a two channel scope) is MATH" } };
+}
+
+/// Amplitude (peak) of the component at `frequency` in `samples`, Hann window, by a direct DFT.
+double toneAmplitude( const std::vector< double > &samples, double interval, double frequency ) {
+    const size_t n = samples.size();
+    double mean = 0;
+    for ( double v : samples )
+        mean += v;
+    mean /= double( n );
+    std::complex< double > sum = 0;
+    double windowSum = 0;
+    for ( size_t i = 0; i < n; ++i ) {
+        double w = 0.5 - 0.5 * std::cos( 2 * M_PI * double( i ) / double( n - 1 ) );
+        windowSum += w;
+        sum += w * ( samples[ i ] - mean ) * std::polar( 1.0, -2 * M_PI * frequency * interval * double( i ) );
+    }
+    return 2 * std::abs( sum ) / windowSum;
 }
 
 /// Index of the entry closest to `value` on a logarithmic scale, or -1 if none is within 2 %.
@@ -177,7 +212,7 @@ QJsonArray McpServer::toolList() const {
                      { "description", "Latest voltage samples of one channel, reduced to at most max_points by taking every n-th "
                                       "sample. Returns the time between the returned points and the trigger index." },
                      { "inputSchema",
-                       schema( QJsonObject{ { "channel", channelProperty() },
+                       schema( QJsonObject{ { "channel", channelOrMathProperty() },
                                             { "max_points", QJsonObject{ { "type", "integer" },
                                                                          { "minimum", 2 },
                                                                          { "maximum", 20000 },
@@ -189,9 +224,12 @@ QJsonArray McpServer::toolList() const {
                        schema( QJsonObject{ { "area", choice( { "window", "scope" }, "Default: window" ) } } ) } },
         QJsonObject{
             { "name", "set_channel" },
-            { "description", "Change one channel. Omitted fields stay unchanged. volts_per_div must be one of the steps from "
-                             "get_state (they include the probe factor)." },
-            { "inputSchema", schema( QJsonObject{ { "channel", channelProperty() },
+            { "description", "Change one channel or the MATH channel. Omitted fields stay unchanged. volts_per_div must be "
+                             "one of the steps from get_state (they include the probe factor). math_mode applies to MATH "
+                             "only, coupling to CH1/CH2 only. spectrum shows the FFT trace (SP1, SP2, SPM) of the channel." },
+            { "inputSchema", schema( QJsonObject{ { "channel", channelOrMathProperty() },
+                                                  { "math_mode", choice( MATH_MODE_NAMES, "Operation of the MATH channel" ) },
+                                                  { "spectrum", boolean( "Show the spectrum of this channel" ) },
                                                   { "enabled", boolean( "Show the channel" ) },
                                                   { "volts_per_div", number( "Vertical scale in V/div" ) },
                                                   { "coupling", choice( COUPLING_NAMES, "Input coupling, if the device has it" ) },
@@ -203,7 +241,9 @@ QJsonArray McpServer::toolList() const {
                      { "description", "Change the time base (rounded down to a 1-2-5 step) and/or the sample rate. "
                                       "Setting the time base adapts the sample rate automatically." },
                      { "inputSchema", schema( QJsonObject{ { "timebase", number( "Time base in s/div, e.g. 0.001" ) },
-                                                           { "samplerate", number( "Sample rate in S/s" ) } } ) } },
+                                                           { "samplerate", number( "Sample rate in S/s" ) },
+                                                           { "frequencybase",
+                                                             number( "Frequency scale of the spectrum display in Hz/div" ) } } ) } },
         QJsonObject{ { "name", "set_trigger" },
                      { "description", "Change the trigger. Omitted fields stay unchanged. level is in volts and applies to "
                                       "the trigger source channel; position is the horizontal trigger point, 0 = left edge, "
@@ -217,7 +257,29 @@ QJsonArray McpServer::toolList() const {
                      { "description", "Start (running = true) or stop (running = false) the acquisition, like the "
                                       "Start/Stop button." },
                      { "inputSchema", schema( QJsonObject{ { "running", boolean( "true = start, false = stop" ) } },
-                                              QJsonArray{ "running" } ) } } };
+                                              QJsonArray{ "running" } ) } },
+        QJsonObject{
+            { "name", "get_spectrum" },
+            { "description",
+              "Spectrum of the latest record of a channel (also MATH), computed from all its samples with a Hann window. "
+              "Returns the strongest peaks as frequency and amplitude (V peak and dBV), the DC value, and for each "
+              "requested frequency the amplitude of exactly that component. Frequencies up to half the sample rate; "
+              "faster signals (e.g. a class D PWM) fold back, so pick a sample rate well above them or ignore those "
+              "lines. Resolution is about 1.5 / record length: use a slower time base for low frequencies." },
+            { "inputSchema",
+              schema( QJsonObject{ { "channel", channelOrMathProperty() },
+                                   { "peaks", QJsonObject{ { "type", "integer" },
+                                                           { "minimum", 0 },
+                                                           { "maximum", 50 },
+                                                           { "description", "Number of peaks, default 8" } } },
+                                   { "min_frequency", number( "Ignore peaks below this frequency in Hz, default 1 bin" ) },
+                                   { "max_frequency", number( "Ignore peaks above this frequency in Hz" ) },
+                                   { "plot", boolean( "Also return the spectrum as a PNG image (dBV over frequency, "
+                                                      "logarithmic frequency axis, peaks marked)" ) },
+                                   { "frequencies", QJsonObject{ { "type", "array" },
+                                                                 { "items", QJsonObject{ { "type", "number" } } },
+                                                                 { "description", "Frequencies in Hz to measure exactly" } } } },
+                      QJsonArray{ "channel" } ) } } };
 }
 
 
@@ -238,12 +300,14 @@ QJsonObject McpServer::callTool( const QString &name, const QJsonObject &args ) 
         return toolSetTrigger( args );
     if ( name == "set_sampling" )
         return toolSetSampling( args );
+    if ( name == "get_spectrum" )
+        return toolGetSpectrum( args );
     return textResult( "Unknown tool: " + name, true );
 }
 
 
-int McpServer::channelArgument( const QJsonObject &args, QString &error ) const {
-    unsigned channels = dsoControl->getModel()->spec()->channels;
+int McpServer::channelArgument( const QJsonObject &args, QString &error, bool allowMath ) const {
+    unsigned channels = dsoControl->getModel()->spec()->channels + ( allowMath ? 1 : 0 );
     int channel = args.value( "channel" ).toInt( 0 ) - 1;
     if ( channel < 0 || channel >= int( channels ) ) {
         error = QString( "channel must be 1 .. %1" ).arg( channels );
@@ -275,8 +339,24 @@ QJsonObject McpServer::toolGetState() {
                                       { "probe", v.probeAttn },
                                       { "offset_div", v.offset },
                                       { "inverted", v.inverted },
+                                      { "spectrum", scope.spectrum[ ch ].used },
                                       { "trigger_level", v.trigger } } );
     }
+    const ChannelID mathCh = spec->channels;
+    const DsoSettingsScopeVoltage &m = scope.voltage[ mathCh ];
+    QJsonArray mathSteps;
+    for ( double step : scope.mathGainSteps )
+        mathSteps.append( step * m.probeAttn );
+    QJsonObject math{ { "channel", int( mathCh ) + 1 },
+                      { "name", m.name },
+                      { "enabled", m.used },
+                      { "mode", MATH_MODE_NAMES.value( int( m.couplingOrMathIndex ) ) },
+                      { "modes", QJsonArray::fromStringList( MATH_MODE_NAMES ) },
+                      { "volts_per_div", scope.gain( mathCh ) },
+                      { "volts_per_div_steps", mathSteps },
+                      { "offset_div", m.offset },
+                      { "inverted", m.inverted },
+                      { "spectrum", scope.spectrum[ mathCh ].used } };
     QJsonArray modes;
     for ( Dso::TriggerMode m : spec->triggerModes )
         modes.append( TRIGGER_MODE_NAMES.value( int( m ) ) );
@@ -285,8 +365,10 @@ QJsonObject McpServer::toolGetState() {
         { "demo", dsoControl->getModel()->spec()->isDemoDevice },
         { "sampling", dsoControl->isSamplingUI() },
         { "channels", channels },
+        { "math", math },
         { "horizontal", QJsonObject{ { "timebase", scope.horizontal.timebase },
                                      { "samplerate", scope.horizontal.samplerate },
+                                     { "frequencybase", scope.horizontal.frequencybase },
                                      { "divs", DIVS_TIME } } },
         { "vertical_divs", DIVS_VOLTAGE },
         { "trigger", QJsonObject{ { "mode", TRIGGER_MODE_NAMES.value( int( scope.trigger.mode ) ) },
@@ -304,11 +386,12 @@ QJsonObject McpServer::toolGetMeasurements() {
         return textResult( "No data yet. Is the scope sampling?", true );
     const Dso::ControlSpecification *spec = dsoControl->getModel()->spec();
     QJsonArray channels;
-    for ( ChannelID ch = 0; ch < spec->channels && ch < result->channelCount(); ++ch ) {
+    for ( ChannelID ch = 0; ch <= spec->channels && ch < result->channelCount(); ++ch ) {
         if ( !settings->scope.voltage[ ch ].used )
             continue;
         const DataChannel *d = result->data( ch );
         channels.append( QJsonObject{ { "channel", int( ch ) + 1 },
+                                      { "name", settings->scope.voltage[ ch ].name },
                                       { "valid", d->valid },
                                       { "vpp", d->vmax - d->vmin },
                                       { "vmin", d->vmin },
@@ -330,7 +413,7 @@ QJsonObject McpServer::toolGetMeasurements() {
 
 QJsonObject McpServer::toolGetWaveform( const QJsonObject &args ) {
     QString error;
-    int ch = channelArgument( args, error );
+    int ch = channelArgument( args, error, true );
     if ( ch < 0 )
         return textResult( error, true );
     if ( !result || unsigned( ch ) >= result->channelCount() )
@@ -414,7 +497,7 @@ void McpServer::paintScope( QPixmap &pixmap, QWidget *target, DsoWidget *dsoWidg
 
 QJsonObject McpServer::toolSetChannel( const QJsonObject &args ) {
     QString error;
-    int ch = channelArgument( args, error );
+    int ch = channelArgument( args, error, true );
     if ( ch < 0 )
         return textResult( error, true );
     VoltageDock *dock = mainWindow->findChild< VoltageDock * >();
@@ -424,7 +507,18 @@ QJsonObject McpServer::toolSetChannel( const QJsonObject &args ) {
     DsoSettingsScope &scope = settings->scope;
     const Dso::ControlSpecification *spec = dsoControl->getModel()->spec();
     VoltageDock::ChannelBlock &block = dock->channelBlocks[ size_t( ch ) ];
+    const bool isMath = unsigned( ch ) == spec->channels;
     QStringList changed;
+
+    if ( args.contains( "math_mode" ) ) {
+        if ( !isMath )
+            return textResult( "math_mode applies to the MATH channel only", true );
+        int mode = MATH_MODE_NAMES.indexOf( args.value( "math_mode" ).toString() );
+        if ( mode < 0 || mode >= block.miscComboBox->count() )
+            return textResult( "math_mode must be one of " + MATH_MODE_NAMES.join( ", " ), true );
+        block.miscComboBox->setCurrentIndex( mode );
+        changed << "math_mode";
+    }
 
     if ( args.contains( "probe" ) ) {
         double probe = args.value( "probe" ).toDouble();
@@ -438,7 +532,7 @@ QJsonObject McpServer::toolSetChannel( const QJsonObject &args ) {
     }
     if ( args.contains( "volts_per_div" ) ) {
         double vdiv = args.value( "volts_per_div" ).toDouble();
-        const std::vector< double > offered = offeredGainSteps( scope, spec );
+        const std::vector< double > offered = isMath ? scope.mathGainSteps : offeredGainSteps( scope, spec );
         int index = closestStep( offered, scope.voltage[ size_t( ch ) ].probeAttn, vdiv );
         if ( index < 0 ) {
             QStringList steps;
@@ -450,6 +544,8 @@ QJsonObject McpServer::toolSetChannel( const QJsonObject &args ) {
         changed << "volts_per_div";
     }
     if ( args.contains( "coupling" ) ) {
+        if ( isMath )
+            return textResult( "The MATH channel has no coupling; use math_mode", true );
         int coupling = COUPLING_NAMES.indexOf( args.value( "coupling" ).toString().toUpper() );
         auto it = std::find( spec->couplings.begin(), spec->couplings.end(), Dso::Coupling( coupling ) );
         if ( coupling < 0 || it == spec->couplings.end() )
@@ -470,16 +566,25 @@ QJsonObject McpServer::toolSetChannel( const QJsonObject &args ) {
         dsoWidget->updateOffset( ChannelID( ch ), offset, false, QPoint() );
         changed << "offset_div";
     }
+    if ( args.contains( "spectrum" ) ) {
+        SpectrumDock *spectrumDock = mainWindow->findChild< SpectrumDock * >();
+        if ( !spectrumDock )
+            return textResult( "GUI not ready", true );
+        spectrumDock->setUsed( ChannelID( ch ), args.value( "spectrum" ).toBool() );
+        changed << "spectrum";
+    }
     if ( changed.isEmpty() )
         return textResult( "Nothing to change", true );
-    return textResult( QString( "CH%1: changed %2. Now %3 V/div, %4, probe x%5, offset %6 div%7" )
-                           .arg( ch + 1 )
+    return textResult( QString( "%1: changed %2. Now %3 V/div, %4, probe x%5, offset %6 div%7" )
+                           .arg( scope.voltage[ size_t( ch ) ].name )
                            .arg( changed.join( ", " ) )
                            .arg( scope.gain( ChannelID( ch ) ) )
-                           .arg( COUPLING_NAMES.value( int( scope.coupling( ChannelID( ch ), spec ) ) ) )
+                           .arg( isMath ? MATH_MODE_NAMES.value( int( scope.voltage[ size_t( ch ) ].couplingOrMathIndex ) )
+                                        : COUPLING_NAMES.value( int( scope.coupling( ChannelID( ch ), spec ) ) ) )
                            .arg( scope.voltage[ size_t( ch ) ].probeAttn )
                            .arg( scope.voltage[ size_t( ch ) ].offset )
-                           .arg( scope.voltage[ size_t( ch ) ].used ? "" : ", disabled" ) );
+                           .arg( QString( scope.voltage[ size_t( ch ) ].used ? "" : ", disabled" ) +
+                                 ( scope.spectrum[ size_t( ch ) ].used ? ", spectrum on" : "" ) ) );
 }
 
 
@@ -487,8 +592,16 @@ QJsonObject McpServer::toolSetHorizontal( const QJsonObject &args ) {
     HorizontalDock *dock = mainWindow->findChild< HorizontalDock * >();
     if ( !dock )
         return textResult( "GUI not ready", true );
-    if ( !args.contains( "timebase" ) && !args.contains( "samplerate" ) )
+    if ( !args.contains( "timebase" ) && !args.contains( "samplerate" ) && !args.contains( "frequencybase" ) )
         return textResult( "Nothing to change", true );
+    if ( args.contains( "frequencybase" ) ) {
+        SpectrumDock *spectrumDock = mainWindow->findChild< SpectrumDock * >();
+        double frequencybase = args.value( "frequencybase" ).toDouble();
+        if ( !spectrumDock || frequencybase <= 0 )
+            return textResult( "frequencybase must be > 0", true );
+        spectrumDock->setFrequencybase( frequencybase );                         // the spin box rounds to its steps
+        QMetaObject::invokeMethod( spectrumDock, "frequencybaseSelected", Qt::DirectConnection, Q_ARG( double, frequencybase ) );
+    }
     if ( args.contains( "timebase" ) ) {
         double timebase = args.value( "timebase" ).toDouble();
         if ( timebase <= 0 )
@@ -501,9 +614,10 @@ QJsonObject McpServer::toolSetHorizontal( const QJsonObject &args ) {
             return textResult( "samplerate must be > 0", true );
         dock->samplerateSelected( dock->setSamplerate( samplerate ) );
     }
-    return textResult( QString( "Time base %1 s/div, sample rate %2 S/s" )
+    return textResult( QString( "Time base %1 s/div, sample rate %2 S/s, spectrum %3 Hz/div" )
                            .arg( settings->scope.horizontal.timebase )
-                           .arg( settings->scope.horizontal.samplerate ) );
+                           .arg( settings->scope.horizontal.samplerate )
+                           .arg( settings->scope.horizontal.frequencybase ) );
 }
 
 
@@ -578,4 +692,223 @@ QJsonObject McpServer::toolSetSampling( const QJsonObject &args ) {
     bool running = args.value( "running" ).toBool();
     QMetaObject::invokeMethod( dsoControl, "enableSamplingUI", Qt::QueuedConnection, Q_ARG( bool, running ) );
     return textResult( running ? "Sampling started" : "Sampling stopped" );
+}
+
+
+QJsonObject McpServer::toolGetSpectrum( const QJsonObject &args ) {
+    QString error;
+    int ch = channelArgument( args, error, true );
+    if ( ch < 0 )
+        return textResult( error, true );
+    if ( !result || unsigned( ch ) >= result->channelCount() )
+        return textResult( "No data yet. Is the scope sampling?", true );
+    const DataChannel *d = result->data( ChannelID( ch ) );
+    const std::vector< double > &samples = d->voltage.samples;
+    const double interval = d->voltage.interval;
+    if ( samples.size() < 16 || interval <= 0 )
+        return textResult( "No samples for this channel. Is it enabled?", true );
+
+    const size_t n = samples.size();
+    double mean = 0;
+    for ( double v : samples )
+        mean += v;
+    mean /= double( n );
+    // Hann window, FFT; amplitude = 2 * |X| / sum( w )
+    double *in = fftw_alloc_real( n );
+    fftw_complex *out = fftw_alloc_complex( n / 2 + 1 );
+    double windowSum = 0;
+    for ( size_t i = 0; i < n; ++i ) {
+        double w = 0.5 - 0.5 * std::cos( 2 * M_PI * double( i ) / double( n - 1 ) );
+        windowSum += w;
+        in[ i ] = w * ( samples[ i ] - mean );
+    }
+    fftw_plan plan = fftw_plan_dft_r2c_1d( int( n ), in, out, FFTW_ESTIMATE );
+    fftw_execute( plan );
+    std::vector< double > amplitude( n / 2 + 1 );
+    for ( size_t k = 0; k < amplitude.size(); ++k )
+        amplitude[ k ] = 2 * std::hypot( out[ k ][ 0 ], out[ k ][ 1 ] ) / windowSum;
+    fftw_destroy_plan( plan );
+    fftw_free( in );
+    fftw_free( out );
+
+    const double binWidth = 1.0 / ( double( n ) * interval );
+    const double nyquist = 0.5 / interval;
+    size_t kMin = std::max< size_t >( 2, size_t( std::ceil( args.value( "min_frequency" ).toDouble( 0 ) / binWidth ) ) );
+    size_t kMax = amplitude.size() - 2;
+    if ( args.contains( "max_frequency" ) )
+        kMax = std::min( kMax, size_t( args.value( "max_frequency" ).toDouble() / binWidth ) );
+
+    // local maxima, strongest first, at least 3 bins apart; frequency refined by a parabola through the peak
+    std::vector< size_t > candidates;
+    for ( size_t k = kMin; k <= kMax && k + 1 < amplitude.size(); ++k )
+        if ( amplitude[ k ] > amplitude[ k - 1 ] && amplitude[ k ] >= amplitude[ k + 1 ] )
+            candidates.push_back( k );
+    std::sort( candidates.begin(), candidates.end(), [ &amplitude ]( size_t a, size_t b ) { return amplitude[ a ] > amplitude[ b ]; } );
+    const int wanted = qBound( 0, args.value( "peaks" ).toInt( 8 ), 50 );
+    std::vector< size_t > chosen;
+    for ( size_t k : candidates ) {
+        if ( int( chosen.size() ) >= wanted )
+            break;
+        if ( std::none_of( chosen.begin(), chosen.end(), [ k ]( size_t c ) { return ( k > c ? k - c : c - k ) < 3; } ) )
+            chosen.push_back( k );
+    }
+    auto dbv = []( double peak ) { return 20 * std::log10( std::max( peak / std::sqrt( 2.0 ), 1e-12 ) ); };
+    QJsonArray peaks;
+    for ( size_t k : chosen ) {
+        double a = amplitude[ k - 1 ], b = amplitude[ k ], c = amplitude[ k + 1 ];
+        double denominator = a - 2 * b + c;
+        double shift = denominator != 0 ? 0.5 * ( a - c ) / denominator : 0;
+        double frequency = ( double( k ) + shift ) * binWidth;
+        double peak = toneAmplitude( samples, interval, frequency ); // exact amplitude at the refined frequency
+        peaks.append( QJsonObject{ { "frequency", std::round( frequency * 100 ) / 100 },
+                                   { "amplitude", peak },
+                                   { "rms", peak / std::sqrt( 2.0 ) },
+                                   { "dbv", std::round( dbv( peak ) * 10 ) / 10 } } );
+    }
+    QJsonArray at;
+    for ( const QJsonValue &f : args.value( "frequencies" ).toArray() ) {
+        double frequency = f.toDouble();
+        if ( frequency <= 0 || frequency >= nyquist )
+            continue;
+        double peak = toneAmplitude( samples, interval, frequency );
+        at.append( QJsonObject{ { "frequency", frequency },
+                                { "amplitude", peak },
+                                { "rms", peak / std::sqrt( 2.0 ) },
+                                { "dbv", std::round( dbv( peak ) * 10 ) / 10 } } );
+    }
+    // noise floor: median of the amplitudes in the searched range
+    std::vector< double > range( amplitude.begin() + long( kMin ), amplitude.begin() + long( std::max( kMin, kMax ) ) );
+    double floor = 0;
+    if ( !range.empty() ) {
+        std::nth_element( range.begin(), range.begin() + long( range.size() / 2 ), range.end() );
+        floor = range[ range.size() / 2 ];
+    }
+    QJsonObject reply = jsonResult( QJsonObject{ { "channel", ch + 1 },
+                                    { "name", settings->scope.voltage[ size_t( ch ) ].name },
+                                    { "samples", int( n ) },
+                                    { "samplerate", 1.0 / interval },
+                                    { "resolution_hz", binWidth },
+                                    { "nyquist_hz", nyquist },
+                                    { "dc", mean },
+                                    { "noise_floor", floor },
+                                    { "peaks", peaks },
+                                    { "at", at } } );
+    if ( args.value( "plot" ).toBool() ) {
+        QJsonArray content = reply.value( "content" ).toArray();
+        content.append( QJsonObject{ { "type", "image" },
+                                     { "data", QString::fromLatin1( plotSpectrum( amplitude, binWidth, kMin, kMax, peaks,
+                                                                                  settings->scope.voltage[ size_t( ch ) ].name )
+                                                                        .toBase64() ) },
+                                     { "mimeType", "image/png" } } );
+        reply[ "content" ] = content;
+    }
+    return reply;
+}
+
+
+QByteArray McpServer::plotSpectrum( const std::vector< double > &amplitude, double binWidth, size_t kMin, size_t kMax,
+                                    const QJsonArray &peaks, const QString &name ) const {
+    const QSize size( 1000, 500 );
+    const QRectF plot( 70, 30, size.width() - 90, size.height() - 80 );
+    QPixmap pixmap( size );
+    const DsoSettingsColorValues *colors = settings->view.colors;
+    pixmap.fill( colors->background );
+    QPainter painter( &pixmap );
+    painter.setRenderHint( QPainter::Antialiasing, true );
+    kMax = std::min( kMax, amplitude.size() - 1 );
+    kMin = std::min( std::max< size_t >( kMin, 1 ), kMax );
+    auto dbv = []( double peak ) { return 20 * std::log10( std::max( peak / std::sqrt( 2.0 ), 1e-9 ) ); };
+    double top = -200;
+    for ( size_t k = kMin; k <= kMax; ++k )
+        top = std::max( top, dbv( amplitude[ k ] ) );
+    top = std::ceil( top / 10 ) * 10 + 10;
+    const double bottom = top - 120;
+    const double fMin = double( kMin ) * binWidth, fMax = double( kMax ) * binWidth;
+    auto xOf = [ & ]( double f ) { return plot.left() + std::log10( f / fMin ) / std::log10( fMax / fMin ) * plot.width(); };
+    auto yOf = [ & ]( double db ) {
+        return plot.top() + ( top - qBound( bottom, db, top ) ) / ( top - bottom ) * plot.height();
+    };
+    QColor textColor = colors->text;
+    QFont font = painter.font();
+    font.setPointSizeF( 9 );
+    painter.setFont( font );
+    // grid: dB every 20, frequency decades with 2 and 5
+    for ( double db = bottom; db <= top + 0.1; db += 20 ) {
+        painter.setPen( QPen( colors->grid, 0, Qt::DotLine ) );
+        painter.drawLine( QPointF( plot.left(), yOf( db ) ), QPointF( plot.right(), yOf( db ) ) );
+        painter.setPen( textColor );
+        painter.drawText( QRectF( 0, yOf( db ) - 8, plot.left() - 6, 16 ), Qt::AlignRight | Qt::AlignVCenter,
+                          QString( "%1 dBV" ).arg( db ) );
+    }
+    for ( double decade = std::pow( 10, std::floor( std::log10( fMin ) ) ); decade <= fMax; decade *= 10 ) {
+        for ( double m : { 1.0, 2.0, 5.0 } ) {
+            double f = decade * m;
+            if ( f < fMin || f > fMax )
+                continue;
+            painter.setPen( QPen( colors->grid, 0, m == 1.0 ? Qt::SolidLine : Qt::DotLine ) );
+            painter.drawLine( QPointF( xOf( f ), plot.top() ), QPointF( xOf( f ), plot.bottom() ) );
+            painter.setPen( textColor );
+            QString label = f >= 1e6 ? QString( "%1 MHz" ).arg( f / 1e6 ) : f >= 1e3 ? QString( "%1 kHz" ).arg( f / 1e3 )
+                                                                                     : QString( "%1 Hz" ).arg( f );
+            painter.drawText( QRectF( xOf( f ) - 40, plot.bottom() + 4, 80, 16 ), Qt::AlignCenter, label );
+        }
+    }
+    painter.setPen( QPen( colors->border, 0 ) );
+    painter.drawRect( plot );
+    // trace: per pixel column the maximum, so narrow lines stay visible
+    QColor traceColor = !colors->spectrum.empty() ? colors->spectrum[ 0 ] : QColor( Qt::green );
+    for ( size_t i = 0; i < settings->scope.voltage.size(); ++i )
+        if ( settings->scope.voltage[ i ].name == name && i < colors->spectrum.size() )
+            traceColor = colors->spectrum[ i ];
+    QPolygonF trace;
+    int column = -1;
+    double columnMax = -1e9;
+    for ( size_t k = kMin; k <= kMax; ++k ) {
+        int x = int( xOf( double( k ) * binWidth ) );
+        double db = dbv( amplitude[ k ] );
+        if ( x != column ) {
+            if ( column >= 0 )
+                trace << QPointF( column, yOf( columnMax ) );
+            column = x;
+            columnMax = db;
+        } else
+            columnMax = std::max( columnMax, db );
+    }
+    if ( column >= 0 )
+        trace << QPointF( column, yOf( columnMax ) );
+    painter.setClipRect( plot );
+    painter.setPen( QPen( traceColor, 1.2 ) );
+    painter.drawPolyline( trace );
+    painter.setClipping( false );
+    // peaks
+    painter.setPen( textColor );
+    QList< QRectF > labels; // move a label down until it overlaps no earlier one
+    for ( const QJsonValue &p : peaks ) {
+        double f = p.toObject().value( "frequency" ).toDouble();
+        double db = p.toObject().value( "dbv" ).toDouble();
+        if ( f < fMin || f > fMax )
+            continue;
+        QPointF at( xOf( f ), yOf( db ) );
+        painter.drawEllipse( at, 3, 3 );
+        QString label = f >= 1e3 ? QString( "%1 kHz, %2 dBV" ).arg( f / 1e3, 0, 'f', 2 ).arg( db )
+                                 : QString( "%1 Hz, %2 dBV" ).arg( f, 0, 'f', 1 ).arg( db );
+        QRectF box = painter.fontMetrics().boundingRect( label ).adjusted( -2, -1, 2, 1 );
+        box.moveBottomLeft( at + QPointF( 5, -4 ) );
+        if ( box.right() > plot.right() )
+            box.moveRight( at.x() - 5 );
+        for ( int tries = 0; tries < 20 && std::any_of( labels.begin(), labels.end(),
+                                                         [ &box ]( const QRectF &r ) { return r.intersects( box ); } );
+              ++tries )
+            box.translate( 0, box.height() );
+        labels << box;
+        painter.drawText( box, Qt::AlignCenter, label );
+    }
+    painter.drawText( QRectF( plot.left(), 6, plot.width(), 18 ), Qt::AlignLeft | Qt::AlignVCenter,
+                      QString( "%1 spectrum, %2 Hz resolution" ).arg( name ).arg( binWidth, 0, 'g', 3 ) );
+    painter.end();
+    QByteArray png;
+    QBuffer buffer( &png );
+    buffer.open( QIODevice::WriteOnly );
+    pixmap.save( &buffer, "PNG" );
+    return png;
 }
