@@ -97,6 +97,10 @@ MainWindow::MainWindow( HantekDsoControl *dsoControl, DsoSettings *settings, Exp
         ui->actionZoom->setToolTip( tr( "Zoom the range between the markers '1' and '2'" ) );
     else
         ui->actionZoom->setToolTip( QString() );
+    if ( dsoSettings->scope.toolTipVisible )
+        ui->actionSpectrumTiled->setToolTip( tr( "Show the spectrum traces in an own screen below the scope screen" ) );
+    else
+        ui->actionSpectrumTiled->setToolTip( QString() );
     ui->actionMeasure->setIcon( QIcon( iconPath + "measure.svg" ) );
     ui->actionMeasure->setShortcut( Qt::Key::Key_M );
     if ( dsoSettings->scope.toolTipVisible )
@@ -418,6 +422,7 @@ MainWindow::MainWindow( HantekDsoControl *dsoControl, DsoSettings *settings, Exp
             dsoSettings->loadFromFile( configFileName );
             restoreGeometry( dsoSettings->mainWindowGeometry );
             restoreState( dsoSettings->mainWindowState );
+            ui->actionSpectrumTiled->setChecked( dsoSettings->view.spectrumTiled );
 
             emit settingsLoaded( &dsoSettings->scope, spec );
 
@@ -491,6 +496,16 @@ MainWindow::MainWindow( HantekDsoControl *dsoControl, DsoSettings *settings, Exp
         dsoWidget->updateZoom( enabled );
     } );
     ui->actionZoom->setChecked( dsoSettings->view.zoom );
+
+    connect( ui->actionSpectrumTiled, &QAction::toggled, this, [ this ]( bool enabled ) {
+        if ( enabled )
+            ui->actionSpectrumTiled->setStatusTip( tr( "Show the spectrum in the scope screen" ) );
+        else
+            ui->actionSpectrumTiled->setStatusTip( tr( "Show the spectrum in an own screen" ) );
+
+        dsoWidget->updateSpectrumTiled( enabled );
+    } );
+    ui->actionSpectrumTiled->setChecked( dsoSettings->view.spectrumTiled );
 
     connect( ui->actionMeasure, &QAction::toggled, this, [ this ]( bool enabled ) {
         dsoSettings->view.cursorsVisible = enabled;

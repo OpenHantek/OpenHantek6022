@@ -31,6 +31,8 @@ class GlScope : public QOpenGLWidget {
   public:
     static GlScope *createNormal( DsoSettingsScope *scope, DsoSettingsView *view, QWidget *parent = nullptr );
     static GlScope *createZoomed( DsoSettingsScope *scope, DsoSettingsView *view, QWidget *parent = nullptr );
+    /// \brief Create a screen that shows only the spectrum traces (used if view->spectrumTiled is set).
+    static GlScope *createSpectrum( DsoSettingsScope *scope, DsoSettingsView *view, QWidget *parent = nullptr );
 
     static void useOpenGLSLversion( QString version = GLSL120 );
     static QString getOpenGLversion();
@@ -82,6 +84,9 @@ class GlScope : public QOpenGLWidget {
     void drawHistogramChannelGraph( ChannelID channel, Graph &graph, int historyIndex );
     void drawSpectrumChannelGraph( ChannelID channel, Graph &graph, int historyIndex );
     QPointF posToScopePos( QPointF pos );
+    bool cursorEditable() const;
+    bool showVoltage() const;
+    bool showSpectrum() const;
     void rightMouseEvent( QMouseEvent *event );
 
   signals:
@@ -93,6 +98,7 @@ class GlScope : public QOpenGLWidget {
     DsoSettingsScope *scope;
     DsoSettingsView *view;
     bool zoomed = false;
+    bool spectrumOnly = false; ///< this screen shows only the spectrum traces (tiled view)
 
     // Marker
     const int NO_MARKER = INT_MAX;

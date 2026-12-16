@@ -50,6 +50,7 @@ class DsoWidget : public QWidget {
     virtual void showEvent( QShowEvent *event ) override;
     void resizeEvent( QResizeEvent *event ) override;
     void setupSliders( Sliders &sliders );
+    LevelSlider *createOffsetSlider();
     void adaptTriggerLevelSlider( DsoWidget::Sliders &sliders, ChannelID channel );
     void adaptTriggerPositionSlider();
     void setMeasurementVisible( ChannelID channel );
@@ -84,6 +85,10 @@ class DsoWidget : public QWidget {
     QLabel *markerTimebaseLabel;      ///< The timebase for the zoomed scope
     QLabel *markerFrequencybaseLabel; ///< The frequencybase for the zoomed scope
 
+    QHBoxLayout *spectrumInfoLayout;                ///< The table below the spectrum screen
+    std::vector< QLabel * > spectrumMagnitudeLabel; ///< The magnitude for the spectrum screen (dB/div)
+    QLabel *spectrumFrequencybaseLabel;             ///< The frequencybase of the spectrum screen
+
     QGridLayout *measurementLayout;                    ///< The table for the signal details
     std::vector< QLabel * > measurementNameLabel;      ///< The name of the channel
     std::vector< QLabel * > measurementGainLabel;      ///< The gain for the voltage (V/div)
@@ -105,8 +110,10 @@ class DsoWidget : public QWidget {
     DsoSettingsView *view;
     const Dso::ControlSpecification *spec;
 
-    GlScope *mainScope; ///< The main scope screen
-    GlScope *zoomScope; ///< The optional magnified scope screen
+    GlScope *mainScope;                ///< The main scope screen
+    GlScope *zoomScope;                ///< The optional magnified scope screen
+    GlScope *spectrumScope;            ///< The optional spectrum screen (tiled view)
+    LevelSlider *spectrumOffsetSlider; ///< The offset sliders of the spectrum screen
 
   private:
     double samplerate;
@@ -117,6 +124,10 @@ class DsoWidget : public QWidget {
     double zoomFactor = 1.0;
     int mainScopeRow = 0;
     int zoomScopeRow = 0;
+    int spectrumScopeRow = 0;
+    bool spectrumScreenVisible() const;
+    void updateScopeStretch();
+    void updateSpectrumScreen();
     void setColors();
     std::vector< Unit > voltageUnits = { UNIT_VOLTS, UNIT_VOLTS, UNIT_VOLTS };
     bool cursorMeasurementValid = false;
@@ -155,6 +166,7 @@ class DsoWidget : public QWidget {
 
     // Scope control
     void updateZoom( bool enabled );
+    void updateSpectrumTiled( bool enabled );
     void updateCursorGrid( bool enabled );
     void wheelEvent( QWheelEvent *event ) override;
 
