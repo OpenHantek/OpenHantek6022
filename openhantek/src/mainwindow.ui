@@ -46,6 +46,7 @@
     <addaction name="actionPhosphor"/>
     <addaction name="actionHistogram"/>
     <addaction name="actionZoom"/>
+    <addaction name="actionSpectrumTiled"/>
     <addaction name="actionMeasure"/>
    </widget>
    <widget class="QMenu" name="menuOscilloscope">
@@ -169,6 +170,14 @@
    </property>
    <property name="text">
     <string>&amp;Zoom</string>
+   </property>
+  </action>
+  <action name="actionSpectrumTiled">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="text">
+    <string>&amp;Spectrum in own screen</string>
    </property>
   </action>
   <action name="actionMeasure">

@@ -312,6 +312,8 @@ void DsoSettings::load() {
         view.printerColorImages = storeSettings->value( "printerColorImages" ).toBool();
     if ( storeSettings->contains( "zoom" ) )
         view.zoom = storeSettings->value( "zoom" ).toBool();
+    if ( storeSettings->contains( "spectrumTiled" ) )
+        view.spectrumTiled = storeSettings->value( "spectrumTiled" ).toBool();
     if ( storeSettings->contains( "zoomHeightIndex" ) )
         view.zoomHeightIndex = storeSettings->value( "zoomHeightIndex" ).toInt();
     if ( storeSettings->contains( "zoomImage" ) )
@@ -483,6 +485,7 @@ void DsoSettings::save() {
     storeSettings->setValue( "interpolation", view.interpolation );
     storeSettings->setValue( "printerColorImages", view.printerColorImages );
     storeSettings->setValue( "zoom", view.zoom );
+    storeSettings->setValue( "spectrumTiled", view.spectrumTiled );
     storeSettings->setValue( "zoomHeightIndex", view.zoomHeightIndex );
     storeSettings->setValue( "zoomImage", view.zoomImage );
     storeSettings->setValue( "exportScaleValue", view.exportScaleValue );

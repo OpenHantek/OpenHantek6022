@@ -27,7 +27,7 @@
 
 DsoWidget::DsoWidget( DsoSettingsScope *scope, DsoSettingsView *view, const Dso::ControlSpecification *spec, QWidget *parent )
     : QWidget( parent ), scope( scope ), view( view ), spec( spec ), mainScope( GlScope::createNormal( scope, view ) ),
-      zoomScope( GlScope::createZoomed( scope, view ) ) {
+      zoomScope( GlScope::createZoomed( scope, view ) ), spectrumScope( GlScope::createSpectrum( scope, view ) ) {
 
     if ( scope->verboseLevel > 1 )
         qDebug() << " DsoWidget::DsoWidget()";
@@ -44,17 +44,29 @@ DsoWidget::DsoWidget( DsoSettingsScope *scope, DsoSettingsView *view, const Dso:
 
     setupSliders( mainSliders );
     setupSliders( zoomSliders );
+    // the spectrum screen has only offset sliders for the spectrum channels
+    spectrumOffsetSlider = createOffsetSlider();
+    for ( ChannelID channel = 0; channel < scope->voltage.size(); ++channel )
+        spectrumOffsetSlider->setIndexVisible( channel, false );
 
     // movement of the two vertical markers "1" and "2"
     connect( mainScope, &GlScope::markerMoved, mainScope, [ this ]( int cursorIndex, int marker ) {
         mainSliders.markerSlider->setValue( marker, this->scope->getMarker( marker ) );
         mainScope->updateCursor( cursorIndex );
         zoomScope->updateCursor( cursorIndex );
+        spectrumScope->updateCursor( cursorIndex );
     } );
     connect( zoomScope, &GlScope::markerMoved, mainScope, [ this ]( int cursorIndex, int marker ) {
         mainSliders.markerSlider->setValue( int( marker ), this->scope->getMarker( marker ) );
         mainScope->updateCursor( cursorIndex );
         zoomScope->updateCursor( cursorIndex );
+        spectrumScope->updateCursor( cursorIndex );
+    } );
+    connect( spectrumScope, &GlScope::markerMoved, mainScope, [ this ]( int cursorIndex, int marker ) {
+        mainSliders.markerSlider->setValue( int( marker ), this->scope->getMarker( marker ) );
+        mainScope->updateCursor( cursorIndex );
+        zoomScope->updateCursor( cursorIndex );
+        spectrumScope->updateCursor( cursorIndex );
     } );
 
     // do cursor measurement when right button pressed/moved _inside_ window borders
@@ -66,6 +78,13 @@ DsoWidget::DsoWidget( DsoSettingsScope *scope, DsoSettingsView *view, const Dso:
             showCursorMessage(); // switch off
     } );
     connect( zoomScope, &GlScope::cursorMeasurement, this, [ this ]( QPointF mPos, QPoint gPos, bool status ) {
+        cursorMeasurementPosition = mPos;
+        cursorGlobalPosition = gPos;
+        cursorMeasurementValid = status;
+        if ( !status )
+            showCursorMessage(); // switch off
+    } );
+    connect( spectrumScope, &GlScope::cursorMeasurement, this, [ this ]( QPointF mPos, QPoint gPos, bool status ) {
         cursorMeasurementPosition = mPos;
         cursorGlobalPosition = gPos;
         cursorMeasurementValid = status;
@@ -125,6 +144,20 @@ DsoWidget::DsoWidget( DsoSettingsScope *scope, DsoSettingsView *view, const Dso:
     markerLayout->addWidget( markerFrequencyLabel, 1, Qt::AlignLeft );
     markerLayout->addWidget( markerTimebaseLabel, 1, Qt::AlignRight );
     markerLayout->addWidget( markerFrequencybaseLabel, 1, Qt::AlignRight );
+
+    // The table below the spectrum screen (tiled view): dB/div of each spectrum channel and frequencybase
+    spectrumInfoLayout = new QHBoxLayout();
+    for ( ChannelID channel = 0; channel < scope->spectrum.size(); ++channel ) {
+        QPalette spectrumPalette = palette;
+        spectrumPalette.setColor( QPalette::WindowText, view->colors->spectrum[ channel ] );
+        spectrumMagnitudeLabel.push_back( new QLabel() );
+        spectrumMagnitudeLabel[ channel ]->setPalette( spectrumPalette );
+        spectrumInfoLayout->addWidget( spectrumMagnitudeLabel[ channel ], 0, Qt::AlignLeft );
+    }
+    spectrumInfoLayout->addStretch( 1 );
+    spectrumFrequencybaseLabel = new QLabel();
+    spectrumFrequencybaseLabel->setPalette( palette );
+    spectrumInfoLayout->addWidget( spectrumFrequencybaseLabel, 0, Qt::AlignRight );
 
     // The table for the measurements at screen bottom
     measurementLayout = new QGridLayout();
@@ -214,6 +247,7 @@ DsoWidget::DsoWidget( DsoSettingsScope *scope, DsoSettingsView *view, const Dso:
     connect( cursorDataGrid, &DataGrid::itemSelected, mainScope, [ this ]( int index ) {
         mainScope->selectCursor( index );
         zoomScope->selectCursor( index );
+        spectrumScope->selectCursor( index );
         updateItem( ChannelID( index ), true );
     } );
 
@@ -263,8 +297,21 @@ DsoWidget::DsoWidget( DsoSettingsScope *scope, DsoSettingsView *view, const Dso:
     ++row; // = 10
     mainLayout->setRowMinimumHeight( row, zoomSliders.voltageOffsetSlider->postMargin() );
     // end 5x4 box
+    // 3x3 box for spectrumScope & spectrumOffsetSlider (tiled view)
+    // the margin rows get their height in DW::updateSpectrumScreen() if the spectrum screen is shown
+    ++row; // = 11
+    mainLayout->addWidget( spectrumOffsetSlider, row, 1, 3, 2, Qt::AlignRight );
+    spectrumScopeRow = ++row; // = 12
+    // spectrum screen consumes no space unless enabled in DW::updateSpectrumScreen()
+    mainLayout->setRowStretch( spectrumScopeRow, 0 );
+    mainLayout->addWidget( spectrumScope, spectrumScopeRow, scopeCol );
+    ++row; // = 13
+    // end 3x3 box
+    // spectrumInfoLayout
+    ++row; // = 14
+    mainLayout->addLayout( spectrumInfoLayout, row, scopeCol, 1, 1 );
     // embedded measurementLayout
-    const int measurementRow = ++row; // = 11
+    const int measurementRow = ++row; // = 15
     // display channel measurements on bottom of scope, full width also with cursor grid (7 columns)
     mainLayout->addLayout( measurementLayout, measurementRow, 0, 1, -1 );
     updateCursorGrid( view->cursorsVisible );
@@ -278,6 +325,7 @@ DsoWidget::DsoWidget( DsoSettingsScope *scope, DsoSettingsView *view, const Dso:
     // Connect change-signals of sliders
     connect( mainSliders.voltageOffsetSlider, &LevelSlider::valueChanged, this, &DsoWidget::updateOffset );
     connect( zoomSliders.voltageOffsetSlider, &LevelSlider::valueChanged, this, &DsoWidget::updateOffset );
+    connect( spectrumOffsetSlider, &LevelSlider::valueChanged, this, &DsoWidget::updateOffset );
 
     connect( mainSliders.triggerPositionSlider, &LevelSlider::valueChanged, this,
              [ this ]( int index, double value, bool pressed, QPoint globalPos ) {
@@ -307,6 +355,7 @@ DsoWidget::DsoWidget( DsoSettingsScope *scope, DsoSettingsView *view, const Dso:
         updateMarker( unsigned( index ), value );
         mainScope->updateCursor();
         zoomScope->updateCursor();
+        spectrumScope->updateCursor();
     } );
     zoomSliders.markerSlider->setEnabled( false );
 }
@@ -353,10 +402,12 @@ void DsoWidget::setColors() {
     markerFrequencyLabel->setPalette( paletteNow );
     markerTimebaseLabel->setPalette( paletteNow );
     markerFrequencybaseLabel->setPalette( paletteNow );
+    spectrumFrequencybaseLabel->setPalette( paletteNow );
     QPalette tablePalette = paletteNow;
     for ( ChannelID channel = 0; channel < numChannels; ++channel ) {
         tablePalette.setColor( QPalette::WindowText, view->colors->spectrum[ channel ] );
         measurementMagnitudeLabel[ channel ]->setPalette( tablePalette );
+        spectrumMagnitudeLabel[ channel ]->setPalette( tablePalette );
         tablePalette.setColor( QPalette::WindowText, view->colors->voltage[ channel ] );
         measurementNameLabel[ channel ]->setPalette( tablePalette );
         measurementMiscLabel[ channel ]->setPalette( tablePalette );
@@ -365,6 +416,7 @@ void DsoWidget::setColors() {
         zoomSliders.voltageOffsetSlider->setColor( ( channel ), view->colors->voltage[ channel ] );
         mainSliders.voltageOffsetSlider->setColor( channel + numChannels, view->colors->spectrum[ channel ] );
         zoomSliders.voltageOffsetSlider->setColor( channel + numChannels, view->colors->spectrum[ channel ] );
+        spectrumOffsetSlider->setColor( channel + numChannels, view->colors->spectrum[ channel ] );
         measurementVppLabel[ channel ]->setPalette( tablePalette );
         measurementDCLabel[ channel ]->setPalette( tablePalette );
         measurementACLabel[ channel ]->setPalette( tablePalette );
@@ -394,9 +446,10 @@ void DsoWidget::updateCursorGrid( bool enabled ) {
         cursorDataGrid->setParent( nullptr );
         mainScope->selectCursor( 0 );
         zoomScope->selectCursor( 0 );
+        spectrumScope->selectCursor( 0 );
         return;
     }
-    // left or right of main and zoom, from mainScope down to (excluding) measurementLayout
+    // left or right of main, zoom and spectrum, from mainScope down to (excluding) measurementLayout
     const int rows = mainLayout->rowCount() - mainScopeRow - 1;
     const int leftColumn = 0;
     const int rightColumn = mainLayout->columnCount() - 1;
@@ -412,7 +465,7 @@ void DsoWidget::updateCursorGrid( bool enabled ) {
         // keep space for settingsLayout on top and measurementLayout on bottom
         if ( mainLayout->itemAtPosition( mainScopeRow, rightColumn ) == nullptr ) {
             cursorDataGrid->setParent( nullptr );
-            // right of main and zoom, from mainScope down to (excluding) measurementLayout
+            // right of main, zoom and spectrum, from mainScope down to (excluding) measurementLayout
             mainLayout->addWidget( cursorDataGrid, mainScopeRow, rightColumn, rows, 1 );
         }
         break;
@@ -450,6 +503,7 @@ void DsoWidget::updateItem( ChannelID index, bool switchOn ) {
     updateMarkerDetails();
     mainScope->updateCursor( int( index ) );
     zoomScope->updateCursor( int( index ) );
+    spectrumScope->updateCursor( int( index ) );
 }
 
 
@@ -457,26 +511,7 @@ void DsoWidget::setupSliders( DsoWidget::Sliders &sliders ) {
     if ( scope->verboseLevel > 2 )
         qDebug() << "  DsoWidget::setupSliders()";
     // The offset sliders for all possible channels
-    sliders.voltageOffsetSlider = new LevelSlider( Qt::RightArrow );
-    if ( scope->toolTipVisible )
-        sliders.voltageOffsetSlider->setToolTip( tr( "Trace position, drag the channel name up or down" ) );
-    for ( ChannelID channel = 0; channel < scope->voltage.size(); ++channel ) {
-        sliders.voltageOffsetSlider->addSlider( scope->voltage[ channel ].name, int( channel ) );
-        sliders.voltageOffsetSlider->setColor( ( channel ), view->colors->voltage[ channel ] );
-        sliders.voltageOffsetSlider->setLimits( int( channel ), -DIVS_VOLTAGE / 2, DIVS_VOLTAGE / 2 );
-        sliders.voltageOffsetSlider->setStep( int( channel ), 0.2 );
-        sliders.voltageOffsetSlider->setValue( int( channel ), scope->voltage[ channel ].offset );
-        sliders.voltageOffsetSlider->setIndexVisible( channel, scope->voltage[ channel ].used );
-    }
-    for ( ChannelID channel = 0; channel < scope->voltage.size(); ++channel ) {
-        sliders.voltageOffsetSlider->addSlider( scope->spectrum[ channel ].name, int( scope->voltage.size() + channel ) );
-        sliders.voltageOffsetSlider->setColor( unsigned( scope->voltage.size() ) + channel, view->colors->spectrum[ channel ] );
-        sliders.voltageOffsetSlider->setLimits( int( scope->voltage.size() + channel ), -DIVS_VOLTAGE / 2, DIVS_VOLTAGE / 2 );
-        sliders.voltageOffsetSlider->setStep( int( scope->voltage.size() + channel ), 0.2 );
-        sliders.voltageOffsetSlider->setValue( int( scope->voltage.size() + channel ), scope->spectrum[ channel ].offset );
-        sliders.voltageOffsetSlider->setIndexVisible( unsigned( scope->voltage.size() ) + channel,
-                                                      scope->spectrum[ channel ].used );
-    }
+    sliders.voltageOffsetSlider = createOffsetSlider();
 
     // The triggerPosition slider
     sliders.triggerPositionSlider = new LevelSlider( Qt::DownArrow );
@@ -513,6 +548,31 @@ void DsoWidget::setupSliders( DsoWidget::Sliders &sliders ) {
         sliders.markerSlider->setValue( marker, scope->horizontal.cursor.pos[ marker ].x() );
         sliders.markerSlider->setIndexVisible( unsigned( marker ), true );
     }
+}
+
+
+/// \brief Create a slider with the offset handles for all voltage and spectrum channels.
+LevelSlider *DsoWidget::createOffsetSlider() {
+    LevelSlider *slider = new LevelSlider( Qt::RightArrow );
+    if ( scope->toolTipVisible )
+        slider->setToolTip( tr( "Trace position, drag the channel name up or down" ) );
+    for ( ChannelID channel = 0; channel < scope->voltage.size(); ++channel ) {
+        slider->addSlider( scope->voltage[ channel ].name, int( channel ) );
+        slider->setColor( ( channel ), view->colors->voltage[ channel ] );
+        slider->setLimits( int( channel ), -DIVS_VOLTAGE / 2, DIVS_VOLTAGE / 2 );
+        slider->setStep( int( channel ), 0.2 );
+        slider->setValue( int( channel ), scope->voltage[ channel ].offset );
+        slider->setIndexVisible( channel, scope->voltage[ channel ].used );
+    }
+    for ( ChannelID channel = 0; channel < scope->voltage.size(); ++channel ) {
+        slider->addSlider( scope->spectrum[ channel ].name, int( scope->voltage.size() + channel ) );
+        slider->setColor( unsigned( scope->voltage.size() ) + channel, view->colors->spectrum[ channel ] );
+        slider->setLimits( int( scope->voltage.size() + channel ), -DIVS_VOLTAGE / 2, DIVS_VOLTAGE / 2 );
+        slider->setStep( int( scope->voltage.size() + channel ), 0.2 );
+        slider->setValue( int( scope->voltage.size() + channel ), scope->spectrum[ channel ].offset );
+        slider->setIndexVisible( unsigned( scope->voltage.size() ) + channel, scope->spectrum[ channel ].used );
+    }
+    return slider;
 }
 
 
@@ -698,11 +758,14 @@ void DsoWidget::updateMarkerDetails() {
 /// \brief Update the label about the spectrum settings
 void DsoWidget::updateSpectrumDetails( ChannelID channel ) {
     setMeasurementVisible( channel );
-    if ( scope->spectrum[ channel ].used )
-        measurementMagnitudeLabel[ channel ]->setText( valueToString( scope->spectrum[ channel ].magnitude, UNIT_DECIBEL, 3 ) +
-                                                       tr( "/div" ) );
-    else
+    if ( scope->spectrum[ channel ].used ) {
+        const QString magnitude = valueToString( scope->spectrum[ channel ].magnitude, UNIT_DECIBEL, 3 ) + tr( "/div" );
+        measurementMagnitudeLabel[ channel ]->setText( magnitude );
+        spectrumMagnitudeLabel[ channel ]->setText( scope->spectrum[ channel ].name + " " + magnitude + "  " );
+    } else {
         measurementMagnitudeLabel[ channel ]->setText( QString() );
+        spectrumMagnitudeLabel[ channel ]->setText( QString() );
+    }
 }
 
 
@@ -757,6 +820,7 @@ void DsoWidget::updateVoltageDetails( ChannelID channel ) {
 /// \param frequencybase The frequencybase used for displaying the trace.
 void DsoWidget::updateFrequencybase( double frequencybase ) {
     settingsFrequencybaseLabel->setText( valueToString( frequencybase, UNIT_HERTZ, -1 ) + tr( "/div" ) );
+    spectrumFrequencybaseLabel->setText( settingsFrequencybaseLabel->text() );
     updateMarkerDetails();
 }
 
@@ -810,8 +874,7 @@ void DsoWidget::updateSpectrumUsed( ChannelID channel, bool used ) {
         if ( scope->spectrum[ ch ].used )
             spectrumUsed = true;
     settingsFrequencybaseLabel->setVisible( spectrumUsed ); // hide text if no spectrum channel used
-    mainSliders.voltageOffsetSlider->setIndexVisible( unsigned( scope->voltage.size() ) + channel, used );
-    zoomSliders.voltageOffsetSlider->setIndexVisible( unsigned( scope->voltage.size() ) + channel, used );
+    updateSpectrumScreen(); // show/hide the spectrum screen and the spectrum offset sliders
 
     updateSpectrumDetails( channel );
     updateMarkerDetails();
@@ -910,9 +973,10 @@ void DsoWidget::updateRecordLength( int size ) {
 
 
 void DsoWidget::switchToMarker() {
-    cursorDataGrid->selectItem( 0 ); // select marker button
-    mainScope->selectCursor( 0 );    // and announce it to main ..
-    zoomScope->selectCursor( 0 );    // .. and zoom scope
+    cursorDataGrid->selectItem( 0 );  // select marker button
+    mainScope->selectCursor( 0 );     // and announce it to main ..
+    zoomScope->selectCursor( 0 );     // .. and zoom scope
+    spectrumScope->selectCursor( 0 ); // .. and spectrum scope
 }
 
 
@@ -923,7 +987,7 @@ void DsoWidget::updateZoom( bool enabled ) {
     cursorMeasurementValid = false;
     showCursorMessage(); // remove dangling tool tip
     // zoomed scope height in regards to main scope height if enabled, otherwise no space used
-    mainLayout->setRowStretch( zoomScopeRow, enabled ? int( pow( 2, view->zoomHeightIndex ) ) : 0 );
+    updateScopeStretch();
     zoomScope->setVisible( enabled );
     zoomSliders.voltageOffsetSlider->setVisible( enabled );
     zoomSliders.triggerPositionSlider->setVisible( enabled );
@@ -935,6 +999,65 @@ void DsoWidget::updateZoom( bool enabled ) {
     markerFrequencybaseLabel->setVisible( enabled );
     updateMarkerDetails();
     repaint();
+}
+
+
+/// \brief Show the spectrum traces in an own screen below the scope screen (tiled view).
+void DsoWidget::updateSpectrumTiled( bool enabled ) {
+    if ( scope->verboseLevel > 2 )
+        qDebug() << "  DsoWidget::updateSpectrumTiled()" << enabled;
+    view->spectrumTiled = enabled;
+    cursorMeasurementValid = false;
+    showCursorMessage(); // remove dangling tool tip
+    updateSpectrumScreen();
+}
+
+
+/// \brief The spectrum screen is shown in tiled view if at least one spectrum channel is used.
+bool DsoWidget::spectrumScreenVisible() const {
+    if ( !view->spectrumTiled )
+        return false;
+    for ( ChannelID channel = 0; channel < scope->spectrum.size(); ++channel )
+        if ( scope->spectrum[ channel ].used )
+            return true;
+    return false;
+}
+
+
+/// \brief Distribute the vertical space between main, zoom and spectrum screen.
+void DsoWidget::updateScopeStretch() {
+    // without spectrum screen: main = 1, zoom = 2^zoomHeightIndex (as before)
+    // with spectrum screen: main = 3, zoom = 3 * 2^zoomHeightIndex, spectrum = 2
+    const bool spectrumVisible = spectrumScreenVisible();
+    const int mainStretch = spectrumVisible ? 3 : 1;
+    mainLayout->setRowStretch( mainScopeRow, mainStretch );
+    mainLayout->setRowStretch( zoomScopeRow, view->zoom ? mainStretch * int( pow( 2, view->zoomHeightIndex ) ) : 0 );
+    mainLayout->setRowStretch( spectrumScopeRow, spectrumVisible ? 2 : 0 );
+}
+
+
+/// \brief Show/hide the spectrum screen and move the spectrum offset sliders accordingly.
+void DsoWidget::updateSpectrumScreen() {
+    const bool tiled = view->spectrumTiled;
+    const bool visible = spectrumScreenVisible();
+    const unsigned numChannels = unsigned( scope->voltage.size() );
+    for ( ChannelID channel = 0; channel < scope->spectrum.size(); ++channel ) {
+        const bool used = scope->spectrum[ channel ].used;
+        // the spectrum offset sliders belong to the screen that shows the spectrum traces
+        mainSliders.voltageOffsetSlider->setIndexVisible( numChannels + channel, used && !tiled );
+        zoomSliders.voltageOffsetSlider->setIndexVisible( numChannels + channel, used && !tiled );
+        spectrumOffsetSlider->setIndexVisible( numChannels + channel, used );
+        spectrumMagnitudeLabel[ channel ]->setVisible( visible && used );
+    }
+    // the margin rows around the spectrum screen take space only if the screen is shown
+    mainLayout->setRowMinimumHeight( spectrumScopeRow - 1, visible ? spectrumOffsetSlider->preMargin() : 0 );
+    mainLayout->setRowMinimumHeight( spectrumScopeRow + 1, visible ? spectrumOffsetSlider->postMargin() : 0 );
+    spectrumScope->setVisible( visible );
+    spectrumOffsetSlider->setVisible( visible );
+    spectrumFrequencybaseLabel->setVisible( visible );
+    updateScopeStretch();
+    mainScope->update();
+    zoomScope->update();
 }
 
 
@@ -959,6 +1082,7 @@ void DsoWidget::showNew( std::shared_ptr< PPresult > analysedData ) {
         qDebug() << "    DsoWidget::showNew()" << analysedData->tag;
     mainScope->showData( analysedData );
     zoomScope->showData( analysedData );
+    spectrumScope->showData( analysedData );
 
     QPalette triggerLabelPalette = palette();
     if ( scope->liveCalibrationActive ) {
@@ -1112,6 +1236,7 @@ void DsoWidget::showEvent( QShowEvent *event ) {
     updateOversample( oversample );
     updateTimebase( scope->horizontal.timebase );
     updateZoom( view->zoom );
+    updateSpectrumScreen();
 
     updateTriggerSource();
     adaptTriggerPositionSlider();
@@ -1153,6 +1278,10 @@ void DsoWidget::updateOffset( ChannelID channel, double value, bool pressed, QPo
         if ( zoomSliders.voltageOffsetSlider->value( int( channel ) ) != value ) { // double != comparison is safe in this case
             const QSignalBlocker blocker( zoomSliders.voltageOffsetSlider );
             zoomSliders.voltageOffsetSlider->setValue( int( channel ), value );
+        }
+        if ( spectrumOffsetSlider->value( int( channel ) ) != value ) { // double != comparison is safe in this case
+            const QSignalBlocker blocker( spectrumOffsetSlider );
+            spectrumOffsetSlider->setValue( int( channel ), value );
         }
     }
 #ifdef __GNUC__
@@ -1304,7 +1433,10 @@ void DsoWidget::updateSlidersSettings() {
         zoomSliders.voltageOffsetSlider->setValue( int( scope->voltage.size() + channel ), scope->spectrum[ channel ].offset );
         zoomSliders.voltageOffsetSlider->setIndexVisible( unsigned( scope->voltage.size() ) + channel,
                                                           scope->spectrum[ channel ].used );
+        spectrumOffsetSlider->setColor( unsigned( scope->voltage.size() ) + channel, view->colors->spectrum[ channel ] );
+        spectrumOffsetSlider->setValue( int( scope->voltage.size() + channel ), scope->spectrum[ channel ].offset );
     }
+    updateSpectrumScreen(); // set the visibility of the spectrum offset sliders
 
     // The trigger position slider
     mainSliders.triggerPositionSlider->setValue( 0, scope->trigger.position );

@@ -100,6 +100,32 @@ GlScope *GlScope::createZoomed( DsoSettingsScope *scope, DsoSettingsView *view, 
 }
 
 
+// static
+GlScope *GlScope::createSpectrum( DsoSettingsScope *scope, DsoSettingsView *view, QWidget *parent ) {
+    GlScope *s = new GlScope( scope, view, parent );
+    s->zoomed = false;
+    s->spectrumOnly = true;
+    return s;
+}
+
+
+// the spectrum only screen shows no voltage traces
+bool GlScope::showVoltage() const { return !spectrumOnly; }
+
+
+// in tiled mode the spectrum traces are shown only on the separate spectrum screen
+bool GlScope::showSpectrum() const { return spectrumOnly || !view->spectrumTiled; }
+
+
+// can the selected cursor be moved with the mouse on this screen?
+bool GlScope::cursorEditable() const {
+    if ( selectedCursor == 0 ) // the markers "1" and "2" are moved on the normal and on the spectrum screen
+        return !zoomed;
+    const bool spectrumCursor = selectedCursor > int( scope->voltage.size() );
+    return spectrumCursor ? showSpectrum() : showVoltage();
+}
+
+
 void GlScope::setVisible( bool visible ) {
     if ( !visible && rightMouseInside ) { // clean up the display
         QGuiApplication::restoreOverrideCursor();
@@ -146,7 +172,7 @@ void GlScope::mousePressEvent( QMouseEvent *event ) {
     QPointF position = posToScopePos( event->pos() );
     if ( scope->verboseLevel > 3 )
         qDebug() << "   GLS::mPE()" << event;
-    if ( !( zoomed && selectedCursor == 0 ) && event->button() == Qt::LeftButton ) {
+    if ( cursorEditable() && event->button() == Qt::LeftButton ) {
         selectedMarker = NO_MARKER;
         DsoSettingsScopeCursor *cursor = cursorInfo[ size_t( selectedCursor ) ];
         // Capture nearest marker located within snap area (+/- 1% of full scale).
@@ -201,7 +227,7 @@ void GlScope::mouseMoveEvent( QMouseEvent *event ) {
     QPointF position = posToScopePos( event->pos() );
     if ( scope->verboseLevel > 3 )
         qDebug() << "   GLS::mME()" << event << position;
-    if ( !( zoomed && selectedCursor == 0 ) && ( event->buttons() & Qt::LeftButton ) != 0 ) {
+    if ( cursorEditable() && ( event->buttons() & Qt::LeftButton ) != 0 ) {
         if ( selectedMarker == NO_MARKER ) {
             // qDebug() << "mouseMoveEvent";
             // User started dragging outside the snap area of any marker:
@@ -224,7 +250,7 @@ void GlScope::mouseMoveEvent( QMouseEvent *event ) {
 void GlScope::mouseReleaseEvent( QMouseEvent *event ) {
     if ( scope->verboseLevel > 3 )
         qDebug() << "   GLS::mRE()" << event;
-    if ( !( zoomed && selectedCursor == 0 ) && event->button() == Qt::LeftButton ) {
+    if ( cursorEditable() && event->button() == Qt::LeftButton ) {
         QPointF position = posToScopePos( event->pos() );
         if ( selectedMarker < 2 ) {
             // qDebug() << "mouseReleaseEvent";
@@ -245,7 +271,7 @@ void GlScope::mouseReleaseEvent( QMouseEvent *event ) {
 void GlScope::mouseDoubleClickEvent( QMouseEvent *event ) {
     if ( scope->verboseLevel > 3 )
         qDebug() << "   GLS::mDCE()" << event;
-    if ( !( zoomed && selectedCursor == 0 ) && ( event->buttons() & Qt::LeftButton ) != 0 ) {
+    if ( cursorEditable() && ( event->buttons() & Qt::LeftButton ) != 0 ) {
         // left double click positions two markers left and right of clicked pos with zoom=100
         QPointF position = posToScopePos( event->pos() );
         if ( selectedMarker == NO_MARKER ) {
@@ -264,7 +290,7 @@ void GlScope::mouseDoubleClickEvent( QMouseEvent *event ) {
             //  select no marker
             selectedMarker = NO_MARKER;
         }
-    } else if ( !( zoomed && selectedCursor == 0 ) && ( event->buttons() & Qt::RightButton ) != 0 ) {
+    } else if ( cursorEditable() && ( event->buttons() & Qt::RightButton ) != 0 ) {
         // right double click moves all markers out of the way
         cursorInfo[ size_t( selectedCursor ) ]->pos[ 0 ] = QPointF( MARGIN_LEFT, 0 );
         cursorInfo[ size_t( selectedCursor ) ]->pos[ 1 ] = QPointF( MARGIN_RIGHT, 0 );
@@ -408,7 +434,7 @@ void GlScope::initializeGL() {
         GLEShint = tr( "Try command line option '--useGLES'\n" ); // offer OpenGL ES as fall back solution
     QString OpenGLinfo = "Graphic: " + OpenGLversion;
     renderInfo = OpenGLinfo + " - GLSL version " + GLSLversion;
-    if ( !zoomed )
+    if ( !zoomed && !spectrumOnly )
         qDebug() << renderInfo.toLocal8Bit().data();
     if ( GLSL150 == GLSLversion ) { // use version 150 if supported by OpenGL version >= 3.2
         if ( !program->addShaderFromSourceCode( QOpenGLShader::Vertex, vertexShaderGLSL150 ) ||
@@ -594,12 +620,14 @@ void GlScope::paintGL() {
     for ( Graph &graph : m_GraphHistory ) {
         for ( ChannelID channel = 0; channel < scope->voltage.size(); ++channel ) {
             if ( scope->horizontal.format == Dso::GraphFormat::TY ) {
-                drawSpectrumChannelGraph( channel, graph, int( historyIndex ) );
-                if ( scope->histogram ) {
+                if ( showSpectrum() )
+                    drawSpectrumChannelGraph( channel, graph, int( historyIndex ) );
+                if ( scope->histogram && showVoltage() ) {
                     drawHistogramChannelGraph( channel, graph, int( historyIndex ) );
                 }
             }
-            drawVoltageChannelGraph( channel, graph, int( historyIndex ) );
+            if ( showVoltage() )
+                drawVoltageChannelGraph( channel, graph, int( historyIndex ) );
         }
         ++historyIndex;
     }
@@ -860,12 +888,12 @@ void GlScope::drawMarkers() {
     if ( view->cursorsVisible ) {
         gl->glDepthMask( GL_FALSE );
         for ( ChannelID channel = 0; channel < scope->voltage.size(); ++channel, ++marker ) {
-            if ( scope->voltage[ channel ].used ) {
+            if ( scope->voltage[ channel ].used && showVoltage() ) {
                 drawVertices( gl, marker, view->colors->voltage[ channel ] );
             }
         }
         for ( ChannelID channel = 0; channel < scope->spectrum.size(); ++channel, ++marker ) {
-            if ( scope->spectrum[ channel ].used ) {
+            if ( scope->spectrum[ channel ].used && showSpectrum() ) {
                 drawVertices( gl, marker, view->colors->spectrum[ channel ] );
             }
         }
