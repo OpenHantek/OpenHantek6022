@@ -65,6 +65,16 @@ QJsonObject channelProperty() {
 }
 
 /// Index of the entry closest to `value` on a logarithmic scale, or -1 if none is within 2 %.
+// The volts/div steps the device offers: the generic list of the settings can be longer than the
+// gain table of the model (10 V/div is in the list, no model has it), and the GUI offers only these.
+std::vector< double > offeredGainSteps( const DsoSettingsScope &scope, const Dso::ControlSpecification *spec ) {
+    std::vector< double > steps = scope.gainSteps;
+    if ( steps.size() > spec->gain.size() )
+        steps.resize( spec->gain.size() );
+    return steps;
+}
+
+
 int closestStep( const std::vector< double > &steps, double factor, double value ) {
     int best = -1;
     double bestDistance = 0.02;
@@ -250,7 +260,7 @@ QJsonObject McpServer::toolGetState() {
     for ( ChannelID ch = 0; ch < spec->channels; ++ch ) {
         const DsoSettingsScopeVoltage &v = scope.voltage[ ch ];
         QJsonArray steps;
-        for ( double step : scope.gainSteps )
+        for ( double step : offeredGainSteps( scope, spec ) )
             steps.append( step * v.probeAttn );
         QJsonArray couplings;
         for ( Dso::Coupling c : spec->couplings )
@@ -428,10 +438,11 @@ QJsonObject McpServer::toolSetChannel( const QJsonObject &args ) {
     }
     if ( args.contains( "volts_per_div" ) ) {
         double vdiv = args.value( "volts_per_div" ).toDouble();
-        int index = closestStep( scope.gainSteps, scope.voltage[ size_t( ch ) ].probeAttn, vdiv );
+        const std::vector< double > offered = offeredGainSteps( scope, spec );
+        int index = closestStep( offered, scope.voltage[ size_t( ch ) ].probeAttn, vdiv );
         if ( index < 0 ) {
             QStringList steps;
-            for ( double s : scope.gainSteps )
+            for ( double s : offered )
                 steps << QString::number( s * scope.voltage[ size_t( ch ) ].probeAttn );
             return textResult( "volts_per_div must be one of " + steps.join( ", " ), true );
         }
