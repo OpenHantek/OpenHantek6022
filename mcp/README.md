@@ -40,7 +40,7 @@ probe attenuation.
 4. Register with Claude Code (user scope, all projects):
 
    ```powershell
-   claude mcp add --scope user openhantek -- uvx --from "git+https://github.com/ojaneri/OpenHantek6022@feat/openhantek-mcp#subdirectory=mcp" openhantek-mcp --backend sigrok --capture-dir C:\Users\<you>\captures
+   claude mcp add --scope user openhantek -- uvx --from "git+https://github.com/ojaneri/OpenHantek6022#subdirectory=mcp" openhantek-mcp --backend sigrok --capture-dir C:\Users\<you>\captures
    ```
 
    Or commit `examples/claude-code.mcp.json` as `.mcp.json` in a project.
