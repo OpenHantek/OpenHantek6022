@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "openhantek-mcp"
+version = "0.1.0"
+description = "MCP server for Hantek 6022BE/BL oscilloscope and 6022BL logic analyzer: configure, start/stop, capture CSV/PNG, measure, automate experiments"
+readme = "README.md"
+license = { text = "GPL-3.0-or-later" }
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=1.2,<3",
+    "numpy>=1.24",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+usb = ["libusb1>=3.0"]
+
+[project.scripts]
+openhantek-mcp = "openhantek_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/openhantek_mcp"]

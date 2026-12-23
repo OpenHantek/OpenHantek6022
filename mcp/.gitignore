@@ -1,0 +1,6 @@
+captures/
+__pycache__/
+*.egg-info/
+.venv/
+dist/
+!examples/*.json
